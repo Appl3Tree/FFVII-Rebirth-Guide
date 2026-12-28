@@ -1,0 +1,372 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Final Fantasy VII Rebirth — Gaia Planetology & Chadley World Intel Atlas
+   Dark Default: Deep Lifestream Canopy / Nibel Dusk + Lifestream Emerald & Gold
+   Light Mode:   Sun-Washed Gaia Cartography Parchment + Forest Emerald & Ochre
+   Zero backdrop-filter on content panels (prevents native <select> occlusion).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --bg-ground: #ede9df;
+  --bg-atlas: #faf8f2;
+  --bg-elevated: #f1ede3;
+  --bg-inset: #e4ded0;
+  --scrim: rgba(12, 22, 18, 0.62);
+
+  --text-primary: #14211b;
+  --text-secondary: #32473d;
+  --text-muted: #4b6156;
+
+  --border-subtle: #c5beae;
+  --border-emerald: #047857;
+  --border-control: #5d6e64; /* >= 4.0:1 non-text contrast */
+
+  /* Lifestream Emerald (Primary Atlas Accent) */
+  --accent-emerald: #047857;
+  --accent-emerald-strong: #065f46;
+  --accent-emerald-soft: #d5f2e6;
+  --accent-emerald-ink: #ffffff;
+
+  /* Meridian Ocean Cerulean (World Intel & Regions) */
+  --accent-ocean: #0369a1;
+  --accent-ocean-strong: #075985;
+  --accent-ocean-soft: #daeefc;
+
+  /* Protorelic / Chocobo Gold (Cutoffs, Hard Mode, Trove) */
+  --accent-gold: #a16207;
+  --accent-gold-strong: #854d0e;
+  --accent-gold-soft: #f8edd1;
+
+  /* Queen's Blood Crimson (Missables, Bosses, Brutal/Legendary VR) */
+  --accent-crimson: #be123c;
+  --accent-crimson-strong: #9f1239;
+  --accent-crimson-soft: #fbe1e8;
+
+  /* Folio / Planetology Violet (Folios, Summons, Synergy) */
+  --accent-violet: #6d28d9;
+  --accent-violet-strong: #5b21b6;
+  --accent-violet-soft: #ebe3fb;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg-ground: #07100e;
+  --bg-atlas: #0f1b18;
+  --bg-elevated: #152521;
+  --bg-inset: #0a1412;
+  --scrim: rgba(4, 9, 8, 0.8);
+
+  --text-primary: #ecf5f1;
+  --text-secondary: #bdd2c9;
+  --text-muted: #8ea99e;
+
+  --border-subtle: #223832;
+  --border-emerald: #10b981;
+  --border-control: #5d7e73; /* >= 3.8:1 non-text contrast */
+
+  /* Lifestream Emerald (opaque soft fill prevents nested alpha contrast drop) */
+  --accent-emerald: #10b981;
+  --accent-emerald-strong: #4ae3b0;
+  --accent-emerald-soft: #0e2c24;
+  --accent-emerald-ink: #041510;
+
+  /* Meridian Ocean Cerulean */
+  --accent-ocean: #38bdf8;
+  --accent-ocean-strong: #7dd3fc;
+  --accent-ocean-soft: #0e2636;
+
+  /* Protorelic / Chocobo Gold */
+  --accent-gold: #f59e0b;
+  --accent-gold-strong: #fbbf24;
+  --accent-gold-soft: #2d220c;
+
+  /* Queen's Blood Crimson */
+  --accent-crimson: #f43f5e;
+  --accent-crimson-strong: #ff758f;
+  --accent-crimson-soft: #2e131b;
+
+  /* Folio / Planetology Violet */
+  --accent-violet: #a78bfa;
+  --accent-violet-strong: #c4b5fd;
+  --accent-violet-soft: #22193a;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-ground);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 7.75rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-ground);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  select option {
+    background-color: var(--bg-atlas);
+    color: var(--text-primary);
+  }
+
+  iframe[src*='/__/auth/iframe'] {
+    position: fixed;
+    left: -9999px;
+    top: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  input[type='search']::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-emerald);
+    outline-offset: 2px;
+  }
+}
+
+/* Gaia Cartography Atlas Cards */
+.atlas-card {
+  background-color: var(--bg-atlas);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.atlas-crest-rule {
+  border-top: 3px solid var(--accent-emerald);
+}
+
+.atlas-inset {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.atlas-touch {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.atlas-control {
+  background-color: var(--bg-inset);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  min-height: 44px;
+}
+
+.atlas-control::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.atlas-control:focus {
+  border-color: var(--accent-emerald);
+}
+
+.atlas-btn-primary {
+  background-color: var(--accent-emerald);
+  color: var(--accent-emerald-ink);
+  border: 1px solid var(--accent-emerald-strong);
+  border-radius: 8px;
+  font-weight: 700;
+  transition: filter 120ms ease;
+}
+
+.atlas-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.atlas-btn-ghost {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  transition: border-color 120ms ease;
+}
+
+.atlas-btn-ghost:hover:not(:disabled) {
+  border-color: var(--accent-emerald);
+}
+
+.atlas-btn-active {
+  background-color: var(--accent-emerald-soft);
+  color: var(--accent-emerald-strong);
+  border: 1px solid var(--accent-emerald);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.atlas-nav-pill {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+
+.atlas-nav-pill:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-elevated);
+}
+
+.atlas-nav-pill[aria-current='page'] {
+  border-color: var(--accent-emerald);
+  background-color: var(--accent-emerald-soft);
+  color: var(--accent-emerald-strong);
+  font-weight: 700;
+}
+
+/* Badges */
+.atlas-badge-emerald {
+  background-color: var(--accent-emerald-soft);
+  color: var(--accent-emerald-strong);
+  border: 1px solid var(--accent-emerald);
+}
+
+.atlas-badge-ocean {
+  background-color: var(--accent-ocean-soft);
+  color: var(--accent-ocean-strong);
+  border: 1px solid var(--accent-ocean);
+}
+
+.atlas-badge-gold {
+  background-color: var(--accent-gold-soft);
+  color: var(--accent-gold-strong);
+  border: 1px solid var(--accent-gold);
+}
+
+.atlas-badge-crimson {
+  background-color: var(--accent-crimson-soft);
+  color: var(--accent-crimson-strong);
+  border: 1px solid var(--accent-crimson);
+}
+
+.atlas-badge-violet {
+  background-color: var(--accent-violet-soft);
+  color: var(--accent-violet-strong);
+  border: 1px solid var(--accent-violet);
+}
+
+.atlas-badge-muted {
+  background-color: var(--bg-inset);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Callouts */
+.atlas-callout-emerald {
+  background-color: var(--accent-emerald-soft);
+  border-left: 4px solid var(--accent-emerald);
+  border-top: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.atlas-callout-ocean {
+  background-color: var(--accent-ocean-soft);
+  border-left: 4px solid var(--accent-ocean);
+  border-top: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.atlas-callout-gold {
+  background-color: var(--accent-gold-soft);
+  border-left: 4px solid var(--accent-gold);
+  border-top: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.atlas-callout-crimson {
+  background-color: var(--accent-crimson-soft);
+  border-left: 4px solid var(--accent-crimson);
+  border-top: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.atlas-callout-violet {
+  background-color: var(--accent-violet-soft);
+  border-left: 4px solid var(--accent-violet);
+  border-top: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+/* CSP-Safe Native Progress Meters */
+.atlas-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  height: 0.55rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-inset);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.atlas-progress::-webkit-progress-bar {
+  background-color: var(--bg-inset);
+}
+
+.atlas-progress::-webkit-progress-value {
+  background-color: var(--accent-emerald);
+}
+
+.atlas-progress::-moz-progress-bar {
+  background-color: var(--accent-emerald);
+}
+
+.atlas-progress-ocean::-webkit-progress-value {
+  background-color: var(--accent-ocean);
+}
+.atlas-progress-ocean::-moz-progress-bar {
+  background-color: var(--accent-ocean);
+}
+
+.atlas-progress-gold::-webkit-progress-value {
+  background-color: var(--accent-gold);
+}
+.atlas-progress-gold::-moz-progress-bar {
+  background-color: var(--accent-gold);
+}
+
+.atlas-progress-violet::-webkit-progress-value {
+  background-color: var(--accent-violet);
+}
+.atlas-progress-violet::-moz-progress-bar {
+  background-color: var(--accent-violet);
+}
+
+.atlas-progress-crimson::-webkit-progress-value {
+  background-color: var(--accent-crimson);
+}
+.atlas-progress-crimson::-moz-progress-bar {
+  background-color: var(--accent-crimson);
+}
