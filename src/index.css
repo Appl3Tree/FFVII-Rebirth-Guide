@@ -46,6 +46,7 @@
   --accent-crimson: #be123c;
   --accent-crimson-strong: #9f1239;
   --accent-crimson-soft: #fbe1e8;
+  --accent-crimson-ink: #ffffff;
 
   /* Folio / Planetology Violet (Folios, Summons, Synergy) */
   --accent-violet: #6d28d9;
@@ -90,6 +91,7 @@
   --accent-crimson: #f43f5e;
   --accent-crimson-strong: #ff758f;
   --accent-crimson-soft: #2e131b;
+  --accent-crimson-ink: #1c0409;
 
   /* Folio / Planetology Violet */
   --accent-violet: #a78bfa;
@@ -103,7 +105,13 @@
     color: var(--text-primary);
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
-    scroll-padding-top: 7.75rem;
+    scroll-padding-top: 7.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 4.5rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -195,6 +203,29 @@
 
 .atlas-btn-primary:hover:not(:disabled) {
   filter: brightness(1.07);
+}
+
+.atlas-btn-danger {
+  background-color: var(--accent-crimson);
+  color: var(--accent-crimson-ink);
+  border: 1px solid var(--accent-crimson-strong);
+  border-radius: 8px;
+  font-weight: 700;
+  transition: background-color 120ms ease, filter 120ms ease;
+}
+
+.atlas-btn-danger:hover:not(:disabled) {
+  background-color: var(--accent-crimson-strong);
+}
+
+.dark .atlas-btn-danger {
+  background-color: var(--accent-crimson-strong);
+  border-color: var(--accent-crimson);
+}
+
+.dark .atlas-btn-danger:hover:not(:disabled) {
+  background-color: var(--accent-crimson-strong);
+  filter: brightness(1.06);
 }
 
 .atlas-btn-ghost {

@@ -19,7 +19,8 @@ import {
   serverTimestamp,
   type Firestore,
 } from 'firebase/firestore/lite';
-import { firebaseConfig, firebaseEnabled, GUIDE_SLUG } from './firebaseConfig';
+import { firebaseConfig, firebaseEnabled } from './firebaseConfig';
+import { GUIDE_SLUG } from './guideIdentity';
 
 export interface FirebaseServices {
   app: FirebaseApp;

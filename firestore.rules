@@ -1,0 +1,124 @@
+rules_version = '2';
+
+// STANDALONE RULES FOR FFVII-Rebirth-Guide (slug: ff7-rebirth) ONLY.
+// WARNING: NEVER deploy or paste this standalone file over a shared Firebase project's live rules!
+// Shared Firebase projects (such as `ff-guides`) host multiple guide apps with distinct schemas.
+// If integrating validFf7RebirthDoc() into shared live rules, back up existing rules first and remember
+// overlapping Firestore match blocks are OR-combined: guard wildcard rules with
+// `(guideSlug != 'ff7-rebirth' || validFf7RebirthDoc())` so other guides and collections stay untouched.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validNote(n, k) {
+      return !(k in n) || (n[k] is string && n[k].size() <= 4000);
+    }
+
+    function validNotes(n) {
+      return n is map
+        && n.size() <= 10
+        && n.keys().hasOnly([
+          'hub-notes',
+          'walkthrough-notes',
+          'world-intel-notes',
+          'affinity-date-notes',
+          'trove-minigames-notes',
+          'queens-blood-notes',
+          'vr-loadouts',
+          'bestiary-notes',
+          'arsenal-transmuter-notes',
+          'hard-mode-notes'
+        ])
+        && validNote(n, 'hub-notes')
+        && validNote(n, 'walkthrough-notes')
+        && validNote(n, 'world-intel-notes')
+        && validNote(n, 'affinity-date-notes')
+        && validNote(n, 'trove-minigames-notes')
+        && validNote(n, 'queens-blood-notes')
+        && validNote(n, 'vr-loadouts')
+        && validNote(n, 'bestiary-notes')
+        && validNote(n, 'arsenal-transmuter-notes')
+        && validNote(n, 'hard-mode-notes');
+    }
+
+    function validPreferences(p) {
+      return p is map
+        && p.size() <= 8
+        && p.keys().hasOnly([
+          'spoilerSafe',
+          'theme',
+          'platform',
+          'reviewedWatchpoints',
+          'activeChapter',
+          'routeBookmark',
+          'hideCompleted',
+          'activeScopes'
+        ])
+        && (!('spoilerSafe' in p) || p.spoilerSafe is bool)
+        && (!('hideCompleted' in p) || p.hideCompleted is bool)
+        && (!('theme' in p) || p.theme in ['light', 'dark'])
+        && (!('platform' in p) || p.platform in ['ps5', 'ps5pro', 'pc', 'xbox', 'switch2'])
+        && (!('activeChapter' in p) || (p.activeChapter is int && p.activeChapter >= 1 && p.activeChapter <= 14))
+        && (!('routeBookmark' in p) || (p.routeBookmark is string && p.routeBookmark.size() <= 86 && p.routeBookmark.matches('^ch-(?:[1-9]|1[0-4]):[a-z0-9-]{1,80}$')))
+        && (!('reviewedWatchpoints' in p) || (p.reviewedWatchpoints is list && p.reviewedWatchpoints.size() <= 8 && p.reviewedWatchpoints.hasOnly([
+          'wp-ch12-point-of-no-return',
+          'wp-chapter-select-quest-reset',
+          'wp-ch10-river-of-lights-order',
+          'wp-protorelic-assess-traps',
+          'wp-2026-max-materia-warning',
+          'wp-hard-mode-chocobo-cushions',
+          'wp-cant-stop-patch-1030',
+          'wp-loveless-three-heroine-runs'
+        ])))
+        && (!('activeScopes' in p) || (p.activeScopes is list && p.activeScopes.size() >= 1 && p.activeScopes.size() <= 6 && p.activeScopes.hasOnly([
+          'main-story',
+          'world-intel',
+          'odd-jobs',
+          'minigames-trove',
+          'hard-mode',
+          'vr-superboss'
+        ])));
+    }
+
+    function validCheckedKeys(c) {
+      let joined = c.keys().join(',');
+      return c.values().hasOnly([true])
+        && !('constructor' in c)
+        && !('prototype' in c)
+        && joined.size() <= 39600
+        && joined.split(',').size() == c.size()
+        && joined.matches('^[a-z0-9][a-z0-9_-]{0,31}(,[a-z0-9][a-z0-9_-]{0,31})*$');
+    }
+
+    function validChecked(c) {
+      return c is map
+        && c.size() <= 1200
+        && (c.size() == 0 || validCheckedKeys(c));
+    }
+
+    function validFf7RebirthDoc() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['checked', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.keys().hasOnly(['checked', 'notes', 'preferences', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.guideSlug == 'ff7-rebirth'
+        && data.schemaVersion is int
+        && data.schemaVersion == 2
+        && validChecked(data.checked)
+        && data.updatedAt == request.time
+        && (!('notes' in data) || validNotes(data.notes))
+        && (!('preferences' in data) || validPreferences(data.preferences));
+    }
+
+    match /users/{userId}/guides/ff7-rebirth {
+      allow get, delete: if owns(userId);
+      allow create, update: if owns(userId) && validFf7RebirthDoc();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

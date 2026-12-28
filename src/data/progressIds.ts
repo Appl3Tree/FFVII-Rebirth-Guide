@@ -15,16 +15,71 @@ export function calcProgressPercent(done: number, total: number): number {
 }
 
 export const ALL_STEP_IDS: readonly string[] = numberedIds('step', 32, 2);
+
+export const CHRONOLOGICAL_STEP_IDS: readonly string[] = [
+  'step-01',
+  'step-02',
+  'step-03',
+  'step-04',
+  'step-05',
+  'step-06',
+  'step-07',
+  'step-08',
+  'step-09',
+  'step-10',
+  'step-11',
+  'step-12',
+  'step-13',
+  'step-14',
+  'step-15',
+  'step-17',
+  'step-16',
+  'step-19',
+  'step-18',
+  'step-21',
+  'step-20',
+  'step-22',
+  'step-24',
+  'step-25',
+  'step-23',
+  'step-26',
+  'step-27',
+  'step-28',
+  'step-29',
+  'step-30',
+  'step-31',
+  'step-32',
+];
+
+export const STEP_ORDER_BY_ID: Readonly<Record<string, number>> = Object.fromEntries(
+  CHRONOLOGICAL_STEP_IDS.map((id, index) => [id, index + 1]),
+);
 export const ALL_JOB_IDS: readonly string[] = numberedIds('job', 36, 2);
 export const ALL_PROTO_IDS: readonly string[] = numberedIds('proto', 28, 2);
 export const ALL_EXC_IDS: readonly string[] = numberedIds('exc', 10, 2);
 export const ALL_MOOGLE_IDS: readonly string[] = numberedIds('mog', 7, 2);
 export const ALL_CLASSIFIED_IDS: readonly string[] = numberedIds('cls', 6, 2);
+export const ALL_CHOCOBO_INTEL_IDS: readonly string[] = numberedIds('ci', 4, 2);
+export const ALL_TOWER_IDS: readonly string[] = numberedIds('twr', 32, 2);
+export const ALL_FIEND_INTEL_IDS: readonly string[] = numberedIds('fnd', 32, 2);
+export const ALL_DIVINE_INTEL_IDS: readonly string[] = numberedIds('div', 18, 2);
+export const ALL_LIFESPRING_IDS: readonly string[] = numberedIds('lsp', 32, 2);
+export const ALL_REGIONAL_INTEL_IDS: readonly string[] = [
+  ...ALL_CHOCOBO_INTEL_IDS,
+  ...ALL_TOWER_IDS,
+  ...ALL_FIEND_INTEL_IDS,
+  ...ALL_DIVINE_INTEL_IDS,
+  ...ALL_LIFESPRING_IDS,
+]; // 118 (+ 28 proto + 10 exc + 7 mog + 6 cls = exact 169 World Intel!)
+export const ALL_DATE_IDS: readonly string[] = numberedIds('date', 6, 2);
 export const ALL_TROVE_IDS: readonly string[] = numberedIds('trove', 88, 2);
 export const ALL_PIANO_IDS: readonly string[] = numberedIds('piano', 8, 2);
+export const ALL_QB_CARD_IDS: readonly string[] = numberedIds('qb', 145, 3);
 export const ALL_MANUSCRIPT_IDS: readonly string[] = numberedIds('ms', 112, 3);
 export const ALL_VR_IDS: readonly string[] = numberedIds('vr', 56, 2);
 export const ALL_SHINRA_SIM_IDS: readonly string[] = numberedIds('sm', 8, 2);
+export const ALL_COLOSSEUM_IDS: readonly string[] = numberedIds('col', 33, 2);
+export const ALL_BEAST_BG_IDS: readonly string[] = numberedIds('bb', 11, 2);
 export const ALL_WEAPON_IDS: readonly string[] = numberedIds('wpn', 49, 2);
 export const ALL_BESTIARY_IDS: readonly string[] = numberedIds('ei', 230, 3);
 export const ALL_ACHIEVEMENT_IDS: readonly string[] = numberedIds('ach', 61, 2);
@@ -32,7 +87,7 @@ export const ALL_ACHIEVEMENT_IDS: readonly string[] = numberedIds('ach', 61, 2);
 // Core achievements excluding Platinum wrapper (ach-01 The Planet's Hope)
 export const CORE_ACHIEVEMENT_IDS: readonly string[] = ALL_ACHIEVEMENT_IDS.slice(1); // 60
 
-// 32+36+28+10+7+6+88+8+112+56+8+49+230+61 = 731 trackable IDs (<= 800 Firestore cap!)
+// 731 + 118 (regional world intel) + 6 (dates) + 145 (QB cards) + 33 (Colosseum) + 11 (Beast BG) = 1,044 trackable IDs (<= 1,200 Firestore cap!)
 export const ALL_TRACKABLE_IDS: readonly string[] = [
   ...ALL_STEP_IDS,
   ...ALL_JOB_IDS,
@@ -40,11 +95,16 @@ export const ALL_TRACKABLE_IDS: readonly string[] = [
   ...ALL_EXC_IDS,
   ...ALL_MOOGLE_IDS,
   ...ALL_CLASSIFIED_IDS,
+  ...ALL_REGIONAL_INTEL_IDS,
+  ...ALL_DATE_IDS,
   ...ALL_TROVE_IDS,
   ...ALL_PIANO_IDS,
+  ...ALL_QB_CARD_IDS,
   ...ALL_MANUSCRIPT_IDS,
   ...ALL_VR_IDS,
   ...ALL_SHINRA_SIM_IDS,
+  ...ALL_COLOSSEUM_IDS,
+  ...ALL_BEAST_BG_IDS,
   ...ALL_WEAPON_IDS,
   ...ALL_BESTIARY_IDS,
   ...ALL_ACHIEVEMENT_IDS,
@@ -91,16 +151,28 @@ export interface ProgressSummary {
   moogleTotal: number;
   classifiedDone: number;
   classifiedTotal: number;
+  regionalIntelDone: number;
+  regionalIntelTotal: number;
+  worldIntelDone: number; // exact 169/169 combined!
+  worldIntelTotal: number;
+  datesDone: number;
+  datesTotal: number;
   troveDone: number;
   troveTotal: number;
   pianoDone: number;
   pianoTotal: number;
+  qbCardsDone: number;
+  qbCardsTotal: number;
   manuscriptsDone: number;
   manuscriptsTotal: number;
   vrDone: number;
   vrTotal: number;
   shinraSimDone: number;
   shinraSimTotal: number;
+  colosseumDone: number;
+  colosseumTotal: number;
+  beastBgDone: number;
+  beastBgTotal: number;
   weaponsDone: number;
   weaponsTotal: number;
   bestiaryDone: number;
@@ -132,37 +204,52 @@ export function getProgressSummary(
   const excDone = countDone(ALL_EXC_IDS, checked);
   const moogleDone = countDone(ALL_MOOGLE_IDS, checked);
   const classifiedDone = countDone(ALL_CLASSIFIED_IDS, checked);
+  const regionalIntelDone = countDone(ALL_REGIONAL_INTEL_IDS, checked);
+  const worldIntelDone = protoDone + excDone + moogleDone + classifiedDone + regionalIntelDone;
+  const worldIntelTotal =
+    ALL_PROTO_IDS.length +
+    ALL_EXC_IDS.length +
+    ALL_MOOGLE_IDS.length +
+    ALL_CLASSIFIED_IDS.length +
+    ALL_REGIONAL_INTEL_IDS.length; // 169
+  const datesDone = countDone(ALL_DATE_IDS, checked);
   const troveDone = countDone(ALL_TROVE_IDS, checked);
   const pianoDone = countDone(ALL_PIANO_IDS, checked);
+  const qbCardsDone = countDone(ALL_QB_CARD_IDS, checked);
   const manuscriptsDone = countDone(ALL_MANUSCRIPT_IDS, checked);
   const vrDone = countDone(ALL_VR_IDS, checked);
   const shinraSimDone = countDone(ALL_SHINRA_SIM_IDS, checked);
+  const colosseumDone = countDone(ALL_COLOSSEUM_IDS, checked);
+  const beastBgDone = countDone(ALL_BEAST_BG_IDS, checked);
   const weaponsDone = countDone(ALL_WEAPON_IDS, checked);
   const bestiaryDone = countDone(ALL_BESTIARY_IDS, checked);
 
   const hasSystemAchievements = platform !== 'switch2';
   const coreAchDone = countDone(CORE_ACHIEVEMENT_IDS, checked);
   const platDone = checked['ach-01'] ? 1 : 0;
-  const platformAchDone = coreAchDone + platDone;
-  const platformAchTotal = ALL_ACHIEVEMENT_IDS.length; // 61
+  const platformAchDone = hasSystemAchievements ? coreAchDone + platDone : 0;
+  const platformAchTotal = hasSystemAchievements ? ALL_ACHIEVEMENT_IDS.length : 0;
 
-  // Overall excludes ach-01 Platinum wrapper (730 concrete milestones)
-  const overallDone =
+  // Overall excludes ach-01 Platinum wrapper (1,043 milestones on trophy platforms; 983 on Switch 2 Play Log)
+  const baseDone =
     stepsDone +
     jobsDone +
-    protoDone +
-    excDone +
-    moogleDone +
-    classifiedDone +
+    worldIntelDone +
+    datesDone +
     troveDone +
     pianoDone +
+    qbCardsDone +
     manuscriptsDone +
     vrDone +
     shinraSimDone +
+    colosseumDone +
+    beastBgDone +
     weaponsDone +
-    bestiaryDone +
-    coreAchDone;
-  const overallTotal = ALL_TRACKABLE_IDS.length - 1; // 730
+    bestiaryDone;
+  const overallDone = hasSystemAchievements ? baseDone + coreAchDone : baseDone;
+  const overallTotal = hasSystemAchievements
+    ? ALL_TRACKABLE_IDS.length - 1 // 1,043
+    : ALL_TRACKABLE_IDS.length - ALL_ACHIEVEMENT_IDS.length; // 983
 
   return {
     stepsDone,
@@ -177,16 +264,28 @@ export function getProgressSummary(
     moogleTotal: ALL_MOOGLE_IDS.length,
     classifiedDone,
     classifiedTotal: ALL_CLASSIFIED_IDS.length,
+    regionalIntelDone,
+    regionalIntelTotal: ALL_REGIONAL_INTEL_IDS.length,
+    worldIntelDone,
+    worldIntelTotal,
+    datesDone,
+    datesTotal: ALL_DATE_IDS.length,
     troveDone,
     troveTotal: ALL_TROVE_IDS.length,
     pianoDone,
     pianoTotal: ALL_PIANO_IDS.length,
+    qbCardsDone,
+    qbCardsTotal: ALL_QB_CARD_IDS.length,
     manuscriptsDone,
     manuscriptsTotal: ALL_MANUSCRIPT_IDS.length,
     vrDone,
     vrTotal: ALL_VR_IDS.length,
     shinraSimDone,
     shinraSimTotal: ALL_SHINRA_SIM_IDS.length,
+    colosseumDone,
+    colosseumTotal: ALL_COLOSSEUM_IDS.length,
+    beastBgDone,
+    beastBgTotal: ALL_BEAST_BG_IDS.length,
     weaponsDone,
     weaponsTotal: ALL_WEAPON_IDS.length,
     bestiaryDone,

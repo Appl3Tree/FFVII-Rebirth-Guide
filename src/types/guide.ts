@@ -113,6 +113,11 @@ export interface WalkthroughStep {
   linkedWeaponIds?: string[];
   linkedBestiaryIds?: string[];
   linkedAchievementIds?: string[];
+  linkedQbCardIds?: string[];
+  linkedColosseumIds?: string[];
+  linkedBeastBgIds?: string[];
+  linkedRegionalIntelIds?: string[];
+  linkedDateIds?: string[];
 }
 
 export interface RegionIntelSummary {
@@ -222,6 +227,7 @@ export interface PianoSongEntry {
   id: string; // piano-01..piano-08
   number: number;
   title: string;
+  spoilerSafeTitle?: string;
   chapterAndLocation: string;
   difficultyStars: number;
   aRankScore: number;
@@ -303,7 +309,52 @@ export interface EnemyIntelEntry {
   isBoss?: boolean;
   vrOnly?: boolean;
   assessTrapWarning?: string;
+  damageAffinities: string;
+  statusImmunities: string;
+  pressureAndStagger: string;
+  dropsStealMorph: string;
   tacticalNotes: string;
+}
+
+export interface QueensBloodCardEntry {
+  id: string; // qb-001..qb-145
+  cardNumber: number; // 1..145
+  name: string;
+  spoilerSafeName?: string;
+  rarity: 'Standard' | 'Legendary';
+  chapter: string;
+  sourceType: 'Starter Deck' | 'Booster Pack' | 'Opponent' | 'Card Carnival' | 'Gold Saucer' | 'Shop / Quest';
+  acquisition: string;
+}
+
+export interface ArenaBoutEntry {
+  id: string; // col-01..col-33 or bb-01..bb-11
+  venue: 'Musclehead Colosseum' | 'Beast Battleground';
+  tier: string;
+  name: string;
+  spoilerSafeName?: string;
+  unlockRequirement: string;
+  enemiesSummary: string;
+  reward: string;
+  notes?: string;
+}
+
+export interface RegionalIntelItemEntry {
+  id: string; // ci-01..04, twr-01..32, fnd-01..32, div-01..18, lsp-01..32
+  kind: 'Chocobo Intel' | 'Activation Intel' | 'Fiend Intel' | 'Divine Intel' | 'Expedition Intel';
+  region: Exclude<GaiaRegion, 'Story / Dungeon' | 'Meridian Ocean'>;
+  name: string;
+  chapter: string;
+  details: string;
+}
+
+export interface DateCompanionEntry {
+  id: string; // date-01..date-06
+  companion: string;
+  spoilerSafeName?: string;
+  chapter: string;
+  requirements: string;
+  lovelessRole: string;
 }
 
 export interface EnemySkillEntry {
@@ -421,9 +472,13 @@ export interface SearchResultItem {
     | 'Classified Intel'
     | 'Treasure Trove'
     | 'Piano Song'
+    | 'Queen\'s Blood Card'
     | 'Minigame'
     | 'Manuscript'
     | 'Combat Simulator'
+    | 'Arena Bout'
+    | 'Regional Intel'
+    | 'Date Companion'
     | 'Enemy Intel'
     | 'Weapon'
     | 'Armor'

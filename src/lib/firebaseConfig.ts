@@ -1,8 +1,5 @@
 import { getValidFirebaseAuthOrigin } from './firebaseAuthDomain';
-
-const rawSlug = import.meta.env.VITE_GUIDE_SLUG?.trim();
-export const GUIDE_SLUG =
-  rawSlug && /^[a-z0-9-]+$/.test(rawSlug) ? rawSlug : 'ff7-rebirth';
+import { acceptsGuideSlug } from './guideIdentity';
 
 export const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY?.trim() || '',
@@ -15,7 +12,8 @@ export const firebaseConfig = {
 };
 
 export const firebaseEnabled = Boolean(
-  firebaseConfig.apiKey &&
+  acceptsGuideSlug(import.meta.env.VITE_GUIDE_SLUG) &&
+    firebaseConfig.apiKey &&
     getValidFirebaseAuthOrigin(firebaseConfig.authDomain) &&
     firebaseConfig.projectId &&
     firebaseConfig.appId,

@@ -1,15 +1,17 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { getValidFirebaseAuthOrigin } from './src/lib/firebaseAuthDomain';
+import { acceptsGuideSlug } from './src/lib/guideIdentity';
 
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const firebaseAuthOrigin = getValidFirebaseAuthOrigin(env.VITE_FIREBASE_AUTH_DOMAIN);
   const firebaseConfigured = Boolean(
-    env.VITE_FIREBASE_API_KEY &&
+    acceptsGuideSlug(env.VITE_GUIDE_SLUG) &&
+      env.VITE_FIREBASE_API_KEY?.trim() &&
       firebaseAuthOrigin &&
-      env.VITE_FIREBASE_PROJECT_ID &&
-      env.VITE_FIREBASE_APP_ID,
+      env.VITE_FIREBASE_PROJECT_ID?.trim() &&
+      env.VITE_FIREBASE_APP_ID?.trim(),
   );
   const isDev = command === 'serve';
 
@@ -55,7 +57,7 @@ export default defineConfig(({ command, mode }) => {
       {
         name: 'inject-csp',
         transformIndexHtml(html) {
-          return html.replace('__CSP__', csp);
+          return html.replace('__CSP__', () => csp);
         },
       },
     ],
