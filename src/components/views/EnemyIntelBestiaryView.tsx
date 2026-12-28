@@ -298,8 +298,17 @@ export function EnemyIntelBestiaryView({
           </div>
         )}
         {visibleCount < visibleEntries.length && (
-          <button type="button" onClick={() => setVisibleCount((current) => current + PAGE_SIZE)}
-            className="atlas-btn-primary atlas-touch w-full px-4 py-2 text-sm sm:w-auto">
+          <button
+            type="button"
+            onClick={() => {
+              const nextFirstId = visibleEntries[page.length]?.entry.id;
+              setVisibleCount((current) => current + PAGE_SIZE);
+              if (nextFirstId) {
+                scheduleAnchorFocus(nextFirstId, () => {});
+              }
+            }}
+            className="atlas-btn-primary atlas-touch w-full px-4 py-2 text-sm sm:w-auto"
+          >
             Load {Math.min(PAGE_SIZE, visibleEntries.length - page.length)} more enemies
           </button>
         )}

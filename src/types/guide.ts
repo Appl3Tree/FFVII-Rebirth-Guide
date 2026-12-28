@@ -118,6 +118,10 @@ export interface WalkthroughStep {
   linkedBeastBgIds?: string[];
   linkedRegionalIntelIds?: string[];
   linkedDateIds?: string[];
+  /** Inline reference pickups, separate from the progress checkboxes. */
+  refMateriaIds?: string[];
+  refArmorIds?: string[];
+  refAccessoryIds?: string[];
 }
 
 export interface RegionIntelSummary {
@@ -367,6 +371,14 @@ export interface EnemySkillEntry {
   discrepancyNote?: string;
 }
 
+export interface WeaponDetails {
+  attack: number;
+  magicAttack: number;
+  abilityEffect: string;
+  proficiency: string;
+  atb?: 1 | 2 | 'all';
+}
+
 export interface WeaponEntry {
   id: string; // wpn-01..wpn-49
   character: 'Cloud' | 'Barret' | 'Tifa' | 'Aerith' | 'Red XIII' | 'Yuffie' | 'Cait Sith';
@@ -391,6 +403,7 @@ export interface AccessoryEntry {
   category: 'Genji / Endgame' | 'Crafted' | 'Minigame / Quest' | 'Shop / DLC';
   effect: string;
   acquisition: string;
+  bestiarySources?: string[];
 }
 
 export type MateriaColor =
@@ -414,7 +427,13 @@ export interface TransmuterRecipeEntry {
   id: string;
   name: string;
   craftLevel: number;
-  category: 'Genji Gear' | 'Enhanced Accessory' | 'Key Quest / Utility' | 'Consumable';
+  category:
+    | 'Consumable'
+    | 'Armor & Upgrades'
+    | 'Accessory'
+    | 'Enhanced Accessory'
+    | 'Genji Gear'
+    | 'Key Quest / Utility';
   materials: string;
   chipSource: string;
   bestiarySources?: string[];
@@ -423,7 +442,12 @@ export interface TransmuterRecipeEntry {
 export interface ItemEntry {
   id: string;
   name: string;
-  category: 'HP & MP Recovery' | 'Revival & Status' | 'Battle Offense & Utility' | 'Key Materials & Currency';
+  category:
+    | 'HP & MP Recovery'
+    | 'Revival & Status'
+    | 'Battle Offense & Utility'
+    | 'Crafting Materials'
+    | 'Key Materials & Currency';
   effect: string;
   acquisition: string;
   bestiarySources?: string[];
@@ -479,6 +503,9 @@ export interface SearchResultItem {
     | 'Arena Bout'
     | 'Regional Intel'
     | 'Date Companion'
+    | 'Chocobo Stop'
+    | 'Cache'
+    | 'Play Log Check'
     | 'Enemy Intel'
     | 'Weapon'
     | 'Armor'

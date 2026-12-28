@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { calcProgressPercent, getProgressSummary } from '../../data/progressIds';
+import { EXPLORATION_SITES } from '../../data/explorationSites';
+import { ALL_CACHE_IDS, ALL_CHOCOBO_STOP_IDS, calcProgressPercent, getPerfectJobId, getProgressSummary } from '../../data/progressIds';
 import {
   AFFINITY_PILLARS,
   CH12_DATE_COMPANIONS,
@@ -33,9 +34,11 @@ import { ScopeFilterBar } from '../ui/scopeFilter';
 import { matchesScope } from '../ui/scopeUtils';
 import { handleTabListKeyDown, scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
 import { DateCompanionDossierBody, OddJobDossierBody, ProtorelicDossierBody, RegionalIntelDossierBody } from './entryBodies';
+import { ExplorationSiteList } from './ExplorationSiteList';
 
 const WORLD_TABS = [
   { id: 'regions', label: 'World Intel' },
+  { id: 'explore', label: 'Stops & Caches' },
   { id: 'jobs', label: 'Odd Jobs' },
   { id: 'dates', label: 'Relationships & Dates' },
   { id: 'unlocks', label: 'Regional Unlocks' },
@@ -307,12 +310,14 @@ const OddJobCard = memo(function OddJobCard({
   job,
   title,
   checked,
+  perfect,
   spoilerSafe,
   toggleChecked,
 }: {
   job: OddJobEntry;
   title: string;
   checked: boolean;
+  perfect: boolean;
   spoilerSafe: boolean;
   toggleChecked: (id: string) => void;
 }) {
@@ -325,6 +330,11 @@ const OddJobCard = memo(function OddJobCard({
       onToggle={toggleChecked}
     >
       <OddJobDossierBody job={job} spoilerSafe={spoilerSafe} />
+      <label className="flex w-fit cursor-pointer items-center gap-1 text-xs font-semibold">
+        <AtlasCheckbox checked={perfect} onChange={() => toggleChecked(getPerfectJobId(job.id))}
+          ariaLabel={`Gold Star earned: ${title}`} />
+        Gold Star earned
+      </label>
     </TrackedCard>
   );
 });
@@ -368,6 +378,7 @@ function getWorldTab(anchor: string): WorldTab {
   const panel = WORLD_TAB_IDS.find((tab) => anchor === `world-panel-${tab}`);
   if (panel) return panel;
   if (anchor.startsWith('job-')) return 'jobs';
+  if (anchor.startsWith('stop-') || anchor.startsWith('cache-')) return 'explore';
   if (anchor.startsWith('date-') || DATE_GUIDES.some(({ id }) => id === anchor) || anchor === 'dates' || anchor === 'affinity' || anchor.startsWith('aff-')) return 'dates';
   return anchor === 'unlocks' ? 'unlocks' : 'regions';
 }
@@ -381,8 +392,10 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
   const [activeTab, setActiveTab] = useState<WorldTab>('regions');
   const [intelFilters, setIntelFilters] = useState(DEFAULT_INTEL_FILTERS);
   const [regionalLimit, setRegionalLimit] = useState(PAGE_SIZE);
+  const [exploreRegion, setExploreRegion] = useState(REGIONS[0]!);
   const [jobFilters, setJobFilters] = useState(DEFAULT_JOB_FILTERS);
   const [forcedVisibleId, setForcedVisibleId] = useState<string | null>(null);
+  const hideExploreBtnRef = useRef<HTMLButtonElement | null>(null);
   const [pillar, setPillar] = useState(AFFINITY_PILLARS[0]!);
   const [synergyChecks, setSynergyChecks] = useState<Record<string, boolean>>({});
   const checkedForHide = hideCompleted ? state.checked : null;
@@ -420,12 +433,12 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
   const matchingJobs = useMemo(() => {
     const tokens = tokenizeQuery(jobFilters.query);
     return jobIndex.filter(({ job, haystack }) => job.id === forcedVisibleId || (
-      matchesScope(job.scopes, activeScopes) &&
+      (matchesScope(job.scopes, activeScopes) || !state.checked[job.id] || !state.checked[getPerfectJobId(job.id)]) &&
       (jobFilters.region === 'All' || job.region === jobFilters.region) &&
       (jobFilters.companion === 'All' || job.affinityCompanion === jobFilters.companion) &&
       matchesFoldedTokens(haystack, tokens)
     ));
-  }, [activeScopes, forcedVisibleId, jobFilters, jobIndex]);
+  }, [activeScopes, forcedVisibleId, jobFilters, jobIndex, state.checked]);
 
   const visibleIntel = useMemo(() => {
     const groups: Record<IntelGroup, IndexedIntel[]> = { regional: [], proto: [], exc: [], mog: [], cls: [] };
@@ -440,9 +453,32 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
     : visibleIntel.regional,
   [visibleIntel.regional, regionalCount, regionalLimit]);
   const visibleJobs = useMemo(() => checkedForHide
-    ? matchingJobs.filter(({ job }) => !checkedForHide[job.id] || job.id === forcedVisibleId)
+    ? matchingJobs.filter(({ job }) => job.id === forcedVisibleId || !checkedForHide[job.id] || !checkedForHide[getPerfectJobId(job.id)])
     : matchingJobs,
   [checkedForHide, forcedVisibleId, matchingJobs]);
+  const explorationSites = useMemo(() => EXPLORATION_SITES.filter((site) => (
+    site.region === exploreRegion && (!checkedForHide?.[site.id] || site.id === forcedVisibleId)
+  )), [exploreRegion, checkedForHide, forcedVisibleId]);
+
+  const handleToggleExplorationSite = useCallback((siteId: string) => {
+    const willHide = hideCompleted && !state.checked[siteId] && siteId !== forcedVisibleId;
+    let fallbackFocusId: string | null = null;
+    if (willHide) {
+      const idx = explorationSites.findIndex((site) => site.id === siteId);
+      const nextSite = idx >= 0 ? (explorationSites[idx + 1] ?? explorationSites[idx - 1]) : undefined;
+      fallbackFocusId = nextSite ? `${nextSite.id}-check` : null;
+    }
+    toggleChecked(siteId);
+    if (willHide) {
+      if (fallbackFocusId) {
+        scheduleAnchorFocus(fallbackFocusId, () => {}, {
+          onFallback: () => hideExploreBtnRef.current?.focus(),
+        });
+      } else {
+        requestAnimationFrame(() => hideExploreBtnRef.current?.focus());
+      }
+    }
+  }, [explorationSites, forcedVisibleId, hideCompleted, state.checked, toggleChecked]);
 
   const companionJobs = useMemo(
     () => jobIndex.filter(({ job }) => job.affinityCompanion === pillar.companion),
@@ -464,11 +500,15 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
       setRegionalLimit(regionalLimitCovering(anchor, checkedForHideRef.current));
     }
     if (tab === 'jobs') setJobFilters(DEFAULT_JOB_FILTERS);
+    if (tab === 'explore') {
+      const site = EXPLORATION_SITES.find(({ id }) => id === anchor);
+      if (site) setExploreRegion(site.region);
+    }
     if (tab === 'dates') {
       const companion = AFFINITY_PILLARS.find(({ id }) => id === anchor);
       if (companion) setPillar(companion);
     }
-    setForcedVisibleId(tab === 'regions' || tab === 'jobs' ? anchor : null);
+    setForcedVisibleId(tab === 'regions' || tab === 'jobs' || tab === 'explore' ? anchor : null);
     return scheduleAnchorFocus(anchor, onConsumeNav, { fallbackId: `world-panel-${tab}` });
   }, [onConsumeNav, pendingNav]);
 
@@ -621,10 +661,9 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
                       type="button"
                       onClick={() => {
                         const nextFirstId = visibleIntel.regional[items.length]?.entry.id;
-                        const nextLimit = regionalLimit + PAGE_SIZE;
-                        setRegionalLimit(nextLimit);
-                        if (nextLimit >= regionalCount && nextFirstId) {
-                          requestAnimationFrame(() => document.getElementById(nextFirstId)?.focus({ preventScroll: true }));
+                        setRegionalLimit(regionalLimit + PAGE_SIZE);
+                        if (nextFirstId) {
+                          scheduleAnchorFocus(nextFirstId, () => {});
                         }
                       }}
                       className="atlas-btn-primary atlas-touch w-full px-4 py-2 text-sm sm:w-auto"
@@ -638,12 +677,43 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
           </>
         )}
 
+        {activeTab === 'explore' && (
+          <section className="atlas-card space-y-3 p-4">
+            <h2 className="font-atlas text-lg font-bold">Chocobo Stops &amp; Treasure Caches</h2>
+            <p className="text-sm text-[var(--text-secondary)]">
+              Raise each stop’s fallen sign to unlock fast travel and earn a Golden Plume. Open every chest in a cache before marking it complete.
+            </p>
+            <div className="flex flex-wrap items-end gap-2">
+              <label className={controlLabel}>
+                <span>Exploration region</span>
+                <select className={control} value={exploreRegion} onChange={({ target }) => {
+                  const region = REGIONS.find((entry) => entry === target.value);
+                  if (region) setExploreRegion(region);
+                  setForcedVisibleId(null);
+                }}>
+                  {REGIONS.map((region) => <option key={region}>{region}</option>)}
+                </select>
+              </label>
+              <button ref={hideExploreBtnRef} type="button" aria-pressed={hideCompleted} onClick={toggleHide}
+                className={`atlas-touch px-3 py-2 text-xs font-semibold ${hideCompleted ? 'atlas-btn-active' : 'atlas-btn-ghost'}`}>
+                Hide Completed
+              </button>
+            </div>
+            <p role="status" className="font-mono text-xs text-[var(--text-secondary)]">
+              Stops {summary.chocoboStopsDone}/{ALL_CHOCOBO_STOP_IDS.length} · Caches {summary.cachesDone}/{ALL_CACHE_IDS.length}
+            </p>
+            {explorationSites.length ? (
+              <ExplorationSiteList sites={explorationSites} checked={state.checked} toggleChecked={handleToggleExplorationSite} spoilerSafe={spoilerSafe} />
+            ) : <p className="text-sm">No unfinished stops or caches in this region.</p>}
+          </section>
+        )}
+
         {activeTab === 'jobs' && (
           <>
             <section className="atlas-card space-y-3 p-4">
               <h2 className="font-atlas text-lg font-bold">All 36 Odd Jobs</h2>
               <p className="text-sm text-[var(--text-secondary)]">
-                Each job awards 10 Party EXP. Aim for a Gold Star to earn the most affinity, and check the Hard Mode reward before replaying a job.
+                Each job awards 10 Party EXP. Check a Gold Star separately from the standard clear when the Quests menu shows it. Check the Hard Mode reward before replaying a job.
               </p>
               <ScopeFilterBar activeScopes={activeScopes} compact
                 onToggleScope={(scope) => { setForcedVisibleId(null); toggleScope(scope); }}
@@ -675,7 +745,7 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
                   Hide Completed
                 </button>
                 <p role="status" className="font-mono text-xs text-[var(--text-secondary)]">
-                  Showing {visibleJobs.length} of {ODD_JOBS.length} jobs
+                  Showing {visibleJobs.length} of {ODD_JOBS.length} jobs · Gold Stars {summary.perfectJobsDone}/{ODD_JOBS.length}
                 </p>
               </div>
             </section>
@@ -689,6 +759,7 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
                     job={job}
                     title={title}
                     checked={Boolean(state.checked[job.id])}
+                    perfect={Boolean(state.checked[getPerfectJobId(job.id)])}
                     spoilerSafe={spoilerSafe}
                     toggleChecked={toggleChecked}
                   />

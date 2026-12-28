@@ -10,6 +10,7 @@ import {
   WEAPONS,
 } from '../../data/arsenalTransmuterShops';
 import { BESTIARY_DROP_LOOKUP, type BestiaryDropTarget } from '../../data/bestiaryDropLookup';
+import { WEAPON_DETAILS } from '../../data/weaponDetails';
 import { getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { redactSpoilers } from '../../lib/spoiler';
@@ -21,6 +22,7 @@ import { AtlasCheckbox } from '../ui/AtlasCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { handleTabListKeyDown, scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
+import { WeaponDossierBody } from './entryBodies';
 
 const TABS = ['weapons', 'armor', 'accessories', 'materia', 'transmuter', 'items', 'shops'] as const;
 type ArsenalTab = (typeof TABS)[number];
@@ -54,14 +56,27 @@ const TAB_INFO = {
   transmuter: {
     label: 'Transmuter', heading: 'Item Transmuter Recipes', prefix: 'rec-', count: TRANSMUTER_RECIPES.length,
     filter: 'Category',
-    choices: ['Genji Gear', 'Enhanced Accessory', 'Key Quest / Utility', 'Consumable'] satisfies readonly TransmuterRecipeEntry['category'][],
+    choices: [
+      'Consumable',
+      'Armor & Upgrades',
+      'Accessory',
+      'Enhanced Accessory',
+      'Genji Gear',
+      'Key Quest / Utility',
+    ] satisfies readonly TransmuterRecipeEntry['category'][],
     searchHint: 'Recipe, level, ingredient, or enemy source',
   },
   items: {
-    label: 'Items & Materials', heading: 'Consumables & Key Materials', prefix: 'itm-', count: ITEMS.length,
+    label: 'Items & Materials', heading: 'Consumables, Materials & Key Items', prefix: 'itm-', count: ITEMS.length,
     filter: 'Category',
-    choices: ['HP & MP Recovery', 'Revival & Status', 'Battle Offense & Utility', 'Key Materials & Currency'] satisfies readonly ItemEntry['category'][],
-    searchHint: 'Item, effect, enemy drop, or shop',
+    choices: [
+      'HP & MP Recovery',
+      'Revival & Status',
+      'Battle Offense & Utility',
+      'Crafting Materials',
+      'Key Materials & Currency',
+    ] satisfies readonly ItemEntry['category'][],
+    searchHint: 'Item, material, effect, enemy drop, or shop',
   },
   shops: {
     label: 'Shops', heading: 'Shop Stock Tables', prefix: 'shop-', count: SHOPS.length,
@@ -78,7 +93,13 @@ function tabForAnchor(anchor: string): ArsenalTab | undefined {
 }
 
 const PAGE_SIZE = 40;
-const PAGED_CATALOGS = { armor: ARMOR, accessories: ACCESSORIES, materia: MATERIA };
+const PAGED_CATALOGS = {
+  armor: ARMOR,
+  accessories: ACCESSORIES,
+  materia: MATERIA,
+  transmuter: TRANSMUTER_RECIPES,
+  items: ITEMS,
+};
 type PagedTab = keyof typeof PAGED_CATALOGS;
 
 function isPagedTab(tab: ArsenalTab): tab is PagedTab {
@@ -95,7 +116,7 @@ const MATERIA_BADGES: Record<MateriaEntry['color'], string> = {
   'Summoning (Red)': 'atlas-badge-crimson',
 };
 
-function indexBestiaryTargets(entries: readonly (ItemEntry | TransmuterRecipeEntry)[]) {
+function indexBestiaryTargets(entries: readonly (ItemEntry | AccessoryEntry | TransmuterRecipeEntry)[]) {
   const targets = new Map<string, BestiaryDropTarget[]>();
   for (const entry of entries) {
     if (!entry.bestiarySources?.length) continue;
@@ -109,7 +130,7 @@ function indexBestiaryTargets(entries: readonly (ItemEntry | TransmuterRecipeEnt
   return targets;
 }
 
-const ENEMIES_BY_ITEM_ID = indexBestiaryTargets(ITEMS);
+const ENEMIES_BY_ITEM_ID = indexBestiaryTargets([...ITEMS, ...ACCESSORIES]);
 const ENEMIES_BY_RECIPE_ID = indexBestiaryTargets(TRANSMUTER_RECIPES);
 
 interface ItemShopLinks {
@@ -179,7 +200,7 @@ function buildSearchIndex(spoilerSafe: boolean): SearchIndex {
   return {
     weapons: index('weapons', WEAPONS, (w) => w.character, (w) => `${w.ability} ${w.chapter} ${w.acquisition} ${w.vendorFallbackNote}`),
     armor: index('armor', ARMOR, (a) => a.tier, (a) => `${a.statsSummary} ${a.acquisition}`),
-    accessories: index('accessories', ACCESSORIES, (a) => a.category, (a) => `${a.effect} ${a.acquisition}`),
+    accessories: index('accessories', ACCESSORIES, (a) => a.category, (a) => `${a.effect} ${a.acquisition}`, ENEMIES_BY_ITEM_ID),
     materia: index('materia', MATERIA, (m) => m.color, (m) => `${m.copyLimit} ${m.effect} ${m.acquisition} ${m.notes ?? ''}`),
     transmuter: index(
       'transmuter', TRANSMUTER_RECIPES, (r) => r.category,
@@ -211,16 +232,36 @@ function CatalogField({ label, text, spoilerSafe, allowReveal }: {
   );
 }
 
+const ENEMY_SOURCE_PREVIEW_COUNT = 6;
+
 function EnemySources({ enemies, spoilerSafe, onNavigateToTarget }: {
   enemies: readonly BestiaryDropTarget[];
   spoilerSafe: boolean;
   onNavigateToTarget: NavigateTarget;
 }) {
+  const [expanded, setExpanded] = useState(false);
+  const canCollapse = enemies.length > ENEMY_SOURCE_PREVIEW_COUNT;
+  const visible = canCollapse && !expanded ? enemies.slice(0, ENEMY_SOURCE_PREVIEW_COUNT) : enemies;
+
   return (
     <div className="space-y-2 border-t border-[var(--border-subtle)] pt-2">
-      <p className="font-mono text-xs font-semibold text-[var(--text-secondary)]">Enemy Intel Drop Sources</p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-mono text-xs font-semibold text-[var(--text-secondary)]">
+          Enemy Intel Drop Sources ({enemies.length})
+        </p>
+        {canCollapse && (
+          <button
+            type="button"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((prev) => !prev)}
+            className="atlas-btn-ghost atlas-touch px-2.5 py-1 text-xs font-semibold"
+          >
+            {expanded ? 'Show fewer' : `Show all ${enemies.length} enemies`}
+          </button>
+        )}
+      </div>
       <div className="flex flex-wrap gap-2">
-        {enemies.map((enemy) => (
+        {visible.map((enemy) => (
           <button key={enemy.id} type="button" onClick={() => onNavigateToTarget('bestiary', enemy.id)}
             className="atlas-btn-ghost atlas-touch inline-flex items-center gap-2 px-3 py-2 text-left text-xs font-semibold">
             <Skull className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
@@ -276,15 +317,7 @@ const ArsenalCard = memo(function ArsenalCard({ row, spoilerSafe, mastered, togg
   let body: ReactNode;
   switch (tab) {
     case 'weapons':
-      body = (
-        <>
-          <p className="text-sm font-semibold text-[var(--accent-gold-strong)]">{entry.ability} · {entry.chapter}</p>
-          <CatalogField label="Location" text={entry.acquisition} spoilerSafe={spoilerSafe} allowReveal />
-          <div className="atlas-inset p-2.5">
-            <CatalogField label="If you missed it" text={entry.vendorFallbackNote} spoilerSafe={spoilerSafe} />
-          </div>
-        </>
-      );
+      body = <WeaponDossierBody weapon={entry} details={WEAPON_DETAILS[entry.id]!} spoilerSafe={spoilerSafe} showCharacter={false} />;
       break;
     case 'armor':
       body = (
@@ -297,7 +330,7 @@ const ArsenalCard = memo(function ArsenalCard({ row, spoilerSafe, mastered, togg
     case 'accessories':
     case 'materia':
     case 'items': {
-      const enemies = tab === 'items' ? ENEMIES_BY_ITEM_ID.get(entry.id) : undefined;
+      const enemies = ENEMIES_BY_ITEM_ID.get(entry.id);
       const shops = tab === 'items' ? SHOPS_BY_ITEM_ID.get(entry.id) : undefined;
       body = (
         <>
@@ -558,8 +591,8 @@ export function ArsenalTransmuterView({
               const nextFirstId = visibleEntries[page.length]?.entry.id;
               const nextLimit = (pageLimits[activeTab] ?? PAGE_SIZE) + PAGE_SIZE;
               setPageLimits((current) => ({ ...current, [activeTab]: nextLimit }));
-              if (nextLimit >= visibleEntries.length && nextFirstId) {
-                requestAnimationFrame(() => document.getElementById(nextFirstId)?.focus({ preventScroll: true }));
+              if (nextFirstId) {
+                scheduleAnchorFocus(nextFirstId, () => {});
               }
             }}
             className="atlas-btn-primary atlas-touch w-full px-4 py-2 text-sm sm:w-auto"

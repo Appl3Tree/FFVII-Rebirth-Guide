@@ -102,7 +102,7 @@ for (let i = 0; i < safeIndex.length; i += 1) {
   );
 }
 
-// All 1,044 trackable IDs & expanded catalog counts exist in the search index
+// Guide Checklist and Play Log IDs must all resolve in global search.
 for (const id of ALL_TRACKABLE_IDS) {
   check(safeIds.has(id), `Trackable ID "${id}" missing from search index`);
 }
@@ -111,14 +111,21 @@ const kindCounts = new Map();
 for (const item of safeIndex) {
   kindCounts.set(item.kind, (kindCounts.get(item.kind) ?? 0) + 1);
 }
-check(kindCounts.size === 25, `Expected 25 search kinds, got ${kindCounts.size}`);
+check(kindCounts.size === 28, `Expected 28 search kinds, got ${kindCounts.size}`);
 for (const [kind, expectedCount] of [
+  ['Chocobo Stop', 48],
+  ['Cache', 49],
+  ['Play Log Check', 50],
   ["Queen's Blood Card", 145],
   ['Arena Bout', 44],
   ['Regional Intel', 118],
   ['Date Companion', 6],
   ['Armor', 68],
   ['Accessory', 98],
+  ['Materia', 88],
+  ['Transmuter Recipe', 110],
+  ['Item', 109],
+  ['Shop', 25],
   ['Enemy Intel', 230],
 ]) {
   check(

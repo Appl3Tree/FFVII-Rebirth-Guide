@@ -50,7 +50,7 @@ const KEY_TOP_HIT_QUERIES: ReadonlyArray<{
 ];
 
 describe('Gaia Expedition Atlas search index & ranking', () => {
-  it('builds a cached 1,400+ record index covering all 1,044 trackable IDs with exact safe/full parity', () => {
+  it('indexes the Guide Checklist and separate Play Log tasks in both spoiler modes', () => {
     const safeA = getSearchIndex(true);
     const safeB = getSearchIndex(true);
     const fullA = getSearchIndex(false);
@@ -73,13 +73,20 @@ describe('Gaia Expedition Atlas search index & ranking', () => {
     for (const item of safeA) {
       kindCounts.set(item.kind, (kindCounts.get(item.kind) ?? 0) + 1);
     }
-    expect(kindCounts.size).toBe(25);
+    expect(kindCounts.size).toBe(28);
+    expect(kindCounts.get('Chocobo Stop')).toBe(48);
+    expect(kindCounts.get('Cache')).toBe(49);
+    expect(kindCounts.get('Play Log Check')).toBe(50);
     expect(kindCounts.get("Queen's Blood Card")).toBe(145);
     expect(kindCounts.get('Arena Bout')).toBe(44);
     expect(kindCounts.get('Regional Intel')).toBe(118);
     expect(kindCounts.get('Date Companion')).toBe(6);
     expect(kindCounts.get('Armor')).toBe(68);
     expect(kindCounts.get('Accessory')).toBe(98);
+    expect(kindCounts.get('Materia')).toBe(88);
+    expect(kindCounts.get('Transmuter Recipe')).toBe(110);
+    expect(kindCounts.get('Item')).toBe(109);
+    expect(kindCounts.get('Shop')).toBe(25);
     expect(kindCounts.get('Enemy Intel')).toBe(230);
   });
 
@@ -189,8 +196,8 @@ describe('Gaia Expedition Atlas search index & ranking', () => {
 });
 
 describe('progressLabels coverage & spoiler redaction', () => {
-  it('resolves non-empty human-readable labels for 100% of all 1,044 trackable IDs without spoiler leaks', () => {
-    expect(ALL_TRACKABLE_IDS).toHaveLength(1044);
+  it('resolves human-readable labels for Guide Checklist and Play Log progress without spoiler leaks', () => {
+    expect(ALL_TRACKABLE_IDS).toHaveLength(1191);
 
     const spoilerPatterns = BANNED_SPOILER_TERMS.map(
       (term) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'),

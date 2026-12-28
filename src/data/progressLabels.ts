@@ -1,5 +1,7 @@
 import { WEAPONS } from './arsenalTransmuterShops';
 import { ENEMY_INTEL_BESTIARY } from './enemyIntelBestiary';
+import { EXPLORATION_SITES } from './explorationSites';
+import { ALL_HARD_CHAPTER_IDS, getPerfectJobId } from './progressIds';
 import { STORY_WALKTHROUGH } from './storyWalkthrough';
 import { FF7RB_ACHIEVEMENTS } from './trophiesAndEditions';
 import {
@@ -40,7 +42,13 @@ function buildProgressLabels(spoilerSafe: boolean): Map<string, string> {
       job.id,
       `Odd Job #${String(job.number).padStart(2, '0')}: ${job.name} (${job.region})`,
     );
+    setLabel(getPerfectJobId(job.id), `Gold Star: ${job.name}`);
   }
+
+  for (const site of EXPLORATION_SITES) {
+    setLabel(site.id, `${site.kind} (${site.region}): ${site.name}`);
+  }
+  ALL_HARD_CHAPTER_IDS.forEach((id, index) => setLabel(id, `Hard Mode clear: Chapter ${index + 1}`));
 
   for (const proto of PROTORELICS) {
     const name = safeTitle(proto.name, proto.spoilerSafeName, spoilerSafe);
@@ -130,7 +138,7 @@ function getLabelMap(spoilerSafe: boolean): Map<string, string> {
 }
 
 /**
- * Returns a human-readable, spoiler-aware label for every trackable ID (all 1,044 IDs).
+ * Returns a human-readable, spoiler-aware label for guide and Play Log checks.
  */
 export function getProgressLabel(id: string, spoilerSafe: boolean): string {
   const map = getLabelMap(spoilerSafe);

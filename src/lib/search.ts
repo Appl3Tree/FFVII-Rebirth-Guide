@@ -8,7 +8,10 @@ import {
   WEAPONS,
 } from '../data/arsenalTransmuterShops';
 import { CHAPTER_META } from '../data/chapterMeta';
+import { WEAPON_DETAILS } from '../data/weaponDetails';
 import { ENEMY_INTEL_BESTIARY } from '../data/enemyIntelBestiary';
+import { EXPLORATION_SITES } from '../data/explorationSites';
+import { ALL_HARD_CHAPTER_IDS, getPerfectJobId } from '../data/progressIds';
 import { STORY_WALKTHROUGH } from '../data/storyWalkthrough';
 import { FF7RB_ACHIEVEMENTS } from '../data/trophiesAndEditions';
 import {
@@ -182,7 +185,39 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       targetChapter: job.chapter,
       targetAnchorId: job.id,
     });
+    pushSanitized(items, spoilerSafe, {
+      id: getPerfectJobId(job.id),
+      kind: 'Play Log Check',
+      title: `Gold Star: ${job.name}`,
+      subtitle: `${job.region} · Ch. ${job.chapter}`,
+      keywords: `Perfectly Executed Odd Jobs Play Log ${job.goldStarTip}`,
+      targetView: 'world',
+      targetAnchorId: job.id,
+    });
   }
+
+  for (const site of EXPLORATION_SITES) {
+    pushSanitized(items, spoilerSafe, {
+      id: site.id,
+      kind: site.kind,
+      title: site.kind === 'Chocobo Stop' ? `Chocobo Stop: ${site.name}` : site.name,
+      subtitle: `${site.region} · Ch. ${site.chapter}`,
+      keywords: `${site.id} ${site.directions} ${site.chests?.join(' ') ?? 'Golden Plume Cushion'}`,
+      targetView: 'world',
+      targetAnchorId: site.id,
+    });
+  }
+
+  ALL_HARD_CHAPTER_IDS.forEach((id, index) => pushSanitized(items, spoilerSafe, {
+    id,
+    kind: 'Play Log Check',
+    title: `Hard Mode clear: Chapter ${index + 1}`,
+    subtitle: 'Postgame · Chapter Select',
+    keywords: 'Hard Mode chapter clear Play Log Of Hardy Stock',
+    targetView: 'walkthrough',
+    targetChapter: 14,
+    targetAnchorId: id,
+  }));
 
   // 4. Protorelics (28)
   for (const proto of PROTORELICS) {
@@ -443,6 +478,8 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         wpn.character,
         wpn.ability,
         wpn.chapter,
+        WEAPON_DETAILS[wpn.id]?.abilityEffect ?? '',
+        WEAPON_DETAILS[wpn.id]?.proficiency ?? '',
         wpn.acquisition,
         wpn.vendorFallbackNote,
       ].join(' '),

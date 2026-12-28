@@ -111,7 +111,7 @@ describe('FFVII Rebirth storage, progressIds, sync conflict merge, backup valida
     });
   });
 
-  it('maintains zero runtime imports in progressIds.ts, exact 1,044 trackable IDs, 5-platform accounting, and strict <100% clamp', () => {
+  it('keeps independent Play Log progress in backups without changing the Guide Checklist totals', () => {
     const progressSource = fs.readFileSync(
       new URL('../src/data/progressIds.ts', import.meta.url),
       'utf8',
@@ -147,9 +147,9 @@ describe('FFVII Rebirth storage, progressIds, sync conflict merge, backup valida
     expect([...VALID_NOTE_KEYS]).toEqual([...PROGRESS_VALID_NOTE_KEYS]);
     expect([...VALID_WATCHPOINT_IDS]).toEqual([...PROGRESS_VALID_WATCHPOINT_IDS]);
 
-    expect(ALL_TRACKABLE_IDS).toHaveLength(1044);
+    expect(ALL_TRACKABLE_IDS).toHaveLength(1191);
     expect(ALL_TRACKABLE_IDS.length).toBeLessThanOrEqual(MAX_CHECKED_KEYS);
-    expect(new Set(ALL_TRACKABLE_IDS).size).toBe(1044);
+    expect(new Set(ALL_TRACKABLE_IDS).size).toBe(1191);
     expect(ALL_TRACKABLE_IDS.join(',').length).toBeLessThanOrEqual(39600);
     for (const id of ALL_TRACKABLE_IDS) {
       expect(isSafeStorageKey(id), `unsafe trackable id "${id}"`).toBe(true);
@@ -180,6 +180,15 @@ describe('FFVII Rebirth storage, progressIds, sync conflict merge, backup valida
     expect(switchEmpty.overallTotal).toBe(983);
     expect(switchEmpty.overallDone).toBe(0);
     expect(switchEmpty.overallPercent).toBe(0);
+
+    const siteOnly = parsePersistedState({ checked: {
+      'stop-48': true, 'cache-49': true, 'perfect-job-01': true, 'hard-ch-14': true,
+    } });
+    const restored = parseAndValidateBackupJson(serializeBackupJson(siteOnly, GUIDE_SLUG), GUIDE_SLUG);
+    expect(getProgressSummary(restored.checked, 'ps5')).toMatchObject({
+      chocoboStopsDone: 1, cachesDone: 1, perfectJobsDone: 1, hardChaptersDone: 1,
+      jobsDone: 0, stepsDone: 0, worldIntelDone: 0, overallDone: 0,
+    });
 
     // Full completion excluding Platinum wrapper ach-01
     const allExceptPlat: Record<string, true> = {};
@@ -217,7 +226,7 @@ describe('FFVII Rebirth storage, progressIds, sync conflict merge, backup valida
     expect(fullPlat.overallPercent).toBe(100);
 
     const fullBackupState = parsePersistedState({ checked: allWithPlat });
-    expect(Object.keys(fullBackupState.checked)).toHaveLength(1044);
+    expect(Object.keys(fullBackupState.checked)).toHaveLength(1191);
     expect(parseAndValidateBackupJson(serializeBackupJson(fullBackupState, GUIDE_SLUG), GUIDE_SLUG)).toEqual(
       fullBackupState,
     );
@@ -535,7 +544,7 @@ describe('FFVII Rebirth storage, progressIds, sync conflict merge, backup valida
     }
   });
 
-  it('rejects prototype keys, BiDi/control chars, polluted objects, enforces 1,044-ID allowlist, and stays 1:1 in lockstep with firestore.rules', () => {
+  it('rejects prototype keys, BiDi/control chars, polluted objects, and IDs outside the allowlist', () => {
     expect(isSafeStorageKey('Constructor')).toBe(false);
     expect(isSafeStorageKey('PROTOTYPE')).toBe(false);
     expect(isSafeStorageKey('__PROTO__')).toBe(false);
@@ -601,7 +610,7 @@ describe('FFVII Rebirth storage, progressIds, sync conflict merge, backup valida
       }),
     ).toEqual({ 'step-01': true });
 
-    // Crafted backup with unknown syntax-valid IDs cannot poison or lock out the 1,044-ID allowlist
+    // Valid-looking foreign IDs cannot consume the slots for real progress.
     const craftedUnknownBackup = parseAndValidateBackupJson(
       JSON.stringify({
         format: EXPORT_FORMAT_ID,

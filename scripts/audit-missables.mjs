@@ -64,6 +64,7 @@ async function loadModules() {
     export * as progressLabels from './src/data/progressLabels.ts';
     export * as chapterMeta from './src/data/chapterMeta.ts';
     export * as storyWalkthrough from './src/data/storyWalkthrough.ts';
+    export { EXPLORATION_SITES } from './src/data/explorationSites.ts';
     export * as worldIntel from './src/data/worldIntelAndJobs.ts';
     export * as troveSim from './src/data/troveMinigamesSim.ts';
     export * as bestiary from './src/data/enemyIntelBestiary.ts';
@@ -502,6 +503,7 @@ scanCleanTree(
   {
     CRITICAL_WATCHPOINTS,
     REGION_INTEL_SUMMARIES,
+    explorationSites: mods.EXPLORATION_SITES,
     ODD_JOBS,
     EXCAVATIONS,
     MOOGLE_EMPORIUMS,

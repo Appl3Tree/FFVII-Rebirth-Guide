@@ -20,10 +20,12 @@ async function loadModules() {
     export * as progressLabels from './src/data/progressLabels.ts';
     export * as chapterMeta from './src/data/chapterMeta.ts';
     export * as storyWalkthrough from './src/data/storyWalkthrough.ts';
+    export { EXPLORATION_SITES } from './src/data/explorationSites.ts';
     export * as worldIntel from './src/data/worldIntelAndJobs.ts';
     export * as troveSim from './src/data/troveMinigamesSim.ts';
     export * as bestiary from './src/data/enemyIntelBestiary.ts';
     export * as arsenal from './src/data/arsenalTransmuterShops.ts';
+    export { WEAPON_DETAILS } from './src/data/weaponDetails.ts';
     export * as dropLookup from './src/data/bestiaryDropLookup.ts';
     export * as trophies from './src/data/trophiesAndEditions.ts';
   `;
@@ -126,6 +128,10 @@ const {
   ALL_TRACKABLE_IDS,
   VALID_WATCHPOINT_IDS,
   ALL_STEP_IDS,
+  ALL_CHOCOBO_STOP_IDS,
+  ALL_CACHE_IDS,
+  ALL_HARD_CHAPTER_IDS,
+  getPerfectJobId,
   CHRONOLOGICAL_STEP_IDS,
   ALL_JOB_IDS,
   ALL_PROTO_IDS,
@@ -154,6 +160,7 @@ const {
 const { getProgressLabel } = mods.progressLabels;
 const { CHAPTER_META, CRITICAL_WATCHPOINTS } = mods.chapterMeta;
 const { STORY_WALKTHROUGH } = mods.storyWalkthrough;
+const { EXPLORATION_SITES } = mods;
 const {
   REGION_INTEL_SUMMARIES,
   ODD_JOBS,
@@ -180,6 +187,7 @@ const {
 } = mods.troveSim;
 const { ENEMY_INTEL_BESTIARY, ENEMY_SKILL_LIST } = mods.bestiary;
 const { WEAPONS, ARMOR, ACCESSORIES, MATERIA, TRANSMUTER_RECIPES, ITEMS, SHOPS } = mods.arsenal;
+const { WEAPON_DETAILS } = mods;
 const { BESTIARY_DROP_LOOKUP } = mods.dropLookup;
 const {
   FF7RB_ACHIEVEMENTS,
@@ -333,15 +341,16 @@ check(
 );
 
 check(WEAPONS.length === 49, `WEAPONS expected 49, got ${WEAPONS.length}`);
+assertSetEquality(new Set(Object.keys(WEAPON_DETAILS)), WEAPONS.map((w) => w.id), 'WEAPON_DETAILS parity with WEAPONS');
 check(ARMOR.length === 68, `ARMOR expected 68, got ${ARMOR.length}`);
 check(ACCESSORIES.length === 98, `ACCESSORIES expected 98, got ${ACCESSORIES.length}`);
-check(MATERIA.length === 85, `MATERIA expected 85, got ${MATERIA.length}`);
+check(MATERIA.length === 88, `MATERIA expected 88, got ${MATERIA.length}`);
 check(
-  TRANSMUTER_RECIPES.length === 26,
-  `TRANSMUTER_RECIPES expected 26, got ${TRANSMUTER_RECIPES.length}`,
+  TRANSMUTER_RECIPES.length === 110,
+  `TRANSMUTER_RECIPES expected 110, got ${TRANSMUTER_RECIPES.length}`,
 );
-check(ITEMS.length === 48, `ITEMS expected 48, got ${ITEMS.length}`);
-check(SHOPS.length === 23, `SHOPS expected 23, got ${SHOPS.length}`);
+check(ITEMS.length === 109, `ITEMS expected 109, got ${ITEMS.length}`);
+check(SHOPS.length === 25, `SHOPS expected 25, got ${SHOPS.length}`);
 
 check(
   FF7RB_ACHIEVEMENTS.length === 61,
@@ -419,7 +428,31 @@ assertSetEquality(wpnIds, ALL_WEAPON_IDS, 'ALL_WEAPON_IDS');
 assertSetEquality(eiIds, ALL_BESTIARY_IDS, 'ALL_BESTIARY_IDS');
 assertSetEquality(achIds, ALL_ACHIEVEMENT_IDS, 'ALL_ACHIEVEMENT_IDS');
 
-check(ALL_TRACKABLE_IDS.length === 1044, `ALL_TRACKABLE_IDS expected 1044, got ${ALL_TRACKABLE_IDS.length}`);
+const explorationIds = assertUniqueIds(EXPLORATION_SITES, 'EXPLORATION_SITES');
+assertSetEquality(
+  new Set(EXPLORATION_SITES.filter(({ kind }) => kind === 'Chocobo Stop').map(({ id }) => id)),
+  ALL_CHOCOBO_STOP_IDS,
+  'Chocobo Stop checklist IDs',
+);
+assertSetEquality(
+  new Set(EXPLORATION_SITES.filter(({ kind }) => kind === 'Cache').map(({ id }) => id)),
+  ALL_CACHE_IDS,
+  'Treasure Cache checklist IDs',
+);
+const stepsById = new Map(STORY_WALKTHROUGH.map((step) => [step.id, step]));
+for (const site of EXPLORATION_SITES) {
+  const step = stepsById.get(site.stepId);
+  check(step?.chapter === site.chapter && step?.region === site.region, `${site.id} is not in its route chapter and region`);
+  check(Boolean(site.name.trim() && site.directions.trim()), `${site.id} requires a name and directions`);
+  check(site.kind === 'Cache' ? site.chests?.length > 0 : site.chests === undefined, `${site.id} chest data does not match its kind`);
+}
+for (const region of REGION_INTEL_SUMMARIES) {
+  const sites = EXPLORATION_SITES.filter((site) => site.region === region.region);
+  check(sites.filter(({ kind }) => kind === 'Chocobo Stop').length === region.chocoboStops, `${region.region} Chocobo Stop count disagrees`);
+  check(sites.filter(({ kind }) => kind === 'Cache').length === region.caches, `${region.region} Cache count disagrees`);
+}
+check(EXPLORATION_SITES.reduce((n, site) => n + (site.chests?.length ?? 0), 0) === 113, 'Cache directory expects 113 chest locations');
+check(ALL_TRACKABLE_IDS.length === 1191, `ALL_TRACKABLE_IDS expected 1191, got ${ALL_TRACKABLE_IDS.length}`);
 const allCatalogTrackable = [
   ...stepIds,
   ...jobIds,
@@ -440,12 +473,13 @@ const allCatalogTrackable = [
   ...wpnIds,
   ...eiIds,
   ...achIds,
+  ...explorationIds,
+  ...ODD_JOBS.map(({ id }) => getPerfectJobId(id)),
+  ...CHAPTER_META.map(({ chapter }) => `hard-ch-${String(chapter).padStart(2, '0')}`),
 ];
 const allCatalogTrackableSet = new Set(allCatalogTrackable);
-check(
-  allCatalogTrackableSet.size === 1044 && allCatalogTrackable.length === 1044,
-  `Global trackable IDs expected 1044 unique, got ${allCatalogTrackableSet.size} unique / ${allCatalogTrackable.length} total`,
-);
+check(allCatalogTrackableSet.size === allCatalogTrackable.length, 'Duplicate IDs across tracked catalogs');
+check(ALL_HARD_CHAPTER_IDS.length === CHAPTER_META.length, 'Hard Mode clear count does not match story chapters');
 assertSetEquality(allCatalogTrackableSet, ALL_TRACKABLE_IDS, 'ALL_TRACKABLE_IDS global parity');
 check(
   VALID_WATCHPOINT_IDS.length === 8,
@@ -517,25 +551,21 @@ for (const { prop, validSet, label } of linkSpec) {
   assertSetEquality(covered, validSet, `STORY_WALKTHROUGH inline coverage for ${label}`);
 }
 
-// 5. 100% verbatim parity for BESTIARY_DROP_LOOKUP vs ITEMS, TRANSMUTER_RECIPES, ENEMY_INTEL_BESTIARY
+// 5. Every source on a catalog card must resolve to the canonical Bestiary row.
 const bestiaryById = new Map(ENEMY_INTEL_BESTIARY.map((e) => [e.id, e]));
+const lootCatalog = [...ITEMS, ...ACCESSORIES];
 const referencedEnemyNames = new Set();
-for (const item of ITEMS) {
-  for (const src of item.bestiarySources ?? []) {
-    referencedEnemyNames.add(src);
-  }
-}
-for (const rec of TRANSMUTER_RECIPES) {
-  for (const src of rec.bestiarySources ?? []) {
-    referencedEnemyNames.add(src);
-  }
+for (const entry of [...lootCatalog, ...TRANSMUTER_RECIPES]) {
+  const sources = entry.bestiarySources ?? [];
+  check(new Set(sources).size === sources.length, `Duplicate enemy sources on ${entry.id}`);
+  for (const name of sources) referencedEnemyNames.add(name);
 }
 
 const lookupKeys = new Set(Object.keys(BESTIARY_DROP_LOOKUP));
 assertSetEquality(
   lookupKeys,
   referencedEnemyNames,
-  'BESTIARY_DROP_LOOKUP keys vs ITEMS/TRANSMUTER_RECIPES bestiarySources',
+  'BESTIARY_DROP_LOOKUP keys vs item, accessory, and recipe sources',
 );
 
 for (const [key, target] of Object.entries(BESTIARY_DROP_LOOKUP)) {
@@ -575,6 +605,87 @@ for (const shop of SHOPS) {
         !PLACEHOLDER_PRICE_RE.test(row.price),
       `SHOPS[${shop.id}].stock[${i}] placeholder or non-numeric price: "${row.price}"`,
     );
+  }
+}
+
+// 6.1 Every ITEMS[].shopSources entry must resolve to a SHOPS[].name using ArsenalTransmuterView's exact rule
+const SHOP_NAMES = SHOPS.map((shop) => shop.name);
+for (const item of ITEMS) {
+  for (const source of item.shopSources ?? []) {
+    const matched = SHOP_NAMES.some(
+      (shopName) => source === shopName || source.startsWith(`${shopName} (`),
+    );
+    check(
+      matched,
+      `ITEMS[${item.id}] (${item.name}).shopSources entry "${source}" does not match any SHOPS[].name`,
+    );
+  }
+}
+
+// 6a. Complete catalog closure: every recipe ingredient and every Bestiary drop/steal/morph item
+//     must resolve to an entry in ITEMS, ARMOR, ACCESSORIES, WEAPONS, or MATERIA.
+const ALL_CATALOG_ITEM_NAMES = new Set(
+  [...ITEMS, ...ARMOR, ...ACCESSORIES, ...WEAPONS, ...MATERIA].map((entry) =>
+    entry.name.toLowerCase(),
+  ),
+);
+
+for (const rec of TRANSMUTER_RECIPES) {
+  for (const part of rec.materials.split(',')) {
+    const ing = part
+      .trim()
+      .replace(/\s*[×x]\s*\d+(?:\s*\(\d+\))?$/i, '')
+      .trim();
+    check(
+      Boolean(ing) && ALL_CATALOG_ITEM_NAMES.has(ing.toLowerCase()),
+      `TRANSMUTER_RECIPES[${rec.id}] (${rec.name}) references unknown ingredient "${ing}"`,
+    );
+  }
+}
+
+const lootCatalogByName = new Map(lootCatalog.map((entry) => [entry.name.toLowerCase(), entry]));
+const enemyNamesByLootId = new Map();
+// These quest chest and Hard Mode rewards are not part of the regular Assess loot table.
+const supplementalLoot = new Map([
+  ['itm-41', 'Quetzalcoatl'], ['itm-42', 'Mindflayer'], ['itm-43', 'Tonberry King'],
+  ['itm-44', 'Great Malboro'], ['itm-45', 'Jabberwock'], ['itm-46', 'King Zu'],
+  ['itm-47', 'Ogre Raider'], ['itm-49', 'Brineborn Demon'], ['itm-50', 'Hueyacoatl'], ['itm-51', 'Sea Dragon'],
+]);
+for (const foe of ENEMY_INTEL_BESTIARY) {
+  if (foe.dropsStealMorph === 'None') continue;
+  for (const part of foe.dropsStealMorph.split('·')) {
+    const match = /^(?:Drop|Rare|Steal|Morph):\s*(.+)$/.exec(part.trim());
+    check(Boolean(match), `${foe.id} has malformed loot: "${part}"`);
+    if (!match) continue;
+    const loot = match[1].trim();
+    const entry = lootCatalogByName.get(loot.toLowerCase());
+    check(Boolean(entry), `${foe.id} (${foe.name}) has no source card for loot "${loot}"`);
+    if (!entry) continue;
+    let sources = enemyNamesByLootId.get(entry.id);
+    if (!sources) enemyNamesByLootId.set(entry.id, sources = new Set());
+    sources.add(foe.name);
+  }
+}
+for (const entry of lootCatalog) {
+  const sources = enemyNamesByLootId.get(entry.id) ?? new Set();
+  const extra = supplementalLoot.get(entry.id);
+  if (extra) sources.add(extra);
+  assertSetEquality(new Set(entry.bestiarySources), sources, `${entry.id} ${entry.name}: enemy loot pairs`);
+}
+
+// 6a.2 Validate optional read-only walkthrough ref*Ids against MATERIA / ARMOR / ACCESSORIES
+const materiaIds = new Set(MATERIA.map((m) => m.id));
+const armorIds = new Set(ARMOR.map((a) => a.id));
+const accessoryIds = new Set(ACCESSORIES.map((a) => a.id));
+for (const step of STORY_WALKTHROUGH) {
+  for (const id of step.refMateriaIds ?? []) {
+    check(materiaIds.has(id), `STORY_WALKTHROUGH[${step.id}].refMateriaIds unknown Materia "${id}"`);
+  }
+  for (const id of step.refArmorIds ?? []) {
+    check(armorIds.has(id), `STORY_WALKTHROUGH[${step.id}].refArmorIds unknown Armor "${id}"`);
+  }
+  for (const id of step.refAccessoryIds ?? []) {
+    check(accessoryIds.has(id), `STORY_WALKTHROUGH[${step.id}].refAccessoryIds unknown Accessory "${id}"`);
   }
 }
 
@@ -630,6 +741,7 @@ const exportedDataRoots = {
   CHAPTER_META,
   CRITICAL_WATCHPOINTS,
   STORY_WALKTHROUGH,
+  EXPLORATION_SITES,
   REGION_INTEL_SUMMARIES,
   ODD_JOBS,
   PROTORELICS,
@@ -654,6 +766,7 @@ const exportedDataRoots = {
   ENEMY_SKILL_LIST,
   BESTIARY_DROP_LOOKUP,
   WEAPONS,
+  WEAPON_DETAILS,
   ARMOR,
   ACCESSORIES,
   MATERIA,
@@ -708,5 +821,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `[audit:data] PASS — ${ALL_TRACKABLE_IDS.length} labeled trackable IDs; all ${linkSpec.length} walkthrough checklists cover their full catalogs; 169 World Intel, 6 Dates, 145 Cards, 108 Sim & Arena Bouts, 230 Bestiary dossiers, 68 Armor, 98 Accessories; zero hygiene/jargon/import violations.`,
+  `[audit:data] PASS — ${ALL_TRACKABLE_IDS.length} labeled trackable IDs; all ${linkSpec.length} walkthrough checklists cover their full catalogs; 169 World Intel, 6 Dates, 145 Cards, 108 Sim & Arena Bouts, 230 Bestiary dossiers, 68 Armor, 98 Accessories, 110 Transmuter Recipes, 109 Items & Materials, 25 Shops (100% ingredient & loot closure); zero hygiene/jargon/import violations.`,
 );

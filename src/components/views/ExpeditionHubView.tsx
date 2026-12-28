@@ -1,7 +1,10 @@
 import { useMemo, type ReactNode } from 'react';
 import { ArrowRight, Award, Bookmark, Gem, Globe2, ShieldAlert, Skull, Swords } from 'lucide-react';
 import { CHAPTER_META, CRITICAL_WATCHPOINTS } from '../../data/chapterMeta';
-import { getProgressSummary, STEP_ORDER_BY_ID } from '../../data/progressIds';
+import {
+  ALL_CACHE_IDS, ALL_CHOCOBO_STOP_IDS, ALL_HARD_CHAPTER_IDS, ALL_JOB_IDS,
+  getProgressSummary, STEP_ORDER_BY_ID,
+} from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { safeTitle } from '../../lib/spoiler';
 import { parseRouteBookmark } from '../../lib/storage';
@@ -177,7 +180,7 @@ export function ExpeditionHubView({
             percent={summary.overallPercent}
           />
           <p className="text-xs text-[var(--text-secondary)]">
-            Confirm your Chocobo Stops, Caches, Gold-Star Odd Jobs, and Hard Mode chapter clears in the in-game Play Log.
+            This measures the guide’s main checklist, not the in-game Play Log. Track the extra Play Log goals separately below.
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -211,6 +214,12 @@ export function ExpeditionHubView({
             <ProgressMeter label="Shinra Manor VR" done={summary.shinraSimDone} total={summary.shinraSimTotal} accent="atlas-progress-crimson" />
             <ProgressMeter label="Musclehead Colosseum" done={summary.colosseumDone} total={summary.colosseumTotal} accent="atlas-progress-crimson" />
             <ProgressMeter label="Beast Battleground" done={summary.beastBgDone} total={summary.beastBgTotal} accent="atlas-progress-crimson" />
+          </ProgressCard>
+          <ProgressCard title="Play Log Checklists">
+            <ProgressMeter label="Chocobo Stops" done={summary.chocoboStopsDone} total={ALL_CHOCOBO_STOP_IDS.length} />
+            <ProgressMeter label="Treasure Caches" done={summary.cachesDone} total={ALL_CACHE_IDS.length} accent="atlas-progress-gold" />
+            <ProgressMeter label="Gold-Star Odd Jobs" done={summary.perfectJobsDone} total={ALL_JOB_IDS.length} accent="atlas-progress-gold" />
+            <ProgressMeter label="Hard Mode Chapter Clears" done={summary.hardChaptersDone} total={ALL_HARD_CHAPTER_IDS.length} accent="atlas-progress-crimson" />
           </ProgressCard>
           <ProgressCard title="Enemy Intel & Platform Awards">
             <ProgressMeter label="Enemy Intel Assessed" done={summary.bestiaryDone} total={summary.bestiaryTotal} accent="atlas-progress-crimson" />

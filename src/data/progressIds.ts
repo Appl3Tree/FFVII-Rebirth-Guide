@@ -87,8 +87,16 @@ export const ALL_ACHIEVEMENT_IDS: readonly string[] = numberedIds('ach', 61, 2);
 // Core achievements excluding Platinum wrapper (ach-01 The Planet's Hope)
 export const CORE_ACHIEVEMENT_IDS: readonly string[] = ALL_ACHIEVEMENT_IDS.slice(1); // 60
 
-// 731 + 118 (regional world intel) + 6 (dates) + 145 (QB cards) + 33 (Colosseum) + 11 (Beast BG) = 1,044 trackable IDs (<= 1,200 Firestore cap!)
-export const ALL_TRACKABLE_IDS: readonly string[] = [
+export const ALL_CHOCOBO_STOP_IDS: readonly string[] = numberedIds('stop', 48);
+export const ALL_CACHE_IDS: readonly string[] = numberedIds('cache', 49);
+export const ALL_HARD_CHAPTER_IDS: readonly string[] = numberedIds('hard-ch', 14);
+
+export function getPerfectJobId(jobId: string): string {
+  return `perfect-${jobId}`;
+}
+
+const ALL_PERFECT_JOB_IDS = ALL_JOB_IDS.map(getPerfectJobId);
+const GUIDE_CHECKLIST_IDS: readonly string[] = [
   ...ALL_STEP_IDS,
   ...ALL_JOB_IDS,
   ...ALL_PROTO_IDS,
@@ -108,6 +116,15 @@ export const ALL_TRACKABLE_IDS: readonly string[] = [
   ...ALL_WEAPON_IDS,
   ...ALL_BESTIARY_IDS,
   ...ALL_ACHIEVEMENT_IDS,
+];
+
+// Separate Play Log counters share the existing checked map, not the Guide Checklist meter.
+export const ALL_TRACKABLE_IDS: readonly string[] = [
+  ...GUIDE_CHECKLIST_IDS,
+  ...ALL_CHOCOBO_STOP_IDS,
+  ...ALL_CACHE_IDS,
+  ...ALL_PERFECT_JOB_IDS,
+  ...ALL_HARD_CHAPTER_IDS,
 ];
 
 export const VALID_WATCHPOINT_IDS = [
@@ -181,6 +198,10 @@ export interface ProgressSummary {
   platformAchTotal: number;
   platformAchPercent: number;
   hasSystemAchievements: boolean;
+  chocoboStopsDone: number;
+  cachesDone: number;
+  perfectJobsDone: number;
+  hardChaptersDone: number;
   overallDone: number;
   overallTotal: number;
   overallPercent: number;
@@ -247,9 +268,7 @@ export function getProgressSummary(
     weaponsDone +
     bestiaryDone;
   const overallDone = hasSystemAchievements ? baseDone + coreAchDone : baseDone;
-  const overallTotal = hasSystemAchievements
-    ? ALL_TRACKABLE_IDS.length - 1 // 1,043
-    : ALL_TRACKABLE_IDS.length - ALL_ACHIEVEMENT_IDS.length; // 983
+  const overallTotal = GUIDE_CHECKLIST_IDS.length - (hasSystemAchievements ? 1 : ALL_ACHIEVEMENT_IDS.length);
 
   return {
     stepsDone,
@@ -294,6 +313,10 @@ export function getProgressSummary(
     platformAchTotal,
     platformAchPercent: calcProgressPercent(platformAchDone, platformAchTotal),
     hasSystemAchievements,
+    chocoboStopsDone: countDone(ALL_CHOCOBO_STOP_IDS, checked),
+    cachesDone: countDone(ALL_CACHE_IDS, checked),
+    perfectJobsDone: countDone(ALL_PERFECT_JOB_IDS, checked),
+    hardChaptersDone: countDone(ALL_HARD_CHAPTER_IDS, checked),
     overallDone,
     overallTotal,
     overallPercent: calcProgressPercent(overallDone, overallTotal),

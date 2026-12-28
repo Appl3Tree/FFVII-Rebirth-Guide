@@ -25,6 +25,8 @@ import type {
   QueensBloodCardEntry,
   RegionalIntelItemEntry,
   TreasureTroveEntry,
+  WeaponDetails,
+  WeaponEntry,
 } from '../../types/guide';
 import { SpoilerText } from '../ui/SpoilerText';
 
@@ -42,6 +44,44 @@ function DossierDetail({ label, text, spoilerSafe }: {
     </div>
   );
 }
+
+export const WeaponDossierBody = memo(function WeaponDossierBody({
+  weapon,
+  details,
+  spoilerSafe,
+  showCharacter = true,
+}: {
+  weapon: WeaponEntry;
+  details: WeaponDetails;
+  spoilerSafe?: boolean;
+  showCharacter?: boolean;
+}) {
+  const atbLabel = details.atb === 'all' ? 'All ATB' : details.atb ? `${details.atb} ATB` : undefined;
+  return (
+    <div className="space-y-2 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center gap-1.5">
+        {showCharacter && (
+          <span className="atlas-badge-violet rounded-md px-2 py-0.5 font-semibold">{weapon.character}</span>
+        )}
+        <span className="atlas-badge-gold rounded-md px-2 py-0.5 font-semibold">
+          {weapon.ability}{atbLabel ? ` (${atbLabel})` : ''}
+        </span>
+        <span className="atlas-badge-ocean rounded-md px-2 py-0.5 font-mono">{weapon.chapter}</span>
+        <span className="atlas-badge-emerald rounded-md px-2 py-0.5 font-mono font-bold">
+          Lv. 9 base: {details.attack} ATK / {details.magicAttack} MATK · 6 slots (3 linked) · before weapon skills
+        </span>
+      </div>
+      <dl className="atlas-inset grid gap-x-4 gap-y-2 p-2.5 sm:grid-cols-2">
+        <DossierDetail label="What it does" text={details.abilityEffect} spoilerSafe={spoilerSafe} />
+        <DossierDetail label="Learn it faster" text={details.proficiency} spoilerSafe={spoilerSafe} />
+      </dl>
+      <dl className="grid gap-x-4 gap-y-2 sm:grid-cols-2">
+        <DossierDetail label="Where to Find It" text={weapon.acquisition} spoilerSafe={spoilerSafe} />
+        <DossierDetail label="If You Miss It" text={weapon.vendorFallbackNote} spoilerSafe={spoilerSafe} />
+      </dl>
+    </div>
+  );
+});
 
 export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
   entry,

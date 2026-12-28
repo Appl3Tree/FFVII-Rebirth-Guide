@@ -393,18 +393,29 @@ function LoadMoreBar({
   visibleCount,
   totalCount,
   noun,
+  nextFocusId,
   onLoadMore,
 }: {
   visibleCount: number;
   totalCount: number;
   noun: string;
+  nextFocusId?: string;
   onLoadMore: () => void;
 }) {
   if (visibleCount >= totalCount) return null;
   const remaining = totalCount - visibleCount;
   return (
     <div className="flex justify-center pt-1">
-      <button type="button" onClick={onLoadMore} className="atlas-btn-primary atlas-touch px-4 py-2 text-xs">
+      <button
+        type="button"
+        onClick={() => {
+          onLoadMore();
+          if (nextFocusId) {
+            scheduleAnchorFocus(nextFocusId, () => {});
+          }
+        }}
+        className="atlas-btn-primary atlas-touch px-4 py-2 text-xs"
+      >
         Show Next {Math.min(PAGE_SIZE, remaining)} {noun} ({remaining} remaining)
       </button>
     </div>
@@ -948,6 +959,7 @@ export function TroveAndSimView({
             visibleCount={pagedTrove.length}
             totalCount={visibleTrove.length}
             noun="Trove items"
+            nextFocusId={visibleTrove[pagedTrove.length]?.entry.id}
             onLoadMore={() => setTroveLimit((prev) => prev + PAGE_SIZE)}
           />
         </div>
@@ -1208,8 +1220,13 @@ export function TroveAndSimView({
                 ))}
               </div>
             )}
-            <LoadMoreBar visibleCount={pagedCards.length} totalCount={visibleCards.length} noun="cards"
-              onLoadMore={() => setCardLimit((previous) => previous + PAGE_SIZE)} />
+            <LoadMoreBar
+              visibleCount={pagedCards.length}
+              totalCount={visibleCards.length}
+              noun="cards"
+              nextFocusId={visibleCards[pagedCards.length]?.entry.id}
+              onLoadMore={() => setCardLimit((previous) => previous + PAGE_SIZE)}
+            />
           </section>
         </div>
       )}
@@ -1413,6 +1430,7 @@ export function TroveAndSimView({
             visibleCount={pagedMs.length}
             totalCount={visibleMs.length}
             noun="manuscripts"
+            nextFocusId={visibleMs[pagedMs.length]?.id}
             onLoadMore={() => setMsLimit((prev) => prev + PAGE_SIZE)}
           />
         </div>
@@ -1564,6 +1582,7 @@ export function TroveAndSimView({
             visibleCount={pagedVr.length}
             totalCount={visibleVr.length}
             noun="bouts"
+            nextFocusId={visibleVr[pagedVr.length]?.entry.id}
             onLoadMore={() => setVrLimit((prev) => prev + PAGE_SIZE)}
           />
         </div>
@@ -1621,6 +1640,7 @@ export function TroveAndSimView({
                     <tr>
                       <th scope="col" className="px-2.5 py-2">#</th>
                       <th scope="col" className="px-2.5 py-2">Play Log Counter</th>
+                      <th scope="col" className="px-2.5 py-2">Your Tracker</th>
                       <th scope="col" className="px-2.5 py-2">100% Target</th>
                       <th scope="col" className="px-2.5 py-2">Platinum</th>
                       <th scope="col" className="px-2.5 py-2">Platinum vs. True 100% Notes</th>
@@ -1633,6 +1653,29 @@ export function TroveAndSimView({
                           {String(section.offset + idx).padStart(2, '0')}
                         </td>
                         <th scope="row" className="px-2.5 py-2 font-semibold">{row.label}</th>
+                        <td className="whitespace-nowrap px-2.5 py-2 font-mono font-semibold text-[var(--text-primary)]">
+                          {(() => {
+                            switch (row.id) {
+                              case 'pl-01': return `${summary.troveDone} / ${summary.troveTotal}`;
+                              case 'pl-03': return `${summary.datesDone} / ${summary.datesTotal}`;
+                              case 'pl-04': return `${summary.jobsDone} / ${summary.jobsTotal}`;
+                              case 'pl-05': return `${summary.perfectJobsDone} / ${summary.jobsTotal}`;
+                              case 'pl-06': return `${summary.worldIntelDone} / ${summary.worldIntelTotal}`;
+                              case 'pl-08': return `${summary.chocoboStopsDone} / 48`;
+                              case 'pl-09': return `${summary.cachesDone} / 49`;
+                              case 'pl-10': return `${summary.qbCardsDone} / ${summary.qbCardsTotal}`;
+                              case 'pl-11': return `${summary.hardChaptersDone} / 14`;
+                              case 'pl-13': return `${summary.bestiaryDone} / ${summary.bestiaryTotal}`;
+                              case 'pl-14': return `${summary.weaponsDone} / ${summary.weaponsTotal}`;
+                              case 'pl-15': return `${summary.manuscriptsDone} / ${summary.manuscriptsTotal}`;
+                              case 'pl-16': return `${summary.vrDone} / ${summary.vrTotal}`;
+                              case 'pl-17': return `${summary.shinraSimDone} / ${summary.shinraSimTotal}`;
+                              case 'pl-18': return `${summary.beastBgDone} / ${summary.beastBgTotal}`;
+                              case 'pl-19': return `${summary.colosseumDone} / ${summary.colosseumTotal}`;
+                              default: return 'In-game only';
+                            }
+                          })()}
+                        </td>
                         <td className={`whitespace-nowrap px-2.5 py-2 font-mono font-bold ${section.accent}`}>
                           {row.target}
                         </td>

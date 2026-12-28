@@ -38,6 +38,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ach-22',
       'ach-23',
     ],
+    refMateriaIds: ['mat-26', 'mat-05', 'mat-34', 'mat-65', 'mat-03', 'mat-68'],
   },
   {
     id: 'step-02',
@@ -78,6 +79,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'qb-111',
     ],
     linkedAchievementIds: ['ach-27'],
+    refAccessoryIds: ['acc-53'],
   },
   {
     id: 'step-03',
@@ -190,6 +192,9 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ach-34',
       'ach-35',
     ],
+    refMateriaIds: ['mat-68', 'mat-69', 'mat-21', 'mat-13', 'mat-09', 'mat-38', 'mat-54', 'mat-74'],
+    refArmorIds: ['arm-25'],
+    refAccessoryIds: ['acc-45', 'acc-93'],
   },
   {
     id: 'step-04',
@@ -242,6 +247,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-210',
     ],
     linkedAchievementIds: ['ach-04'],
+    refMateriaIds: ['mat-01', 'mat-66', 'mat-25'],
+    refAccessoryIds: ['acc-33'],
   },
   {
     id: 'step-06',
@@ -333,6 +340,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-219',
     ],
     linkedAchievementIds: ['ach-33', 'ach-36'],
+    refMateriaIds: ['mat-65', 'mat-25', 'mat-04', 'mat-05', 'mat-02', 'mat-86', 'mat-75'],
+    refArmorIds: ['arm-28'],
   },
   {
     id: 'step-07',
@@ -353,6 +362,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'JUNON PARADE CHECKLIST: Make a manual save before Commander Rude — recruit all 10/10 7th Infantry squads, snap the GREEN-OUTLINE (100%) photo at the posed cutout unit (#88), and score 100,000+ Likes (#7 & Stealing the Show) before leaving Upper Junon.',
     linkedTroveIds: ['trove-07', 'trove-08', 'trove-88'],
     linkedAchievementIds: ['ach-44', 'ach-45'],
+    refAccessoryIds: ['acc-35'],
   },
   {
     id: 'step-08',
@@ -395,6 +405,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-191',
     ],
     linkedAchievementIds: ['ach-05'],
+    refAccessoryIds: ['acc-59', 'acc-67'],
   },
   {
     id: 'step-09',
@@ -430,6 +441,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-206',
     ],
     linkedAchievementIds: ['ach-06', 'ach-46'],
+    refMateriaIds: ['mat-32'],
+    refAccessoryIds: ['acc-84'],
   },
   {
     id: 'step-10',
@@ -467,6 +480,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     linkedManuscriptIds: ['ms-042'],
     linkedBestiaryIds: ['ei-200'],
     linkedAchievementIds: ['ach-07'],
+    refMateriaIds: ['mat-27'],
+    refAccessoryIds: ['acc-53', 'acc-92'],
   },
   {
     id: 'step-11',
@@ -522,6 +537,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-109',
       'ei-117',
     ],
+    refMateriaIds: ['mat-35'],
+    refAccessoryIds: ['acc-46', 'acc-18', 'acc-16'],
   },
   {
     id: 'step-12',
@@ -555,6 +572,9 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-118',
     ],
     linkedAchievementIds: ['ach-08'],
+    refMateriaIds: ['mat-88', 'mat-66', 'mat-31', 'mat-22', 'mat-04', 'mat-29'],
+    refArmorIds: ['arm-29'],
+    refAccessoryIds: ['acc-17'],
   },
   {
     id: 'step-13',
@@ -619,6 +639,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ms-083',
     ],
     linkedAchievementIds: ['ach-48'],
+    refMateriaIds: ['mat-20', 'mat-67', 'mat-65'],
   },
   {
     id: 'step-14',
@@ -652,6 +673,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     linkedManuscriptIds: ['ms-035', 'ms-027', 'ms-088'],
     linkedBestiaryIds: ['ei-023', 'ei-035', 'ei-198', 'ei-202'],
     linkedAchievementIds: ['ach-09'],
+    refMateriaIds: ['mat-86', 'mat-65', 'mat-37'],
+    refAccessoryIds: ['acc-91'],
   },
   {
     id: 'step-15',
@@ -715,6 +738,9 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-175',
       'ei-220',
     ],
+    refMateriaIds: ['mat-03', 'mat-76'],
+    refArmorIds: ['arm-30'],
+    refAccessoryIds: ['acc-71'],
   },
   {
     id: 'step-17',
@@ -756,6 +782,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     linkedManuscriptIds: ['ms-028', 'ms-105', 'ms-090'],
     linkedBestiaryIds: ['ei-101', 'ei-102', 'ei-103', 'ei-186', 'ei-203', 'ei-204'],
     linkedAchievementIds: ['ach-10'],
+    refMateriaIds: ['mat-67', 'mat-30'],
+    refArmorIds: ['arm-32'],
   },
   {
     id: 'step-16',
@@ -836,6 +864,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-221',
     ],
     linkedAchievementIds: ['ach-38', 'ach-49'],
+    refMateriaIds: ['mat-04', 'mat-02', 'mat-77'],
+    refAccessoryIds: ['acc-74', 'acc-54'],
   },
   {
     id: 'step-19',
@@ -843,10 +873,11 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     chapter: 10,
     title: 'Chapter 10: Cosmo Canyon Town, River of Lights, Cave of the Gi & Gi Nattak',
     region: 'Cosmo Canyon',
-    scopes: ['main-story', 'minigames-trove', 'hard-mode'],
+    scopes: ['main-story', 'world-intel', 'odd-jobs', 'minigames-trove', 'hard-mode'],
     summary:
       'Explore Cosmo Canyon Town & Observatory Treasury first, navigate the River of Lights festival BEFORE Cave of the Gi (speaking to Aerith LAST), then descend into Cave of the Gi and Village of the Gi for Mystic Collar, Calamitous Bazooka, Ceremonial Staff, and Gi Nattak.',
     objectives: [
+      'On the way into town, stop at Kamaria\'s Ranch for Bonds of Trust. Catch Aponi to reach the gliding routes, and score 3,600 or more on Glide de Chocobo Course 1 for Yuffie\'s Crescent Sickle. You can sweep the stops and caches now or return after the Cave of the Gi.',
       'Cosmo Canyon Town & Observatory: inside Syldra Inn (Water Grotto), collect Piano Sheet #5 (Two Legs? Nothin\' To It — A-Rank 17,400+ -> Disempowerment Materia), beat QB player Robin (#051), and check the open patio bar table for Chakra Materia. Buy Chimerical Creatures & Stranger Than Fiction at Wind Grotto and beat Bernard (#061) & Ka\'dina (#066). After the Planetology Review, clear the Observatory Treasury ("Parting Gift"): 5x Moogle Medals, 5,000 Gil, Cosmotite Ore, X-Potion, and Cait Sith\'s Crystal Megaphone.',
       'River of Lights Festival (OCCURS BEFORE Cave of the Gi!): speak to Barret ("No, we fight."), Tifa ("You did good."), Red XIII ("I\'ll lend an ear."), and Yuffie ("Pretty much.") FIRST — approaching Aerith ("Encourage her.") immediately ends the festival!',
       'Cave of the Gi (Red XIII & Barret): Chamber of Deception -> Hi-Ether, Revival Earrings, Mist Mega-Potion, Celestial Bangle, Timeworn Talisman. Chamber of Folly / Hall of Diversion (ALL 6 OPTIONAL RELICS MISSABLE AFTER DUNGEON!) -> deliver Exquisite Beast Spine, Crimsonite Crystal, Gi Warrior\'s Charm, Lv. 3 Healing Materia (right wall mid-platform), Baobab Wood, and Red XIII\'s Mystic Collar (right wall front platform) plus the Ruby Gi Statue. Walk of Insolence -> 5x Exquisite Beast Hide, Cosmotite Ore, NE climb Phoenix Down & Lv. 2 Fortification Materia.',
@@ -857,6 +888,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'RIVER OF LIGHTS ORDER (BEFORE CAVE OF THE GI): Speak to Barret, Tifa, Red XIII, and Yuffie FIRST — approaching Aerith immediately ends the festival! Also deliver all 6 optional Hall of Diversion relics (incl. Mystic Collar & Lv. 3 Healing) before leaving Cave of the Gi.',
     hardModeTip:
       'Hard Mode Gi Nattak drops Tale of the Red Warrior Vol. XIV. Use Raise/Curaga on Soul Flames and save Limit Breaks to skip his Doom timer.',
+    linkedJobIds: ['job-20'],
+    linkedRegionalIntelIds: ['ci-03'],
     linkedPianoIds: ['piano-05'],
     linkedQbCardIds: [
       'qb-051',
@@ -871,35 +904,37 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'qb-066',
       'qb-067',
     ],
-    linkedWeaponIds: ['wpn-47', 'wpn-34', 'wpn-13', 'wpn-26'],
-    linkedManuscriptIds: ['ms-078'],
+    linkedWeaponIds: ['wpn-40', 'wpn-47', 'wpn-34', 'wpn-13', 'wpn-26'],
+    linkedManuscriptIds: ['ms-070', 'ms-078'],
     linkedBestiaryIds: ['ei-153', 'ei-213', 'ei-214'],
     linkedAchievementIds: ['ach-11'],
+    refMateriaIds: ['mat-87', 'mat-35', 'mat-20', 'mat-32', 'mat-31'],
+    refArmorIds: ['arm-33', 'arm-34'],
+    refAccessoryIds: ['acc-59', 'acc-43', 'acc-61'],
   },
   {
     id: 'step-18',
     order: 19,
     chapter: 10,
-    title: 'Chapter 10: Post-Dungeon Cosmo Canyon Intel (30/30), Glide & Odd Jobs #20–#23',
+    title: 'Chapter 10: Post-Dungeon Cosmo Canyon Intel (29/30 Remaining), Glide & Odd Jobs #21–#23',
     region: 'Cosmo Canyon',
     scopes: ['world-intel', 'odd-jobs', 'minigames-trove', 'hard-mode'],
     summary:
-      'Now that Cave of the Gi is complete ("Uninvited Guests"), Odd Jobs #21–#23 are open alongside Job #20 (Bonds of Trust). Master Sky Chocobo gliding, finish all 30 Cosmo World Intel, Gears and Gambits Normal + Hard Mode, 8 Chocobo Stops, and 7 Caches before flying to Nibel.',
+      'Now that Cave of the Gi is complete ("Uninvited Guests"), Odd Jobs #21–#23 are open. Master Sky Chocobo gliding, finish the remaining 29/30 Cosmo World Intel, Gears and Gambits Normal + Hard Mode, and any Cosmo Stops or Caches deferred from Step 18 before flying to Nibel.',
     objectives: [
-      'Complete Odd Jobs #20–#23 for Gold Star: Bonds of Trust (#20 at Kamaria\'s Ranch — unlocks Aponi the Sky Chocobo & Yuffie\'s Crescent Sickle at Glide Course 1 3,600+), Absence of a Sign (#21), From Whence Life Flows (#22 — keep Lifespring Survey Stations #2–#4 from being destroyed!), and Promises to Keep (#23 — requires #22).',
+      'Finish the three jobs that open after the cave: Absence of a Sign (#21), From Whence Life Flows (#22 — keep Lifespring Survey Stations #2–#4 from being destroyed), and Promises to Keep (#23 — requires #22). If you skipped Kamaria\'s Ranch on the way in, catch Aponi before attempting the gliding routes.',
       'Score Rank III on all 3 Glide de Chocobo courses (3,600 / 7,200 / 9,600 -> Trove #2) and clear Gears and Gambits Stages 1–4 plus all 4 Hard Mode stages (The Gambit Paid Off, 20 Party EXP, 4/12 Hard Protorelic Minigames, Trove #51).',
-      'Sweep all 30/30 Cosmo Intel, 8 Chocobo Stops (Stop #40 uses gliding chain Ranges 6 -> 7 -> 13 -> 14), 7 Caches (incl. The Celestica w/ Backbone Bracelet and Oldewyrm Clearing dive-in chest), all 18 Cosmo Fiend Intel Combat Objectives, Highlands Moogle Rank 6, Excavations #8–#9 (6 chips incl. Safety Bit!), PLAY ARTS Tiny Bronco (#64), Jabberwock, and Bahamut Arisen + VR bouts (Synergy & Skill Master Materia!).',
+      'Sweep the remaining 29/30 Cosmo Intel (plus any Cosmo Stops or Caches deferred from Step 18 — Stop #40 uses gliding chain Ranges 6 -> 7 -> 13 -> 14), all 18 Cosmo Fiend Intel Combat Objectives, Highlands Moogle Rank 6, Excavations #8–#9 (6 chips incl. Safety Bit!), PLAY ARTS Tiny Bronco (#64), Jabberwock, and Bahamut Arisen + VR bouts (Synergy & Skill Master Materia!).',
       'Optional Queen\'s Blood fly-backs before flying to Nibel Airstrip: beat Rank 7 boss Wize 3.0 Ver. 2.0 (#056, Dustbowl) and Rank 8 boss Regina (#053, Gongaga Village), and pick up Bahamut Arisen (#105) from Thorin once unlocked.',
     ],
     hardModeTip:
       'Four Hard Mode Manuscripts in Cosmo Intel/Jobs: Jabberwock (Cloud Vol. XII), From Whence Life Flows (Red XIII Vol. XII), Absence of a Sign (Aerith Vol. XII), and Promises to Keep (Red XIII Vol. XIII).',
-    linkedJobIds: ['job-20', 'job-21', 'job-22', 'job-23'],
+    linkedJobIds: ['job-21', 'job-22', 'job-23'],
     linkedProtoIds: ['proto-17', 'proto-18', 'proto-19', 'proto-20'],
     linkedExcIds: ['exc-08', 'exc-09'],
     linkedMoogleIds: ['mog-06'],
     linkedClassifiedIds: ['cls-05'],
     linkedRegionalIntelIds: [
-      'ci-03',
       'twr-23',
       'twr-24',
       'twr-25',
@@ -924,11 +959,9 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     ],
     linkedQbCardIds: ['qb-053', 'qb-056', 'qb-105'],
     linkedTroveIds: ['trove-02', 'trove-51', 'trove-64'],
-    linkedWeaponIds: ['wpn-40'],
     linkedManuscriptIds: [
       'ms-052',
       'ms-069',
-      'ms-070',
       'ms-100',
       'ms-012',
       'ms-060',
@@ -958,6 +991,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-222',
     ],
     linkedAchievementIds: ['ach-39'],
+    refMateriaIds: ['mat-06', 'mat-47', 'mat-78'],
+    refAccessoryIds: ['acc-78', 'acc-17'],
   },
   {
     id: 'step-21',
@@ -966,10 +1001,11 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     title: 'Chapter 11: Nibelheim, Mt. Nibel, Shinra Manor (Cait Sith Crates), Galian Beast & Roche',
     spoilerSafeTitle: 'Chapter 11: Nibelheim, Mountain Reactor, Manor Basement & Chapter Bosses',
     region: 'Nibel',
-    scopes: ['main-story', 'minigames-trove', 'hard-mode'],
+    scopes: ['main-story', 'world-intel', 'odd-jobs', 'minigames-trove', 'hard-mode'],
     summary:
       'Complete Nibelheim, Mt. Nibel, Shinra Manor, and Roche BEFORE finishing Nibel open world (Protorelics #1–#4 and Odd Job #25 / Piano #6 unlock only after Roche!). Grab ATK<->MATK Materia, Hades Armlet, safe code 36-10-59-97, and manual-save before Cait Sith\'s conveyor.',
     objectives: [
+      'From the airstrip, you can detour to the Chocobo Sage\'s Manor on the southeast coast. Catch Selena, accept Esoteric Secrets of the Elders, and collect the Level Boost Materia and Elixir upstairs. Use Selena for the island stops and caches. Collect 45 total Chocograss for Gjallarhorn and all 50 for Cleansing Materia Earrings; Zoom de Chocobo awards the Chocobo Armband.',
       'Nibelheim ("A Village Changed"): buy Prehistoric Beasts at the General Store, beat QB players Turner (Town Hall, #068) & Dale (Tifa\'s House 2F, #071), open Nidhogg Hotel 2F Zack flashback room for Mist Mega-Potion, and hit all 5 final party affinity talks: Aerith ("Sounds like something I\'d do."), Tifa ("Have I helped you get through it all?"), Yuffie ("Yup."), Red XIII ("This isn\'t my hometown."), Barret ("Hell yeah you\'re right. Screw them.").',
       'Mt. Nibel (Cloud, Tifa, Yuffie): Garm Pass -> Tifa\'s Crystal Gloves; Gunnthra River Falls foot -> Elixir; Gnipahellir Ravine left path -> HP<->MP Materia; Northern Ridge (Screamer #180) -> right ledges Emerald, Sapphire & hidden climb Fortification Materia Earrings, middle platform Cloud\'s Igneous Saber, left wall Mythril Ore, drop left X-Potion, summit SE Warding Materia, NE path Dragon (#069 — Ice; pressures after Roar); Distribution Plant Pipe Maze (A2 -> Lv.4 Cosmotite Ore -> E1 -> C2/D2 -> Lv.2 2x Screamer & Hi-Ether -> F1 -> Lv.1); Reactor Passage Giga-Potion -> Diabolic Variant (#021 — Ice; break glowing Right Arm).',
       'Shinra Manor — Mako Research Facility (Cait Sith, Aerith & Barret; enemies: Black Bat #163, Bahba Velamyu #162, Rictus #187, Adjudicator #189): Section W SE cell switch -> Cait Sith\'s Golden Megaphone, Freight Corridor vent -> Revival Earrings; Section N Gen 1 -> Giga-Potion, Gen 3 E corner -> Barrier Materia; Section E Ventilation Control -> 1F 1,700 Gil -> flip Blue -> 2F Dry Ether -> 3F Adjudicator -> BEFORE flipping switch, take 3rd Blue vent to 4F for ATK<->MATK Materia -> drop to 3F, flip Red -> Materials Storage 1F (2x Adjudicator) for best-in-slot Hades Armlet -> weight elevator -> solo Cait Yin & Yang (#188 — Fire; Elemental+Lightning on armor nullifies Yang).',
@@ -980,9 +1016,11 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'CAIT SITH CONVEYOR CHECK: Make a manual save right before the conveyor elevator and smash 10+ supply crates during Cait Sith\'s Shinra Manor box-throwing minigame for Treasure Trove #68 (Stuffed Fat Moogle) — missing it requires replaying Chapter 11.',
     hardModeTip:
       'Chapter 11 carries FIVE Hard Mode Story Boss Manuscripts: Diabolic Variant (Cait Sith Vol. X), Yin & Yang (Cait Sith Vol. XI), Forgotten Specimen (Cait Sith Vol. XII), Galian Beast (Cait Sith Vol. XIII), and Roche (Cloud Vol. XIII).',
+    linkedJobIds: ['job-24'],
+    linkedRegionalIntelIds: ['ci-04'],
     linkedTroveIds: ['trove-68'],
     linkedQbCardIds: ['qb-068', 'qb-069', 'qb-070', 'qb-071', 'qb-073'],
-    linkedWeaponIds: ['wpn-20', 'wpn-06', 'wpn-48'],
+    linkedWeaponIds: ['wpn-49', 'wpn-20', 'wpn-06', 'wpn-48'],
     linkedManuscriptIds: ['ms-106', 'ms-107', 'ms-108', 'ms-109', 'ms-013'],
     linkedBestiaryIds: [
       'ei-180',
@@ -997,6 +1035,9 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-191',
     ],
     linkedAchievementIds: ['ach-12'],
+    refMateriaIds: ['mat-05', 'mat-49', 'mat-04', 'mat-28', 'mat-50'],
+    refArmorIds: ['arm-36', 'arm-35', 'arm-37'],
+    refAccessoryIds: ['acc-80', 'acc-59', 'acc-11'],
   },
   {
     id: 'step-20',
@@ -1008,20 +1049,19 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     summary:
       'After defeating Roche ("Smoke Sent Up"), Nibel Protorelics #1–#4 and Odd Job #25 (My White-Haired Angel -> Piano #6) unlock. Pair them with Chocobo Sage (Job #24), Max Moogle Rank 7, 8 Chocobo Stops, 4 Caches, and Odin VR to finish Nibel 23/23.',
     objectives: [
-      'Complete Odd Job #24 (Esoteric Secrets of the Elders at Chocobo Sage\'s Manor SE coast — available from Ch. 11 arrival: unlocks Selena the Ocean Chocobo, upstairs Level Boost Materia & Elixir, Chocobo Armband Triple AP from Zoom de Chocobo, and Chocograss rewards: 45 for Cait Sith\'s Gjallarhorn, 50 for Cleansing Materia Earrings).',
+      'If you passed the Chocobo Sage\'s Manor earlier, catch Selena and finish Esoteric Secrets of the Elders before sweeping the coastal sites. The route and rewards are in the preceding step.',
       'Complete post-Roche Odd Job #25 (My White-Haired Angel, Village Kitchen): escort Fluffy up Mt. Nibel Southern Ascent (Guard Bee, Queen Bee; Gold Star requires keeping Fluffy at 25%+ HP AND high piano rank!) -> follow Fluffy to Tifa\'s House 2F for Piano Sheet #6 (Aerith\'s Theme, A-Rank 12,100+). Report all 6 A-Ranks to Dorian for Binding Materia, Healing Materia, bonus Sheet #7 (Let the Battles Begin!), Piano Virtuoso, and Trove #56; report the 6th Scenic Spot to Snaps for #57.',
       'Complete all 4 newly unlocked Nibel Protorelics (Professional Handler), reach Max Rank 7 at Nibel Highland Moogle (Moogle Lover & Trove #66), dig up Excavation #10: Island Base (Expeditionary Medal!) & PLAY ARTS Shinra Box (#65), repair all 8 Chocobo Stops (Stops #43–#44 need Selena), loot all 4 Caches (incl. Nidhogg Grotto w/ Valkyrian Bangle), and clear all 12 Nibel Fiend Intel Combat Objectives.',
       'Assess Nibel open-world & VR fiends including Cavestalker (#020), defeat King Zu, and clear Odin + Nibel Chadley VR bouts (MP Absorption, ATB Assist, AP Up!), then return to Nibel Airstrip for Cid & Vincent.',
     ],
     hardModeTip:
       'Two Hard Mode Manuscripts in Nibel Intel/Jobs: King Zu drops Secrets of the Ninja Vol. XII, and Queen Bee (My White-Haired Angel) drops Way of the Fist Vol. XIII.',
-    linkedJobIds: ['job-24', 'job-25'],
+    linkedJobIds: ['job-25'],
     linkedProtoIds: ['proto-21', 'proto-22', 'proto-23', 'proto-24'],
     linkedExcIds: ['exc-10'],
     linkedMoogleIds: ['mog-07'],
     linkedClassifiedIds: ['cls-06'],
     linkedRegionalIntelIds: [
-      'ci-04',
       'twr-29',
       'twr-30',
       'twr-31',
@@ -1041,7 +1081,6 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     linkedQbCardIds: ['qb-100'],
     linkedPianoIds: ['piano-06', 'piano-07'],
     linkedTroveIds: ['trove-56', 'trove-57', 'trove-65', 'trove-66'],
-    linkedWeaponIds: ['wpn-49'],
     linkedManuscriptIds: ['ms-020', 'ms-037', 'ms-085', 'ms-045', 'ms-092'],
     linkedVrIds: ['vr-06', 'vr-21', 'vr-22', 'vr-33', 'vr-41'],
     linkedBestiaryIds: [
@@ -1064,6 +1103,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-224',
     ],
     linkedAchievementIds: ['ach-40', 'ach-42', 'ach-53', 'ach-58'],
+    refMateriaIds: ['mat-29', 'mat-20', 'mat-08', 'mat-48', 'mat-01', 'mat-79'],
+    refAccessoryIds: ['acc-08'],
   },
   {
     id: 'step-22',
@@ -1172,6 +1213,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-190',
     ],
     linkedAchievementIds: ['ach-50'],
+    refMateriaIds: ['mat-03'],
+    refAccessoryIds: ['acc-07', 'acc-77', 'acc-58'],
   },
   {
     id: 'step-24',
@@ -1249,7 +1292,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     summary:
       'After Hightailing It, finish Corel\'s final two Protorelics (Cactuar Crush #3–#4 + Hard Mode), master Gold Saucer\'s Grade II races, Gold Cup, Expert minigames & Ch. 12 Colosseum bouts, complete Odd Job #36 (Can\'t Stop, Won\'t Stop), and defeat Sephiroth in 3D Brawler.',
     objectives: [
-      'Finish Corel 30/30 World Intel & 24/24 Regional Protorelics: clear Cactuar Crush #3–#4 (Assess Gigantuar #177, Gargantuar #178, Kid G #179) plus all 4 Hard Mode stages (6,000 pts each -> Cactuar Crusher trophy, 20 Party EXP, 4/12 Hard Protorelic Minigames, Trove #49 & #50).',
+      'Finish Corel’s last two Protorelics: check the Cactuar Crush sites after Hightailing It. If they are not yet marked, speak to Cid at Costa del Sol to start Chapter 13, then return before docking at Northwood. Assess Gigantuar (#177), Gargantuar (#178), and Kid G (#179), then clear all four Hard stages (6,000 points each; Cactuar Crusher and Trove #49–#50).',
       'Gold Saucer master activities (also accessible pre-rest if preferred): win all 10 Grade II Chocobo Races (#28) and Odd Job #29 (Gold Cup or Bust — place 1st in ALL 3 races for Gold Star! -> Chocoking\'s Cape, Hall of Famer, #29), Expert G-Bike (32,000+, #20), Expert Galactic Saviors (50,000+, #25), 3D Brawler Shiva & Ifrit (#22), Wonderment Square QB Advanced & Survival Bronze (#31 & #32), and Ch. 12 Colosseum bouts (Easy 6-Person #35, Two-Toad, Disorderly Peacekeepers -> Aerith Vol. V, Gourmands Are We -> Cloud Vol. V).',
       'Complete Odd Job #36 (Can\'t Stop, Won\'t Stop — requires Hightailing It, all 35 prior Odd Jobs, and Gold Saucer minigames) by beating its 5 UPA events in any order: Chocobo Race, Galactic Saviors (50,000), G-Bike (32,000), Queen\'s Blood, and 5-round Colosseum Send in the Clowns (Gigantuar + Gargantuar -> 10x Tonberries -> Assess Ember Zu #061 -> Gigantoad + 2x Jokers -> Ironclad) for My Job Here Is Done, Gambler Materia, Card #142, and #59.',
       'Only after clearing Can\'t Stop, Won\'t Stop does 3D Brawler: Sephiroth unlock — pause-buffer his arm wind-ups to win Polygonal Prizefighter, Ribbon, and Trove #23, then purchase Trove #82–#84 (Masamune Replica = 2,000 GP).',
@@ -1309,6 +1352,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     linkedManuscriptIds: ['ms-005', 'ms-053', 'ms-103'],
     linkedBestiaryIds: ['ei-177', 'ei-178', 'ei-179', 'ei-061'],
     linkedAchievementIds: ['ach-37', 'ach-52', 'ach-55', 'ach-56'],
+    refMateriaIds: ['mat-44'],
+    refAccessoryIds: ['acc-09', 'acc-04'],
   },
   {
     id: 'step-26',
@@ -1331,6 +1376,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     linkedQbCardIds: ['qb-106', 'qb-128', 'qb-129', 'qb-130', 'qb-131'],
     linkedBestiaryIds: ['ei-225'],
     linkedAchievementIds: ['ach-41', 'ach-43'],
+    refMateriaIds: ['mat-80', 'mat-12', 'mat-43', 'mat-57', 'mat-19'],
+    refAccessoryIds: ['acc-01', 'acc-03', 'acc-02'],
   },
   {
     id: 'step-27',
@@ -1350,7 +1397,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     warningBanner:
       'TRUE POINT OF NO RETURN: Docking the Tiny Bronco at Northwood physically locks you into Chapters 13–14 until credits roll and Chapter Select unlocks.',
     hardModeTip:
-      'Hard Mode Red Dragon drops Tale of the Red Warrior Vol. XV — focus-cripple its Chest to keep Crimson Breath at Lv. 1 and link Elemental + Fire on armor.',
+      'Hard Mode Red Dragon drops Tale of the Red Warrior Vol. XV — on Hard Mode it always casts full-arena Crimson Breath III regardless of Chest HP (breaking the Chest triggers it sooner, and Elemental + Fire armor does not nullify the floor burn), so survive with Magnify + Manaward, Cure/Prayer, and Reraise/Revival.',
     linkedWeaponIds: ['wpn-07'],
     linkedManuscriptIds: ['ms-079'],
     linkedBestiaryIds: [
@@ -1361,6 +1408,9 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-088',
       'ei-216',
     ],
+    refMateriaIds: ['mat-35', 'mat-53'],
+    refArmorIds: ['arm-67'],
+    refAccessoryIds: ['acc-28'],
   },
   {
     id: 'step-28',
@@ -1396,6 +1446,9 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'ei-217',
     ],
     linkedAchievementIds: ['ach-14'],
+    refMateriaIds: ['mat-67', 'mat-30', 'mat-01'],
+    refArmorIds: ['arm-68', 'arm-39', 'arm-38'],
+    refAccessoryIds: ['acc-46', 'acc-59'],
   },
   {
     id: 'step-29',
@@ -1476,6 +1529,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     linkedManuscriptIds: ['ms-021', 'ms-101'],
     linkedBestiaryIds: ['ei-069'],
     linkedAchievementIds: ['ach-51', 'ach-54'],
+    refMateriaIds: ['mat-01'],
   },
   {
     id: 'step-31',
@@ -1547,5 +1601,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     ],
     linkedBestiaryIds: ['ei-230'],
     linkedAchievementIds: ['ach-61', 'ach-01'],
+    refMateriaIds: ['mat-02', 'mat-03'],
+    refAccessoryIds: ['acc-05', 'acc-04'],
   },
 ];

@@ -1,8 +1,11 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AlertTriangle, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Flame } from 'lucide-react';
-import { WEAPONS } from '../../data/arsenalTransmuterShops';
+import { ACCESSORIES, ARMOR, MATERIA, WEAPONS } from '../../data/arsenalTransmuterShops';
+import { WEAPON_DETAILS } from '../../data/weaponDetails';
 import { CHAPTER_META } from '../../data/chapterMeta';
 import { ENEMY_INTEL_BESTIARY } from '../../data/enemyIntelBestiary';
+import { EXPLORATION_SITES, type ExplorationSite } from '../../data/explorationSites';
+import { ALL_HARD_CHAPTER_IDS, getPerfectJobId } from '../../data/progressIds';
 import { STORY_WALKTHROUGH } from '../../data/storyWalkthrough';
 import { FF7RB_ACHIEVEMENTS } from '../../data/trophiesAndEditions';
 import {
@@ -34,6 +37,7 @@ import { ScopeFilterBar } from '../ui/scopeFilter';
 import { matchesScope, SCOPE_OPTIONS } from '../ui/scopeUtils';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { handleTabListKeyDown, scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
+import { ExplorationSiteList } from './ExplorationSiteList';
 import {
   AchievementDossierBody,
   ArenaBoutDossierBody,
@@ -47,6 +51,7 @@ import {
   QueensBloodCardDossierBody,
   RegionalIntelDossierBody,
   TreasureTroveDossierBody,
+  WeaponDossierBody,
 } from './entryBodies';
 
 const HEADING_ID = 'walkthrough-chapter-heading';
@@ -69,16 +74,24 @@ function InlineDossierDrawer({
   label,
   badgeClass,
   badge,
+  forceOpenNonce,
   renderBody,
 }: {
   label: string;
   badgeClass: string;
   badge?: string;
+  forceOpenNonce?: number;
   renderBody: () => ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
+  const detailsRef = useRef<HTMLDetailsElement | null>(null);
+  const [open, setOpen] = useState(Boolean(forceOpenNonce));
+  useEffect(() => {
+    if (!forceOpenNonce) return;
+    if (detailsRef.current) detailsRef.current.open = true;
+    setOpen(true);
+  }, [forceOpenNonce]);
   return (
-    <details onToggle={(event) => setOpen(event.currentTarget.open)} className="atlas-inset group">
+    <details ref={detailsRef} onToggle={(event) => setOpen(event.currentTarget.open)} className="atlas-inset group">
       <summary className="atlas-touch flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-3 py-2 font-atlas text-sm font-bold [&::-webkit-details-marker]:hidden">
         <span>{label}</span>
         <span className="flex shrink-0 items-center gap-2">
@@ -121,6 +134,7 @@ function defineDossier<T extends { id: string }>({
   entries,
   name,
   safeName,
+  extraCheck,
   renderDetails,
 }: {
   label: string;
@@ -129,16 +143,19 @@ function defineDossier<T extends { id: string }>({
   entries: ReadonlyMap<string, T>;
   name: (entry: T) => string;
   safeName?: (entry: T) => string | undefined;
+  extraCheck?: { getId: (entryId: string) => string; label: string };
   renderDetails: (entry: T, spoilerSafe: boolean) => ReactNode;
 }): DossierDefinition {
   const EntryRow = memo(function EntryRow({
     entry,
     checked,
+    extraChecked,
     spoilerSafe,
     toggleChecked,
   }: {
     entry: T;
     checked: boolean;
+    extraChecked: boolean;
     spoilerSafe: boolean;
     toggleChecked: (id: string) => void;
   }) {
@@ -154,6 +171,16 @@ function defineDossier<T extends { id: string }>({
             <SpoilerRevealTitle safeText={safeText} realText={realText} spoilerSafe={spoilerSafe} />
           </h3>
           {renderDetails(entry, spoilerSafe)}
+          {extraCheck && (
+            <label className="flex w-fit cursor-pointer items-center gap-1 text-xs font-semibold">
+              <AtlasCheckbox
+                checked={extraChecked}
+                onChange={() => toggleChecked(extraCheck.getId(entry.id))}
+                ariaLabel={`${extraCheck.label}: ${title}`}
+              />
+              {extraCheck.label}
+            </label>
+          )}
         </div>
       </li>
     );
@@ -172,6 +199,7 @@ function defineDossier<T extends { id: string }>({
               key={id}
               entry={entry}
               checked={Boolean(checked[id])}
+              extraChecked={Boolean(extraCheck && checked[extraCheck.getId(id)])}
               spoilerSafe={spoilerSafe}
               toggleChecked={toggleChecked}
             />
@@ -222,6 +250,7 @@ const DOSSIERS = {
     label: 'Odd Jobs',
     badgeClass: 'atlas-badge-ocean',
     action: 'Mark Odd Job complete',
+    extraCheck: { getId: getPerfectJobId, label: 'Gold Star earned' },
     entries: indexById(ODD_JOBS),
     name: (job) => job.name,
     renderDetails: (job, spoilerSafe) => <OddJobDossierBody job={job} spoilerSafe={spoilerSafe} />,
@@ -345,16 +374,7 @@ const DOSSIERS = {
     entries: indexById(WEAPONS),
     name: (weapon) => weapon.name,
     renderDetails: (weapon, spoilerSafe) => (
-      <dl className="grid gap-2 text-xs sm:grid-cols-2">
-        <DossierFact label="Character">{weapon.character}</DossierFact>
-        <DossierFact label="Ability">{weapon.ability}</DossierFact>
-        <DossierFact label="Where to Find It">
-          <SpoilerText text={weapon.acquisition} spoilerSafe={spoilerSafe} />
-        </DossierFact>
-        <DossierFact label="If You Miss It">
-          <SpoilerText text={weapon.vendorFallbackNote} spoilerSafe={spoilerSafe} />
-        </DossierFact>
-      </dl>
+      <WeaponDossierBody weapon={weapon} details={WEAPON_DETAILS[weapon.id]!} spoilerSafe={spoilerSafe} />
     ),
   }),
   linkedAchievementIds: defineDossier({
@@ -368,9 +388,81 @@ const DOSSIERS = {
   }),
 } satisfies Record<LinkedIdList, DossierDefinition>;
 const DOSSIER_KEYS = Object.keys(DOSSIERS) as LinkedIdList[];
+const MATERIA_BY_ID = indexById(MATERIA);
+const ARMOR_BY_ID = indexById(ARMOR);
+const ACCESSORY_BY_ID = indexById(ACCESSORIES);
+
+const ReferencePickupsList = memo(function ReferencePickupsList({
+  materiaIds,
+  armorIds,
+  accessoryIds,
+  spoilerSafe,
+}: {
+  materiaIds?: readonly string[];
+  armorIds?: readonly string[];
+  accessoryIds?: readonly string[];
+  spoilerSafe: boolean;
+}) {
+  return (
+    <ul className="space-y-2 text-xs">
+      {materiaIds?.map((id) => {
+        const entry = MATERIA_BY_ID.get(id);
+        if (!entry) return null;
+        return (
+          <li key={id} className="atlas-card space-y-1 p-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-atlas text-sm font-bold"><SpoilerText text={entry.name} spoilerSafe={spoilerSafe} /></span>
+              <span className="atlas-badge-emerald rounded px-2 py-0.5 font-mono">{entry.color} · {entry.copyLimit}</span>
+            </div>
+            <p className="text-[var(--text-secondary)]"><strong className="text-[var(--text-primary)]">Effect: </strong><SpoilerText text={entry.effect} spoilerSafe={spoilerSafe} allowReveal /></p>
+            <p className="text-[var(--text-secondary)]"><strong className="text-[var(--text-primary)]">Sources: </strong><SpoilerText text={entry.acquisition} spoilerSafe={spoilerSafe} allowReveal /></p>
+          </li>
+        );
+      })}
+      {armorIds?.map((id) => {
+        const entry = ARMOR_BY_ID.get(id);
+        if (!entry) return null;
+        return (
+          <li key={id} className="atlas-card space-y-1 p-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-atlas text-sm font-bold"><SpoilerText text={entry.name} spoilerSafe={spoilerSafe} /></span>
+              <span className="atlas-badge-ocean rounded px-2 py-0.5 font-mono">Armor · {entry.tier}</span>
+            </div>
+            <p className="font-mono font-semibold text-[var(--accent-emerald-strong)]">{entry.statsSummary}</p>
+            <p className="text-[var(--text-secondary)]"><strong className="text-[var(--text-primary)]">Location: </strong><SpoilerText text={entry.acquisition} spoilerSafe={spoilerSafe} allowReveal /></p>
+          </li>
+        );
+      })}
+      {accessoryIds?.map((id) => {
+        const entry = ACCESSORY_BY_ID.get(id);
+        if (!entry) return null;
+        return (
+          <li key={id} className="atlas-card space-y-1 p-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-atlas text-sm font-bold"><SpoilerText text={entry.name} spoilerSafe={spoilerSafe} /></span>
+              <span className="atlas-badge-gold rounded px-2 py-0.5 font-mono">Accessory · {entry.category}</span>
+            </div>
+            <p className="text-[var(--text-secondary)]"><strong className="text-[var(--text-primary)]">Effect: </strong><SpoilerText text={entry.effect} spoilerSafe={spoilerSafe} allowReveal /></p>
+            <p className="text-[var(--text-secondary)]"><strong className="text-[var(--text-primary)]">Location: </strong><SpoilerText text={entry.acquisition} spoilerSafe={spoilerSafe} allowReveal /></p>
+          </li>
+        );
+      })}
+    </ul>
+  );
+});
+const SITES_BY_STEP = new Map<string, ExplorationSite[]>();
+for (const site of EXPLORATION_SITES) {
+  const group = SITES_BY_STEP.get(site.stepId);
+  if (group) group.push(site);
+  else SITES_BY_STEP.set(site.stepId, [site]);
+}
+
 const STEP_RELEVANT_IDS = new Map<WalkthroughStep, readonly string[]>();
 for (const step of STORY_WALKTHROUGH) {
   const ids: string[] = [step.id];
+  for (const site of SITES_BY_STEP.get(step.id) ?? []) ids.push(site.id);
+  for (const jobId of step.linkedJobIds ?? []) ids.push(getPerfectJobId(jobId));
+  if (step.id === 'step-31') ids.push(...ALL_HARD_CHAPTER_IDS);
   for (const field of DOSSIER_KEYS) {
     const linked = step[field];
     if (linked?.length) ids.push(...linked);
@@ -424,6 +516,7 @@ interface StepCardProps {
   checked: Record<string, true>;
   bookmarked: boolean;
   spoilerSafe: boolean;
+  hardDrawerOpenNonce: number;
   toggleChecked: (id: string) => void;
   onToggleBookmark: (chapter: number, stepId: string, bookmarked: boolean) => void;
 }
@@ -433,6 +526,7 @@ function areStepCardPropsEqual(prev: StepCardProps, next: StepCardProps): boolea
     prev.step !== next.step ||
     prev.bookmarked !== next.bookmarked ||
     prev.spoilerSafe !== next.spoilerSafe ||
+    prev.hardDrawerOpenNonce !== next.hardDrawerOpenNonce ||
     prev.toggleChecked !== next.toggleChecked ||
     prev.onToggleBookmark !== next.onToggleBookmark
   ) {
@@ -452,6 +546,7 @@ const StepCard = memo(function StepCard({
   checked,
   bookmarked,
   spoilerSafe,
+  hardDrawerOpenNonce,
   toggleChecked,
   onToggleBookmark,
 }: StepCardProps) {
@@ -466,6 +561,8 @@ const StepCard = memo(function StepCard({
   );
   const title = safeTitle(step.title, step.spoilerSafeTitle, spoilerSafe);
   const showAffinity = step.id === 'step-10' || step.id === 'step-19';
+  const sites = SITES_BY_STEP.get(step.id);
+  const pickupCount = (step.refMateriaIds?.length ?? 0) + (step.refArmorIds?.length ?? 0) + (step.refAccessoryIds?.length ?? 0);
   return (
     <article id={step.id} tabIndex={-1} className="atlas-card space-y-4 p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -514,12 +611,12 @@ const StepCard = memo(function StepCard({
         <SpoilerText text={step.summary} spoilerSafe={spoilerSafe} allowReveal />
       </p>
       <div className="space-y-1.5">
-        <h3 className="font-atlas text-sm font-bold text-[var(--accent-emerald-strong)]">Objectives</h3>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed marker:text-[var(--accent-emerald)]">
+        <h3 className="font-atlas text-sm font-bold text-[var(--accent-emerald-strong)]">What to do</h3>
+        <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed marker:font-bold marker:text-[var(--accent-emerald-strong)]">
           {step.objectives.map((objective) => (
             <li key={objective}><SpoilerText text={objective} spoilerSafe={spoilerSafe} allowReveal /></li>
           ))}
-        </ul>
+        </ol>
       </div>
       {step.hardModeTip && (
         <div className="atlas-callout-gold flex items-start gap-2.5 p-3 text-sm">
@@ -528,6 +625,35 @@ const StepCard = memo(function StepCard({
         </div>
       )}
       <div className="space-y-2">
+        {sites && (
+          <InlineDossierDrawer
+            label="Chocobo Stops & Treasure Caches"
+            badgeClass="atlas-badge-ocean"
+            badge={`${sites.filter(({ id }) => checked[id]).length} / ${sites.length}`}
+            renderBody={() => <ExplorationSiteList sites={sites} {...progress} />}
+          />
+        )}
+        {step.id === 'step-31' && (
+          <InlineDossierDrawer
+            label="Hard Mode chapter clears"
+            badgeClass="atlas-badge-crimson"
+            badge={`${ALL_HARD_CHAPTER_IDS.filter((id) => checked[id]).length} / ${ALL_HARD_CHAPTER_IDS.length}`}
+            forceOpenNonce={hardDrawerOpenNonce}
+            renderBody={() => (
+              <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="list">
+                {ALL_HARD_CHAPTER_IDS.map((id, index) => (
+                  <li key={id} className="atlas-inset">
+                    <label className="flex cursor-pointer items-center gap-2 pr-2 text-sm font-semibold">
+                      <AtlasCheckbox id={id} checked={Boolean(checked[id])} onChange={() => toggleChecked(id)}
+                        ariaLabel={`Chapter ${index + 1} cleared on Hard`} />
+                      Chapter {index + 1}
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            )}
+          />
+        )}
         {showAffinity && (
           <InlineDossierDrawer
             label="Affinity & Gold Saucer Date Quick Reference"
@@ -541,17 +667,39 @@ const StepCard = memo(function StepCard({
           if (!ids?.length) return null;
           const dossier = DOSSIERS[field];
           let done = 0;
-          for (const id of ids) if (checked[id]) done++;
+          let goldDone = 0;
+          for (const id of ids) {
+            if (checked[id]) done++;
+            if (field === 'linkedJobIds' && checked[getPerfectJobId(id)]) goldDone++;
+          }
+          const badge = field === 'linkedJobIds'
+            ? `${done}/${ids.length} · ★${goldDone}/${ids.length}`
+            : `${done} / ${ids.length}`;
           return (
             <InlineDossierDrawer
               key={field}
               label={dossier.label}
               badgeClass={dossier.badgeClass}
-              badge={`${done} / ${ids.length}`}
+              badge={badge}
               renderBody={() => dossier.renderEntries(ids, progress)}
             />
           );
         })}
+        {pickupCount > 0 && (
+          <InlineDossierDrawer
+            label="Materia, armor & accessories to pick up"
+            badgeClass="atlas-badge-ocean"
+            badge={String(pickupCount)}
+            renderBody={() => (
+              <ReferencePickupsList
+                materiaIds={step.refMateriaIds}
+                armorIds={step.refArmorIds}
+                accessoryIds={step.refAccessoryIds}
+                spoilerSafe={spoilerSafe}
+              />
+            )}
+          />
+        )}
       </div>
     </article>
   );
@@ -582,6 +730,7 @@ export function StoryWalkthroughView({
   const { checked, preferences } = state;
   const { spoilerSafe, activeChapter, routeBookmark, hideCompleted, activeScopes } = preferences;
   const [forcedVisibleId, setForcedVisibleId] = useState<string | null>(null);
+  const [hardDrawerOpenNonce, setHardDrawerOpenNonce] = useState(0);
   const cancelManualFocus = useRef<(() => void) | null>(null);
 
   useEffect(() => () => cancelManualFocus.current?.(), []);
@@ -590,11 +739,21 @@ export function StoryWalkthroughView({
     if (pendingNav?.view !== 'walkthrough') return;
     cancelManualFocus.current?.();
     cancelManualFocus.current = null;
-    const target = pendingNav.anchorId ? STEP_BY_ID.get(pendingNav.anchorId) : undefined;
+    const isHardChapterAnchor = Boolean(pendingNav.anchorId?.startsWith('hard-ch-'));
+    const target = isHardChapterAnchor
+      ? STEP_BY_ID.get('step-31')
+      : pendingNav.anchorId
+        ? STEP_BY_ID.get(pendingNav.anchorId)
+        : undefined;
     const chapter = target?.chapter ?? pendingNav.chapter;
     if (chapter !== undefined) setActiveChapter(chapter);
     setForcedVisibleId(target?.id ?? null);
-    return scheduleAnchorFocus(pendingNav.anchorId ?? HEADING_ID, onConsumeNav, { fallbackId: HEADING_ID });
+    if (isHardChapterAnchor) {
+      setHardDrawerOpenNonce((n) => n + 1);
+    }
+    return scheduleAnchorFocus(pendingNav.anchorId ?? HEADING_ID, onConsumeNav, {
+      fallbackId: isHardChapterAnchor ? 'step-31' : HEADING_ID,
+    });
   }, [pendingNav, onConsumeNav, setActiveChapter]);
 
   const meta = CHAPTER_META[activeChapter - 1]!;
@@ -758,6 +917,7 @@ export function StoryWalkthroughView({
             checked={checked}
             bookmarked={bookmarkStep?.id === step.id}
             spoilerSafe={spoilerSafe}
+            hardDrawerOpenNonce={step.id === 'step-31' ? hardDrawerOpenNonce : 0}
             toggleChecked={toggleChecked}
             onToggleBookmark={handleToggleBookmark}
           />
