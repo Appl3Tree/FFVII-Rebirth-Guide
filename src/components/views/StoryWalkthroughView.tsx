@@ -32,6 +32,7 @@ import { safeTitle } from '../../lib/spoiler';
 import { ALL_SCOPES, parseRouteBookmark } from '../../lib/storage';
 import type { WalkthroughStep } from '../../types/guide';
 import { AtlasCheckbox } from '../ui/AtlasCheckbox';
+import { BusterCrossedBladesIcon } from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { ScopeFilterBar } from '../ui/scopeFilter';
 import { matchesScope, SCOPE_OPTIONS } from '../ui/scopeUtils';
@@ -808,9 +809,12 @@ export function StoryWalkthroughView({
   return (
     <div className="space-y-4">
       <header data-region={meta.region} className="atlas-card atlas-titleplate space-y-3 p-5 sm:p-6">
-        <p className="atlas-panel-label inline-flex items-center gap-2 font-mono text-xs font-medium">
-          <span className="atlas-badge-emerald rounded px-2 py-0.5 font-bold">A1</span>
-          <span>Folio 01 · Chapters 1–14 &amp; Postgame Route</span>
+        <p className="inline-flex flex-wrap items-center gap-2 font-mono text-xs font-medium">
+          <span className="rebirth-ribbon font-bold">
+            <BusterCrossedBladesIcon className="h-3.5 w-3.5 shrink-0" />
+            <span>A1 · Folio 01</span>
+          </span>
+          <span className="atlas-panel-label">Chapters 1–14 &amp; Postgame Route</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-atlas text-2xl font-extrabold tracking-tight sm:text-3xl">
           <SpoilerRevealTitle

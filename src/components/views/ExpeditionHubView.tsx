@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
-import { ArrowRight, Award, Bookmark, Crown, Gem, Globe2, Radar, ShieldAlert, Skull, Swords } from 'lucide-react';
+import { ArrowRight, Bookmark } from 'lucide-react';
 import { CHAPTER_META, CRITICAL_WATCHPOINTS } from '../../data/chapterMeta';
 import {
   ALL_CACHE_IDS, ALL_CHOCOBO_STOP_IDS, ALL_HARD_CHAPTER_IDS, ALL_JOB_IDS,
@@ -10,9 +10,20 @@ import { safeTitle } from '../../lib/spoiler';
 import { parseRouteBookmark } from '../../lib/storage';
 import type { ActiveView, CriticalWatchpoint, GuidePlatform } from '../../types/guide';
 import { ChapterSelectAndHardModeSvg } from '../svg/ChapterSelectAndHardModeSvg';
-import { GaiaCompassSvg } from '../svg/GaiaCompassSvg';
 import { SurveyMeterSvg, type SurveyMeterTone } from '../svg/SurveyMeterSvg';
 import { AtlasCheckbox } from '../ui/AtlasCheckbox';
+import { GameEmblem } from '../ui/GameEmblem';
+import {
+  AssessReticleIcon,
+  FolioConstellationIcon,
+  GaiaHorizonCompassIcon,
+  GoldSaucerTroveIcon,
+  MateriaArsenalIcon,
+  PlayLogTrophyIcon,
+  QueensBloodCardIcon,
+  RemnawaveTowerIcon,
+  WatchpointSparkIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 
@@ -25,11 +36,11 @@ const PLATFORMS = [
 ] as const satisfies readonly { id: GuidePlatform; label: string }[];
 
 const QUICK_LAUNCH = [
-  { view: 'world', label: 'World Intel', code: 'A2', survey: 'ocean', Icon: Globe2 },
-  { view: 'trove', label: 'Trove & VR', code: 'A3', survey: 'gold', Icon: Gem },
-  { view: 'bestiary', label: 'Bestiary', code: 'A4', survey: 'crimson', Icon: Skull },
-  { view: 'arsenal', label: 'Arsenal', code: 'A5', survey: 'violet', Icon: Swords },
-  { view: 'trophies', label: 'Trophies & Editions', code: 'A6', survey: 'emerald', Icon: Award },
+  { view: 'world', label: 'World Intel', code: 'A2', survey: 'ocean', Icon: RemnawaveTowerIcon },
+  { view: 'trove', label: 'Trove & VR', code: 'A3', survey: 'gold', Icon: GoldSaucerTroveIcon },
+  { view: 'bestiary', label: 'Bestiary', code: 'A4', survey: 'crimson', Icon: AssessReticleIcon },
+  { view: 'arsenal', label: 'Arsenal', code: 'A5', survey: 'violet', Icon: MateriaArsenalIcon },
+  { view: 'trophies', label: 'Trophies & Editions', code: 'A6', survey: 'emerald', Icon: PlayLogTrophyIcon },
 ] as const;
 
 const WATCHPOINT_SEVERITY = {
@@ -109,67 +120,67 @@ export function ExpeditionHubView({
 
   return (
     <div className="space-y-6">
-      <header className="atlas-card atlas-titleplate overflow-hidden">
-        <div className="grid sm:grid-cols-[minmax(0,1fr)_240px] xl:grid-cols-[minmax(0,1fr)_280px]">
-          <div className="p-5 sm:p-6">
-            <p className="atlas-panel-label inline-flex items-center gap-2 font-mono text-xs font-medium">
-              <span className="atlas-badge-emerald rounded px-2 py-0.5 font-bold">A0</span>
-              <span>Folio 00 · Gaia Planetology &amp; World Intel Survey</span>
-            </p>
-            <h1 className="mt-2 font-atlas text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl">
-              Gaia Expedition Atlas
-            </h1>
-            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-              Your Final Fantasy VII Rebirth survey from Nibelheim to the postgame. Chart all six
-              open-world regions and the Meridian Ocean, track Chadley World Intel, and log every
-              trophy and Play Log milestone.
-            </p>
+      {/* Open, Borderless Wide Horizon Title Stage — Crimson-Amber & Obsidian Twin-Flame Meteor */}
+      <header className="rebirth-horizon-stage space-y-5">
+        <div className="mx-auto max-w-4xl">
+          <GameEmblem className="mx-auto block h-auto w-full max-w-[760px]" />
+        </div>
 
-            {/* Stamped Expedition Emblems */}
-            <div className="mt-4 flex flex-wrap gap-2 font-mono text-[11px] font-medium">
-              <span className="atlas-stamp atlas-badge-ocean px-2.5 py-1">
-                <Radar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>World Intel {summary.worldIntelDone}/{summary.worldIntelTotal}</span>
-              </span>
-              <span className="atlas-stamp atlas-badge-crimson px-2.5 py-1">
-                <Crown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Queen&apos;s Blood #{String(summary.qbCardsDone).padStart(3, '0')}/145</span>
-              </span>
-              <span className="atlas-stamp atlas-badge-gold px-2.5 py-1">
-                <Gem className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Johnny&apos;s Trove {summary.troveDone}/{summary.troveTotal}</span>
-              </span>
-            </div>
+        <div className="mx-auto max-w-4xl space-y-3 text-center">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="rebirth-ribbon font-mono text-[11px] font-bold">
+              <GaiaHorizonCompassIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>Folio 00 · Gaia Expedition Atlas</span>
+            </span>
+            <span className="rebirth-leader-tag font-mono text-[11px] font-bold">
+              Survey {summary.overallPercent}% Charted
+            </span>
           </div>
 
-          {/* Right Cartographic Compass & Topographic Survey Plate */}
-          <div className="atlas-hero-chart flex items-center justify-between gap-4 px-5 py-4 text-left sm:flex-col sm:justify-between sm:p-5 sm:text-center">
-            <GaiaCompassSvg size={72} className="shrink-0 sm:hidden" />
-            <p className="atlas-chart-caption hidden w-full py-1 font-mono text-[10px] font-medium uppercase tracking-widest sm:block">
-              6 Regions · Meridian Ocean
-            </p>
-            <GaiaCompassSvg size={92} className="my-1 hidden shrink-0 sm:block" />
-            <div className="min-w-0 flex-1 space-y-1 sm:w-full sm:flex-none">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-widest text-[var(--accent-emerald-strong)] sm:hidden">
-                6 Regions · Meridian Ocean
-              </p>
-              <p className="font-mono text-xs font-medium text-[var(--text-primary)]">
-                Survey {summary.overallPercent}% Charted
-              </p>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                Ch. 1–14 · Party Lv. 10 · 3,125 EXP
-              </p>
-            </div>
+          <h1 className="font-atlas text-2xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            <span className="sr-only">Final Fantasy VII Rebirth — </span>
+            Gaia Expedition 100% Atlas
+          </h1>
+
+          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            Chart all six open-world regions and the Meridian Ocean from Nibelheim to the postgame.
+            Track Chadley World Intel, Folios, Queen&apos;s Blood, Johnny&apos;s Treasure Trove, and every
+            trophy and Play Log milestone.
+          </p>
+
+          {/* Open Horizon Telemetry Stamps */}
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1 font-mono text-[11px] font-medium">
+            <span className="atlas-stamp atlas-badge-ocean px-2.5 py-1">
+              <RemnawaveTowerIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>World Intel {summary.worldIntelDone}/{summary.worldIntelTotal}</span>
+            </span>
+            <span className="atlas-stamp atlas-badge-crimson px-2.5 py-1">
+              <QueensBloodCardIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>Queen&apos;s Blood #{String(summary.qbCardsDone).padStart(3, '0')}/145</span>
+            </span>
+            <span className="atlas-stamp atlas-badge-gold px-2.5 py-1">
+              <GoldSaucerTroveIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>Johnny&apos;s Trove {summary.troveDone}/{summary.troveTotal}</span>
+            </span>
+            <span className="atlas-stamp atlas-badge-violet px-2.5 py-1">
+              <FolioConstellationIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>Folios {summary.manuscriptsDone}/{summary.manuscriptsTotal}</span>
+            </span>
           </div>
         </div>
 
-        <div className="space-y-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-4 sm:px-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p id="hub-platform-label" className="font-atlas text-sm font-bold">Choose your platform</p>
+        <div className="rebirth-horizon-rule" aria-hidden="true" />
+
+        {/* Platform Selection Strip */}
+        <div className="mx-auto max-w-4xl space-y-2.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <p id="hub-platform-label" className="font-atlas text-sm font-bold text-[var(--text-primary)]">
+              Choose your platform
+            </p>
             <p role="status" className="font-mono text-xs text-[var(--text-secondary)]">
               {summary.hasSystemAchievements
-                ? `${summary.platformAchTotal} ${achievementLabel} · ${summary.overallTotal} guide milestones`
-                : `Switch 2 · ${summary.overallTotal} guide milestones, no system achievements`}
+                ? `${summary.platformAchTotal} ${achievementLabel} · ${summary.overallTotal} guide milestones · Ch. 1–14 · Party Lv. 10`
+                : `Switch 2 · ${summary.overallTotal} guide milestones, no system achievements · Ch. 1–14`}
             </p>
           </div>
           <div role="group" aria-labelledby="hub-platform-label" className="flex flex-wrap gap-2">
@@ -179,7 +190,7 @@ export function ExpeditionHubView({
                 type="button"
                 aria-pressed={platform === id}
                 onClick={() => setPlatform(id)}
-                className={`atlas-touch px-3 py-2 text-sm ${platform === id ? 'atlas-btn-active' : 'atlas-btn-ghost'}`}
+                className={`atlas-touch px-3 py-2 text-xs font-bold sm:text-sm ${platform === id ? 'atlas-btn-active' : 'atlas-btn-ghost'}`}
               >
                 {label}
               </button>
@@ -220,7 +231,7 @@ export function ExpeditionHubView({
               type="button"
               data-survey={survey}
               onClick={() => onNavigateView(view)}
-              className="atlas-field-link atlas-btn-ghost atlas-ribbon-btn atlas-touch flex items-center gap-2.5 px-3 py-2 text-left text-xs font-bold"
+              className="rebirth-quick-blade atlas-touch flex items-center gap-2.5 px-3 py-2 text-left text-xs font-bold"
             >
               <span className="atlas-emblem" aria-hidden="true">
                 <Icon className="h-4 w-4" />
@@ -308,7 +319,7 @@ export function ExpeditionHubView({
       <section aria-labelledby="hub-watchpoints-heading" data-survey="crimson" className="atlas-card space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="hub-watchpoints-heading" className="flex items-center gap-2 font-atlas text-xl font-bold">
-            <ShieldAlert className="h-5 w-5 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
+            <WatchpointSparkIcon className="h-5 w-5 text-[var(--accent-crimson-strong)]" />
             Critical Expedition Watchpoints
           </h2>
           <span className="atlas-badge-emerald rounded-md px-2.5 py-1 font-mono text-xs font-bold">
@@ -369,7 +380,7 @@ export function ExpeditionHubView({
                 <span className="atlas-badge-emerald rounded px-2 py-0.5 font-mono font-medium">{chapter.displayNumber}</span>
                 <span className="atlas-region-mark px-2 py-0.5 font-mono text-[11px] font-medium">{chapter.region}</span>
                 {chapter.chapter === activeChapter && (
-                  <span className="atlas-badge-gold rounded px-2 py-0.5 font-semibold">Current Chapter</span>
+                  <span className="rebirth-leader-tag font-mono text-[10px] font-bold">Current Chapter</span>
                 )}
               </div>
               <h3 className="font-atlas font-bold">

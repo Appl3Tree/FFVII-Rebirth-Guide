@@ -1,5 +1,6 @@
 import { memo, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ArrowUpRight, Skull, Store } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { AssessReticleIcon, MateriaArsenalIcon, MoogleShopIcon } from '../ui/GameIcons';
 import {
   ACCESSORIES,
   ARMOR,
@@ -265,7 +266,7 @@ function EnemySources({ enemies, spoilerSafe, onNavigateToTarget }: {
         {visible.map((enemy) => (
           <button key={enemy.id} type="button" onClick={() => onNavigateToTarget('bestiary', enemy.id)}
             className="atlas-btn-ghost atlas-touch inline-flex items-center gap-2 px-3 py-2 text-left text-xs font-semibold">
-            <Skull className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
+            <AssessReticleIcon className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]" />
             <span className="sr-only">Open Enemy Intel: </span>
             <SpoilerText safeText={enemy.spoilerSafeName ?? enemy.name} realText={enemy.name} spoilerSafe={spoilerSafe} />
             <span className="text-[var(--text-muted)]">{enemy.bucket}</span>
@@ -347,7 +348,7 @@ const ArsenalCard = memo(function ArsenalCard({ row, spoilerSafe, mastered, togg
                 {shops.links.map(({ id, label }) => (
                   <button key={id} type="button" onClick={() => onNavigateToTarget('arsenal', id)}
                     className="atlas-btn-ghost atlas-touch inline-flex items-center gap-2 px-3 py-2 text-left text-xs font-semibold">
-                    <Store className="h-4 w-4 shrink-0 text-[var(--accent-emerald-strong)]" aria-hidden="true" />
+                    <MoogleShopIcon className="h-4 w-4 shrink-0 text-[var(--accent-emerald-strong)]" />
                     <span className="sr-only">Open shop: </span>
                     <SpoilerText text={label} spoilerSafe={spoilerSafe} />
                     <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -482,9 +483,12 @@ export function ArsenalTransmuterView({
       <header data-survey="violet" className="atlas-card atlas-titleplate space-y-4 p-4 sm:p-5">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div className="space-y-2">
-            <p className="atlas-panel-label inline-flex items-center gap-2 font-mono text-xs font-medium">
-              <span className="atlas-badge-violet rounded px-2 py-0.5 font-bold">A5</span>
-              <span>Folio 05 · Weapons, Gear, Materia, Item Transmuter &amp; Shops</span>
+            <p className="inline-flex flex-wrap items-center gap-2 font-mono text-xs font-medium">
+              <span className="rebirth-ribbon font-bold">
+                <MateriaArsenalIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>A5 · Materia &amp; Gear</span>
+              </span>
+              <span className="atlas-panel-label">Weapons, Materia, Item Transmuter &amp; Shops</span>
             </p>
             <h1 id="arsenal-top" tabIndex={-1} className="font-atlas text-2xl font-extrabold tracking-tight sm:text-3xl">Arsenal, Transmuter &amp; Shops</h1>
             <p className="text-sm text-[var(--text-secondary)]">

@@ -1,5 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, ArrowUpRight } from 'lucide-react';
+import { PlayLogTrophyIcon } from '../ui/GameIcons';
 import { getProgressSummary } from '../../data/progressIds';
 import {
   FF7RB_ACHIEVEMENTS,
@@ -281,9 +282,12 @@ export function TrophiesView({
       <header data-survey="gold" className="atlas-card atlas-titleplate space-y-4 p-4 sm:p-5">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div className="space-y-2">
-            <p className="atlas-panel-label inline-flex items-center gap-2 font-mono text-xs font-medium">
-              <span className="atlas-badge-gold rounded px-2 py-0.5 font-bold">A6</span>
-              <span>Folio 06 · Trophies, Achievements &amp; Edition Intel</span>
+            <p className="inline-flex flex-wrap items-center gap-2 font-mono text-xs font-medium">
+              <span className="rebirth-ribbon font-bold">
+                <PlayLogTrophyIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>A6 · Play Log</span>
+              </span>
+              <span className="atlas-panel-label">Trophies, Achievements &amp; Edition Intel</span>
             </p>
             <h1 id="trophies-top" tabIndex={-1} className="font-atlas text-2xl font-extrabold tracking-tight sm:text-3xl">Trophies &amp; Editions</h1>
             <p className="text-sm text-[var(--text-secondary)]">

@@ -1,5 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Sparkles } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import { AssessReticleIcon, FolioConstellationIcon } from '../ui/GameIcons';
 import { ENEMY_INTEL_BESTIARY, ENEMY_SKILL_LIST } from '../../data/enemyIntelBestiary';
 import { getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
@@ -54,7 +55,7 @@ const EnemySkillQuickReference = memo(function EnemySkillQuickReference({
     <details className="atlas-card group p-4 sm:p-5">
       <summary className="atlas-touch flex cursor-pointer list-none items-center justify-between gap-3 rounded [&::-webkit-details-marker]:hidden">
         <span className="flex items-center gap-2 font-atlas text-lg font-bold">
-          <Sparkles className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" aria-hidden="true" />
+          <FolioConstellationIcon className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" />
           {ENEMY_SKILL_LIST.length} Enemy Skill Materia Abilities
         </span>
         <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -229,9 +230,12 @@ export function EnemyIntelBestiaryView({
     <div className="space-y-5">
       <header data-survey="crimson" className="atlas-card atlas-titleplate grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div className="space-y-2">
-          <p className="atlas-panel-label inline-flex items-center gap-2 font-mono text-xs font-medium">
-            <span className="atlas-badge-crimson rounded px-2 py-0.5 font-bold">A4</span>
-            <span>Folio 04 · Field Ecology &amp; Tactical Analysis</span>
+          <p className="inline-flex flex-wrap items-center gap-2 font-mono text-xs font-medium">
+            <span className="rebirth-ribbon font-bold">
+              <AssessReticleIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>A4 · Enemy Report</span>
+            </span>
+            <span className="atlas-panel-label">Field Ecology &amp; Tactical Analysis</span>
           </p>
           <h1 id="bestiary-top" tabIndex={-1} className="font-atlas text-2xl font-extrabold tracking-tight sm:text-3xl">
             Enemy Intel Bestiary (230 Entries)

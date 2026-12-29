@@ -1,19 +1,10 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
-  Award,
-  BookOpen,
   Coins,
-  Crown,
-  Gamepad2,
-  Gem,
-  ListChecks,
-  Music,
   RotateCcw,
   Search,
   Sparkles,
-  Swords,
-  Trophy,
 } from 'lucide-react';
 import { calcProgressPercent, getProgressSummary } from '../../data/progressIds';
 import {
@@ -42,6 +33,14 @@ import type {
 import { EndgameVrAndTroveSvg } from '../svg/EndgameVrAndTroveSvg';
 import { SurveyMeterSvg } from '../svg/SurveyMeterSvg';
 import { AtlasCheckbox } from '../ui/AtlasCheckbox';
+import {
+  ChadleyVrSimIcon,
+  FolioConstellationIcon,
+  GoldSaucerTroveIcon,
+  PianoScoreIcon,
+  PlayLogTrophyIcon,
+  QueensBloodCardIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { handleTabListKeyDown, scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
@@ -66,12 +65,12 @@ type CardSourceFilter = 'All' | QueensBloodCardEntry['sourceType'];
 
 const PAGE_SIZE = 40;
 const TROVE_TABS = [
-  { id: 'trove', label: 'Treasure Trove', icon: Gem },
-  { id: 'minigames', label: 'Piano & Minigames', icon: Gamepad2 },
-  { id: 'cards', label: `Queen’s Blood (${QUEENS_BLOOD_CARDS.length})`, icon: Crown },
-  { id: 'manuscripts', label: 'Manuscripts & Caps', icon: BookOpen },
-  { id: 'vr', label: 'Combat Sim & Arenas', icon: Swords },
-  { id: 'playlog', label: '19-Row Play Log', icon: ListChecks },
+  { id: 'trove', label: 'Treasure Trove', icon: GoldSaucerTroveIcon },
+  { id: 'minigames', label: 'Piano & Minigames', icon: PianoScoreIcon },
+  { id: 'cards', label: `Queen’s Blood (${QUEENS_BLOOD_CARDS.length})`, icon: QueensBloodCardIcon },
+  { id: 'manuscripts', label: 'Manuscripts & Caps', icon: FolioConstellationIcon },
+  { id: 'vr', label: 'Combat Sim & Arenas', icon: ChadleyVrSimIcon },
+  { id: 'playlog', label: '19-Row Play Log', icon: PlayLogTrophyIcon },
 ] as const;
 type TroveSubTab = (typeof TROVE_TABS)[number]['id'];
 const TROVE_TAB_IDS = TROVE_TABS.map((tab) => tab.id);
@@ -723,9 +722,12 @@ export function TroveAndSimView({
       <header data-survey="gold" className="atlas-card atlas-titleplate p-4 sm:p-5">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
           <div className="min-w-0 flex-1 space-y-2">
-            <p className="atlas-panel-label inline-flex flex-wrap items-center gap-2 font-mono text-xs font-medium">
-              <span className="atlas-badge-gold rounded px-2 py-0.5 font-bold">A3</span>
-              <span>Folio 03 · Treasure Trove, Minigames, Manuscripts &amp; Combat Sim</span>
+            <p className="inline-flex flex-wrap items-center gap-2 font-mono text-xs font-medium">
+              <span className="rebirth-ribbon font-bold">
+                <GoldSaucerTroveIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>A3 · Folio 03</span>
+              </span>
+              <span className="atlas-panel-label">Treasure Trove, Minigames, Manuscripts &amp; Combat Sim</span>
             </p>
             <h1 className="font-atlas text-2xl font-extrabold tracking-tight sm:text-3xl">
               Trove, Minigames, Manuscripts &amp; VR
@@ -736,11 +738,11 @@ export function TroveAndSimView({
             </p>
             <div className="flex flex-wrap gap-2 font-mono text-[11px] font-medium">
               <span className="atlas-stamp atlas-badge-gold px-2 py-0.5">
-                <Gem className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <GoldSaucerTroveIcon className="h-3.5 w-3.5 shrink-0" />
                 <span>Johnny&apos;s Trove · 88 Items</span>
               </span>
               <span className="atlas-stamp atlas-badge-crimson px-2 py-0.5">
-                <Crown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <QueensBloodCardIcon className="h-3.5 w-3.5 shrink-0" />
                 <span>Queen&apos;s Blood · #001–#145</span>
               </span>
             </div>
@@ -852,7 +854,7 @@ export function TroveAndSimView({
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="inline-flex items-center gap-2 font-atlas text-lg font-bold">
-                  <Trophy className="h-5 w-5 text-[var(--accent-gold-strong)]" aria-hidden="true" />
+                  <GoldSaucerTroveIcon className="h-5 w-5 text-[var(--accent-gold-strong)]" />
                   <span>Johnny’s Treasure Trove (7-Star Hotel · 88 Items)</span>
                 </h2>
                 <p className="text-xs text-[var(--text-secondary)]">
@@ -993,7 +995,7 @@ export function TroveAndSimView({
             <div className="atlas-card flex flex-wrap items-center justify-between gap-2 p-4">
               <div>
                 <h2 className="inline-flex items-center gap-2 font-atlas text-lg font-bold">
-                  <Music className="h-5 w-5 text-[var(--accent-emerald-strong)]" aria-hidden="true" />
+                  <PianoScoreIcon className="h-5 w-5 text-[var(--accent-emerald-strong)]" />
                   <span>Piano Performance (8 Sheet Music Pieces)</span>
                 </h2>
                 <p className="text-xs text-[var(--text-secondary)]">
@@ -1106,7 +1108,7 @@ export function TroveAndSimView({
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 className="inline-flex items-center gap-2 font-atlas text-lg font-bold">
-                  <Crown className="h-5 w-5 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
+                  <QueensBloodCardIcon className="h-5 w-5 text-[var(--accent-crimson-strong)]" />
                   <span>Queen’s Blood · {QUEENS_BLOOD_SUMMARY.totalOpponents} Opponents · Rank {QUEENS_BLOOD_SUMMARY.maxRank}</span>
                 </h2>
                 <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -1473,7 +1475,7 @@ export function TroveAndSimView({
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 className="inline-flex items-center gap-2 font-atlas text-lg font-bold">
-                  <Swords className="h-5 w-5 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
+                  <ChadleyVrSimIcon className="h-5 w-5 text-[var(--accent-crimson-strong)]" />
                   <span>Combat Sim &amp; Arenas ({COMBAT_BOUTS.length} Bouts)</span>
                 </h2>
                 <p className="text-xs text-[var(--text-secondary)]">
@@ -1630,7 +1632,7 @@ export function TroveAndSimView({
           <section className="atlas-card flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
             <div>
               <h2 className="inline-flex items-center gap-2 font-atlas text-lg font-bold">
-                <Award className="h-5 w-5 text-[var(--accent-emerald-strong)]" aria-hidden="true" />
+                <PlayLogTrophyIcon className="h-5 w-5 text-[var(--accent-emerald-strong)]" />
                 <span>19-Row In-Game Play Log Master Matrix</span>
               </h2>
               <p className="mt-1 text-xs text-[var(--text-secondary)]">

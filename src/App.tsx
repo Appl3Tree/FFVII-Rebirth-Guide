@@ -10,28 +10,32 @@ import {
 } from 'react';
 import {
   Archive,
-  Award,
-  BookOpen,
   Cloud,
-  Compass,
   Eye,
   EyeOff,
-  Gem,
-  Globe2,
   Menu,
   Moon,
   Search,
-  Shield,
-  Skull,
   Sun,
-  Swords,
   X,
 } from 'lucide-react';
 import { CHAPTER_META } from './data/chapterMeta';
 import { getProgressSummary } from './data/progressIds';
 import { useGuideProgress } from './hooks/useGuideProgress';
-import { GaiaCompassSvg } from './components/svg/GaiaCompassSvg';
 import { SurveyMeterSvg } from './components/svg/SurveyMeterSvg';
+import { GameEmblemMark } from './components/ui/GameEmblem';
+import {
+  AssessReticleIcon,
+  BusterCrossedBladesIcon,
+  FolioConstellationIcon,
+  GaiaHorizonCompassIcon,
+  GoldSaucerTroveIcon,
+  MateriaArsenalIcon,
+  PlayLogTrophyIcon,
+  RebirthCursorChevron,
+  RebirthMenuDiamondPip,
+  RemnawaveTowerIcon,
+} from './components/ui/GameIcons';
 import { ModalShell } from './components/ui/ModalShell';
 import { lockBodyScroll } from './components/ui/scrollLock';
 import { ModalErrorBoundary, ViewBoundary } from './components/ui/ViewBoundary';
@@ -86,48 +90,54 @@ const ATLAS_TABS: readonly {
   code: string;
   icon: ComponentType<{ className?: string }>;
 }[] = [
-  { id: 'hub', label: 'Expedition Hub', shortLabel: 'Hub', code: 'A0', icon: Compass },
+  {
+    id: 'hub',
+    label: 'Expedition Hub',
+    shortLabel: 'Hub',
+    code: 'A0',
+    icon: GaiaHorizonCompassIcon,
+  },
   {
     id: 'walkthrough',
     label: 'Story Walkthrough',
     shortLabel: 'Walkthrough',
     code: 'A1',
-    icon: BookOpen,
+    icon: BusterCrossedBladesIcon,
   },
   {
     id: 'world',
     label: 'World Intel, Jobs & Dates',
     shortLabel: 'World & Jobs',
     code: 'A2',
-    icon: Globe2,
+    icon: RemnawaveTowerIcon,
   },
   {
     id: 'trove',
     label: 'Trove, Minigames & VR',
     shortLabel: 'Trove & VR',
     code: 'A3',
-    icon: Gem,
+    icon: GoldSaucerTroveIcon,
   },
   {
     id: 'bestiary',
     label: 'Enemy Intel Bestiary',
     shortLabel: 'Enemy Intel',
     code: 'A4',
-    icon: Skull,
+    icon: AssessReticleIcon,
   },
   {
     id: 'arsenal',
-    label: 'Arsenal, Transmuter & Shops',
+    label: 'Arsenal & Transmuter',
     shortLabel: 'Arsenal & Shops',
     code: 'A5',
-    icon: Swords,
+    icon: MateriaArsenalIcon,
   },
   {
     id: 'trophies',
     label: 'Trophies & Editions',
     shortLabel: 'Trophies',
     code: 'A6',
-    icon: Award,
+    icon: PlayLogTrophyIcon,
   },
 ];
 
@@ -147,7 +157,7 @@ function ViewLoadingFallback({ label }: { label: string }) {
       aria-live="polite"
       className="atlas-card flex min-h-[240px] flex-col items-center justify-center gap-2 p-8 text-center"
     >
-      <GaiaCompassSvg size={40} />
+      <GameEmblemMark size={44} />
       <p className="font-atlas text-base font-bold tracking-tight text-[var(--text-primary)]">
         Loading {label}…
       </p>
@@ -587,7 +597,7 @@ export function App() {
               onClick={() => navigateTo('hub')}
               className="atlas-touch inline-flex max-w-full items-center gap-1.5 text-left sm:gap-2"
             >
-              <GaiaCompassSvg size={28} className="shrink-0" />
+              <GameEmblemMark size={30} className="shrink-0" />
               <span className="truncate">FFVII Rebirth</span>
             </button>
           </div>
@@ -633,7 +643,7 @@ export function App() {
               className="atlas-btn-primary atlas-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs sm:px-3"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
-              <span>Atlas</span>
+              <span>Menu</span>
             </button>
           </div>
         </div>
@@ -695,14 +705,14 @@ export function App() {
         </div>
       </header>
 
-      {/* Desktop lg+ Persistent Left Cartographic Atlas Rail + Main Expedition Field */}
+      {/* Desktop lg+ Persistent Left PS5 Rebirth Command Blade Wing + Main Expedition Canvas */}
       <div inert={effectiveOverlay !== 'none'} className="mx-auto flex max-w-[1440px] items-start">
         <aside
           aria-label="Gaia Expedition Atlas Sidebar"
-          className="atlas-spine sticky top-0 hidden h-screen w-[280px] shrink-0 flex-col lg:flex"
+          className="atlas-spine sticky top-0 hidden h-screen w-[288px] shrink-0 flex-col lg:flex"
         >
-          {/* Persistent Hub Back-Link + Compass Brand Crest */}
-          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 pb-3.5 pt-3">
+          {/* Persistent Hub Back-Link + Rebirth Main Menu Crest */}
+          <div className="rebirth-wing-head border-b border-[var(--border-subtle)] px-3.5 pb-3.5 pt-3">
             <a
               href="https://appl3tree.github.io/FF-Guides/"
               className="atlas-hub-link mb-2.5 flex min-h-11 w-full px-3 font-mono text-xs font-bold tracking-wide"
@@ -710,17 +720,19 @@ export function App() {
               ← All Guides
             </a>
 
+            <p className="rebirth-menu-eyebrow mb-2">Main Menu</p>
+
             <button
               type="button"
               onClick={() => navigateTo('hub')}
               className="atlas-touch flex w-full items-center gap-3 text-left"
             >
-              <GaiaCompassSvg size={40} className="shrink-0" />
+              <GameEmblemMark size={40} className="shrink-0" />
               <div className="min-w-0">
                 <p className="font-atlas text-base font-extrabold leading-tight tracking-tight text-[var(--text-primary)]">
                   FFVII Rebirth
                 </p>
-                <p className="font-mono text-[11px] font-medium text-[var(--accent-emerald-strong)]">
+                <p className="font-mono text-[11px] font-medium text-[var(--accent-ocean-strong)]">
                   Gaia Expedition Atlas
                 </p>
               </div>
@@ -729,14 +741,15 @@ export function App() {
             {/* Live Guide Checklist & Trove Survey Scale */}
             <div className="mt-3 space-y-1.5 border-t border-[var(--border-subtle)] pt-2.5">
               <div className="flex items-center justify-between font-mono text-[11px] font-medium">
-                <span className="text-[var(--text-secondary)]">Survey Log</span>
-                <span className="text-[var(--accent-emerald-strong)]">
+                <span className="text-[var(--text-secondary)]">Play Log Survey</span>
+                <span className="text-[var(--accent-ocean-strong)]">
                   {summary.overallPercent}% ({summary.overallDone}/{summary.overallTotal})
                 </span>
               </div>
               <SurveyMeterSvg
                 value={summary.overallDone}
                 max={summary.overallTotal}
+                tone="ocean"
                 ariaLabel="Overall guide checklist progress"
               />
               <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
@@ -747,9 +760,9 @@ export function App() {
             </div>
           </div>
 
-          {/* Scrollable Atlas Sections + Quick Chapter Index */}
-          <div className="flex-1 space-y-5 overflow-y-auto px-3 py-3.5">
-            <nav aria-label="Gaia Expedition Atlas sections" className="space-y-1">
+          {/* Scrollable Skewed Command Blade Stack + Quick Chapter Index */}
+          <div className="flex-1 space-y-5 overflow-y-auto px-2.5 py-3.5">
+            <nav aria-label="Gaia Expedition Atlas sections" className="space-y-1.5">
               {ATLAS_TABS.map((tab) => {
                 const Icon = tab.icon;
                 const current = activeView === tab.id;
@@ -759,22 +772,29 @@ export function App() {
                     type="button"
                     aria-current={current ? 'page' : undefined}
                     onClick={() => navigateTo(tab.id)}
-                    className="atlas-index-tab atlas-touch flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs font-bold"
+                    className="atlas-index-tab atlas-touch flex w-full items-center gap-2 py-1.5 pl-2.5 pr-4 text-left text-xs font-bold"
                   >
-                    <span className="font-mono text-[10px] font-medium text-[var(--text-muted)]">
+                    <span className="flex w-3.5 shrink-0 items-center justify-center" aria-hidden="true">
+                      {current ? (
+                        <RebirthCursorChevron className="h-4 w-3.5" />
+                      ) : (
+                        <RebirthMenuDiamondPip className="h-2.5 w-2.5 opacity-75" />
+                      )}
+                    </span>
+                    <span className="rebirth-blade-icon" aria-hidden="true">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0 flex-1 truncate tracking-[0.02em]">{tab.label}</span>
+                    <span className="rebirth-blade-code shrink-0 font-mono text-[10px] font-medium">
                       {tab.code}
                     </span>
-                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span className="truncate">{tab.label}</span>
                   </button>
                 );
               })}
             </nav>
 
-            <div className="border-t border-[var(--border-subtle)] pt-3.5">
-              <p className="mb-2 px-1 font-mono text-[10px] font-medium uppercase tracking-widest text-[var(--accent-ocean-strong)]">
-                Chapter Field Index (1–14)
-              </p>
+            <div className="border-t border-[var(--border-subtle)] px-1 pt-3.5">
+              <p className="rebirth-menu-eyebrow mb-2.5">Chapters 1–14</p>
               <div className="grid grid-cols-2 gap-1.5">
                 {CHAPTER_META.map((ch) => {
                   const isCurrent =
@@ -872,7 +892,7 @@ export function App() {
                 ) : (
                   <Moon className="h-4 w-4 text-[var(--accent-emerald-strong)]" aria-hidden="true" />
                 )}
-                <span>{isDark ? 'Parchment' : 'Cosmo'}</span>
+                <span>{isDark ? 'Grasslands' : 'Midnight'}</span>
               </button>
             </div>
           </div>
@@ -906,13 +926,16 @@ export function App() {
 
             <div className="flex shrink-0 items-center gap-2 font-mono text-xs">
               <span className="atlas-stamp atlas-badge-gold px-2.5 py-1 font-medium">
-                Trove {summary.troveDone}/{summary.troveTotal}
+                <GoldSaucerTroveIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>Trove {summary.troveDone}/{summary.troveTotal}</span>
               </span>
               <span className="atlas-stamp atlas-badge-ocean px-2.5 py-1 font-medium">
-                Jobs {summary.jobsDone}/{summary.jobsTotal}
+                <RemnawaveTowerIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>Jobs {summary.jobsDone}/{summary.jobsTotal}</span>
               </span>
               <span className="atlas-stamp atlas-badge-violet px-2.5 py-1 font-medium">
-                Books {summary.manuscriptsDone}/{summary.manuscriptsTotal}
+                <FolioConstellationIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>Folios {summary.manuscriptsDone}/{summary.manuscriptsTotal}</span>
               </span>
             </div>
           </div>
@@ -1005,10 +1028,7 @@ export function App() {
                 Switch 2)
               </p>
               <p className="inline-flex items-center gap-1.5 font-mono font-semibold text-[var(--text-secondary)]">
-                <Shield
-                  className="h-3.5 w-3.5 text-[var(--accent-emerald-strong)]"
-                  aria-hidden="true"
-                />
+                <GaiaHorizonCompassIcon className="h-4 w-4 text-[var(--accent-ocean-strong)]" />
                 <span>
                   {summary.overallDone}/{summary.overallTotal} guide checklist ({summary.overallPercent}%)
                 </span>
@@ -1033,14 +1053,19 @@ export function App() {
             aria-modal="true"
             aria-label="Gaia Expedition Atlas Navigation"
             tabIndex={-1}
-            className="flex h-full w-full max-w-xs flex-col border-l border-[var(--border-emerald)] bg-[var(--bg-atlas)] shadow-2xl"
+            className="atlas-spine flex h-full w-full max-w-xs flex-col border-l border-[var(--accent-gold)] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3">
-              <div className="flex items-center gap-2">
-                <GaiaCompassSvg size={28} />
-                <span className="font-atlas text-base font-bold tracking-tight text-[var(--text-primary)]">
-                  Gaia Atlas
-                </span>
+            <div className="rebirth-wing-head flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
+              <div className="flex items-center gap-2.5">
+                <GameEmblemMark size={30} />
+                <div>
+                  <span className="block font-atlas text-sm font-extrabold tracking-tight text-[var(--text-primary)]">
+                    FFVII Rebirth
+                  </span>
+                  <span className="block font-mono text-[10px] uppercase tracking-widest text-[var(--accent-ocean-strong)]">
+                    Main Menu
+                  </span>
+                </div>
               </div>
               <button
                 type="button"
@@ -1052,7 +1077,7 @@ export function App() {
               </button>
             </div>
 
-            <div className="flex-1 space-y-5 overflow-y-auto p-4">
+            <div className="flex-1 space-y-5 overflow-y-auto p-3.5">
               <a
                 href="https://appl3tree.github.io/FF-Guides/"
                 className="atlas-hub-link flex min-h-11 w-full px-3 font-mono text-xs font-bold tracking-wide"
@@ -1074,24 +1099,29 @@ export function App() {
                         navigateTo(tab.id);
                         focusMainContent();
                       }}
-                      className={`atlas-touch flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-xs font-bold ${
-                        current ? 'atlas-btn-active' : 'atlas-btn-ghost'
-                      }`}
+                      className="atlas-index-tab atlas-touch flex w-full items-center gap-2 py-2 pl-2.5 pr-4 text-left text-xs font-bold"
                     >
-                      <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                      <span className="flex w-3.5 shrink-0 items-center justify-center" aria-hidden="true">
+                        {current ? (
+                          <RebirthCursorChevron className="h-4 w-3.5" />
+                        ) : (
+                          <RebirthMenuDiamondPip className="h-2.5 w-2.5 opacity-75" />
+                        )}
+                      </span>
+                      <span className="rebirth-blade-icon" aria-hidden="true">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <span className="min-w-0 flex-1 truncate">{tab.label}</span>
+                      <span className="rebirth-blade-code shrink-0 font-mono text-[10px]">
                         {tab.code}
                       </span>
-                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>{tab.label}</span>
                     </button>
                   );
                 })}
               </nav>
 
               <div className="border-t border-[var(--border-subtle)] pt-4">
-                <p className="mb-2 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-emerald-strong)]">
-                  Quick Chapter Jump (1–14)
-                </p>
+                <p className="rebirth-menu-eyebrow mb-2.5">Chapters 1–14</p>
                 <div className="grid grid-cols-2 gap-1.5">
                   {CHAPTER_META.map((ch) => {
                     const isCurrent =

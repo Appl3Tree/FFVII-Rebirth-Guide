@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Radar } from 'lucide-react';
+import { RemnawaveTowerIcon } from '../ui/GameIcons';
 import { EXPLORATION_SITES } from '../../data/explorationSites';
 import { ALL_CACHE_IDS, ALL_CHOCOBO_STOP_IDS, calcProgressPercent, getPerfectJobId, getProgressSummary } from '../../data/progressIds';
 import {
@@ -559,11 +559,14 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
       <header data-survey="ocean" className="atlas-card atlas-titleplate p-4 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-2">
-            <p className="atlas-panel-label inline-flex flex-wrap items-center gap-2 font-mono text-xs font-medium">
-              <span className="atlas-badge-ocean rounded px-2 py-0.5 font-bold">A2</span>
-              <span>Folio 02 · Regional Cartography, Odd Jobs &amp; Relationships</span>
+            <p className="inline-flex flex-wrap items-center gap-2 font-mono text-xs font-medium">
+              <span className="rebirth-ribbon font-bold">
+                <RemnawaveTowerIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>A2 · Folio 02</span>
+              </span>
+              <span className="atlas-panel-label">Regional Cartography, Odd Jobs &amp; Relationships</span>
               <span className="atlas-stamp atlas-badge-emerald px-2 py-0.5 normal-case tracking-normal">
-                <Radar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <RemnawaveTowerIcon className="h-3.5 w-3.5 shrink-0" />
                 <span>Chadley World Intel</span>
               </span>
             </p>

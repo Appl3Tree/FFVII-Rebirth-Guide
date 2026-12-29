@@ -2,17 +2,19 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
-  Award,
-  BookOpen,
   ChevronDown,
-  Compass,
-  Gem,
-  Music,
   ShieldAlert,
   Sparkles,
-  Swords,
-  Target,
 } from 'lucide-react';
+import {
+  AssessReticleIcon,
+  ChadleyVrSimIcon,
+  FolioConstellationIcon,
+  GaiaHorizonCompassIcon,
+  GoldSaucerTroveIcon,
+  PianoScoreIcon,
+  PlayLogTrophyIcon,
+} from '../ui/GameIcons';
 import type {
   AchievementEntry,
   ArenaBoutEntry,
@@ -239,7 +241,7 @@ export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
       </div>
 
       <p className="text-[var(--text-primary)]">
-        <Compass className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-ocean-strong)]" aria-hidden="true" />
+        <GaiaHorizonCompassIcon className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-ocean-strong)]" />
         <span className="font-semibold">Encounters: </span>
         <SpoilerText text={entry.encounterNotes} spoilerSafe={spoilerSafe} allowReveal />
       </p>
@@ -266,10 +268,7 @@ export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
 
       <div className="atlas-callout-emerald p-2.5 text-[var(--text-primary)]">
         <p className="leading-relaxed">
-          <Target
-            className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-emerald-strong)]"
-            aria-hidden="true"
-          />
+          <AssessReticleIcon className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-emerald-strong)]" />
           <span className="font-bold text-[var(--accent-emerald-strong)]">Tactical Notes: </span>
           <SpoilerText text={entry.tacticalNotes} spoilerSafe={spoilerSafe} allowReveal />
         </p>
@@ -370,7 +369,7 @@ export const TreasureTroveDossierBody = memo(function TreasureTroveDossierBody({
     <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="atlas-stamp atlas-badge-gold px-2 py-0.5 font-mono font-medium">
-          <Gem className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <GoldSaucerTroveIcon className="h-3 w-3 shrink-0" />
           <span>Trove #{String(item.number).padStart(2, '0')} / 88</span>
         </span>
         <span className="atlas-badge-ocean rounded-md px-2 py-0.5 font-semibold">
@@ -384,7 +383,7 @@ export const TreasureTroveDossierBody = memo(function TreasureTroveDossierBody({
         )}
       </div>
       <p className="text-[var(--text-primary)]">
-        <Gem className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-gold-strong)]" aria-hidden="true" />
+        <GoldSaucerTroveIcon className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-gold-strong)]" />
         <SpoilerText text={item.requirement} spoilerSafe={spoilerSafe} allowReveal />
       </p>
       {item.bottleneckNote && (
@@ -421,7 +420,7 @@ export const PianoDossierBody = memo(function PianoDossierBody({
         </span>
       </div>
       <p className="text-[var(--text-primary)]">
-        <Music className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-emerald-strong)]" aria-hidden="true" />
+        <PianoScoreIcon className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-emerald-strong)]" />
         <SpoilerText text={song.chapterAndLocation} spoilerSafe={spoilerSafe} />
       </p>
       <p className="font-semibold text-[var(--accent-emerald-strong)]">
@@ -460,7 +459,7 @@ export const ManuscriptDossierBody = memo(function ManuscriptDossierBody({
         <span className="atlas-badge-ocean rounded-md px-2 py-0.5">{ms.category}</span>
       </div>
       <p className="text-[var(--text-primary)]">
-        <BookOpen className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-violet-strong)]" aria-hidden="true" />
+        <FolioConstellationIcon className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-violet-strong)]" />
         <SpoilerText
           safeText={ms.spoilerSafeSource ?? ms.source}
           realText={ms.source}
@@ -496,7 +495,7 @@ export const CombatSimDossierBody = memo(function CombatSimDossierBody({
         </span>
       </div>
       <p className="text-[var(--text-primary)]">
-        <Swords className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-ocean-strong)]" aria-hidden="true" />
+        <ChadleyVrSimIcon className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-ocean-strong)]" />
         <span className="font-semibold">Unlock: </span>
         <SpoilerText text={bout.unlockRequirement} spoilerSafe={spoilerSafe} allowReveal />
       </p>
@@ -626,7 +625,7 @@ export const AchievementDossierBody = memo(function AchievementDossierBody({
         )}
       </div>
       <p className="font-medium text-[var(--text-primary)]">
-        <Award className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-gold-strong)]" aria-hidden="true" />
+        <PlayLogTrophyIcon className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-gold-strong)]" />
         <SpoilerText text={ach.description} spoilerSafe={spoilerSafe} />
       </p>
       <p className="leading-relaxed">
