@@ -404,12 +404,36 @@ for (const step of STORY_WALKTHROUGH) {
     safeTitle(step.title, step.spoilerSafeTitle, true),
     `STORY_WALKTHROUGH[${step.id}].title`,
   );
+  for (const card of step.bossQuickCards ?? []) {
+    if (card.spoilerSafeName) {
+      assertNoSpoiler(
+        card.spoilerSafeName,
+        `STORY_WALKTHROUGH[${step.id}].bossQuickCards[${card.bestiaryId}].spoilerSafeName(raw)`,
+      );
+    }
+    assertNoSpoiler(
+      safeTitle(card.bossName, card.spoilerSafeName, true),
+      `STORY_WALKTHROUGH[${step.id}].bossQuickCards[${card.bestiaryId}].bossName`,
+    );
+  }
+  for (const pickup of step.preCutoffGate?.routePickups ?? []) {
+    if (pickup.spoilerSafeLabel) {
+      assertNoSpoiler(
+        pickup.spoilerSafeLabel,
+        `STORY_WALKTHROUGH[${step.id}].preCutoffGate.routePickups[${pickup.id}].spoilerSafeLabel(raw)`,
+      );
+    }
+  }
   scanCleanTree(
     {
       summary: step.summary,
       objectives: step.objectives,
       walkthroughGuide: step.walkthroughGuide,
       warningBanner: step.warningBanner,
+      recoveryNote: step.recoveryNote,
+      preCutoffGate: step.preCutoffGate,
+      bossQuickCards: step.bossQuickCards,
+      inlineShops: step.inlineShops,
       hardModeTip: step.hardModeTip,
     },
     `STORY_WALKTHROUGH[${step.id}]`,

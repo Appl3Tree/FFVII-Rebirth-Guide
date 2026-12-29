@@ -125,7 +125,7 @@ for (const [kind, expectedCount] of [
   ['Materia', 88],
   ['Transmuter Recipe', 110],
   ['Item', 109],
-  ['Shop', 25],
+  ['Shop', 28],
   ['Enemy Intel', 230],
 ]) {
   check(

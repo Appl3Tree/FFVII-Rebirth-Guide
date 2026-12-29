@@ -20,7 +20,8 @@ import {
   X,
 } from 'lucide-react';
 import { CHAPTER_META } from './data/chapterMeta';
-import { getProgressSummary } from './data/progressIds';
+import { getPlaystyleProgressSummary, getProgressSummary } from './data/progressIds';
+import { useCompanionMode } from './hooks/useCompanionMode';
 import { useGuideProgress } from './hooks/useGuideProgress';
 import { SurveyMeterSvg } from './components/svg/SurveyMeterSvg';
 import { GameEmblemMark } from './components/ui/GameEmblem';
@@ -257,6 +258,7 @@ export function App() {
     setActiveChapter,
     signOut,
   } = useGuideProgress();
+  const { playstyle } = useCompanionMode();
 
   const [activeView, setActiveView] = useState<ActiveView>('hub');
   const [activeOverlay, setActiveOverlay] = useState<OverlayKind>('none');
@@ -350,6 +352,10 @@ export function App() {
   const summary = useMemo(
     () => getProgressSummary(state.checked, state.preferences.platform),
     [state.checked, state.preferences.platform],
+  );
+  const playstyleSummary = useMemo(
+    () => getPlaystyleProgressSummary(state.checked, state.preferences.platform, playstyle),
+    [state.checked, state.preferences.platform, playstyle],
   );
 
   const effectiveOverlay: OverlayKind | 'conflict' = conflict ? 'conflict' : activeOverlay;
@@ -700,7 +706,8 @@ export function App() {
             </button>
           </div>
           <span className="font-mono text-[11px] font-medium text-[var(--text-secondary)] sm:text-xs">
-            {summary.troveDone}/{summary.troveTotal} Trove · {summary.overallPercent}%
+            {playstyle !== '100%' && `${playstyle === 'story' ? 'Story' : 'Plat'} · `}
+            {summary.troveDone}/{summary.troveTotal} Trove · {playstyleSummary.percent}%
           </span>
         </div>
       </header>
@@ -741,16 +748,22 @@ export function App() {
             {/* Live Guide Checklist & Trove Survey Scale */}
             <div className="mt-3 space-y-1.5 border-t border-[var(--border-subtle)] pt-2.5">
               <div className="flex items-center justify-between font-mono text-[11px] font-medium">
-                <span className="text-[var(--text-secondary)]">Play Log Survey</span>
+                <span className="text-[var(--text-secondary)]">
+                  {playstyle === 'story'
+                    ? 'Story Survey'
+                    : playstyle === 'platinum'
+                      ? 'Platinum Survey'
+                      : 'Play Log Survey'}
+                </span>
                 <span className="text-[var(--accent-ocean-strong)]">
-                  {summary.overallPercent}% ({summary.overallDone}/{summary.overallTotal})
+                  {playstyleSummary.percent}% ({playstyleSummary.done}/{playstyleSummary.total})
                 </span>
               </div>
               <SurveyMeterSvg
-                value={summary.overallDone}
-                max={summary.overallTotal}
+                value={playstyleSummary.done}
+                max={playstyleSummary.total}
                 tone="ocean"
-                ariaLabel="Overall guide checklist progress"
+                ariaLabel={`${playstyleSummary.label} progress`}
               />
               <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
                 <span>Trove {summary.troveDone}/88</span>
@@ -1030,7 +1043,7 @@ export function App() {
               <p className="inline-flex items-center gap-1.5 font-mono font-semibold text-[var(--text-secondary)]">
                 <GaiaHorizonCompassIcon className="h-4 w-4 text-[var(--accent-ocean-strong)]" />
                 <span>
-                  {summary.overallDone}/{summary.overallTotal} guide checklist ({summary.overallPercent}%)
+                  {playstyleSummary.label}: {playstyleSummary.done}/{playstyleSummary.total} ({playstyleSummary.percent}%)
                 </span>
               </p>
             </div>

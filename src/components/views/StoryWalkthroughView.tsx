@@ -1,11 +1,29 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AlertTriangle, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Flame } from 'lucide-react';
-import { ACCESSORIES, ARMOR, MATERIA, WEAPONS } from '../../data/arsenalTransmuterShops';
+import {
+  AlertTriangle,
+  ArrowRight,
+  Bookmark,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Crosshair,
+  Flame,
+  ShieldAlert,
+  Smartphone,
+} from 'lucide-react';
+import { ACCESSORIES, ARMOR, MATERIA, SHOPS, WEAPONS } from '../../data/arsenalTransmuterShops';
 import { WEAPON_DETAILS } from '../../data/weaponDetails';
 import { CHAPTER_META } from '../../data/chapterMeta';
 import { ENEMY_INTEL_BESTIARY } from '../../data/enemyIntelBestiary';
 import { EXPLORATION_SITES, type ExplorationSite } from '../../data/explorationSites';
-import { ALL_HARD_CHAPTER_IDS, getPerfectJobId } from '../../data/progressIds';
+import {
+  ALL_HARD_CHAPTER_IDS,
+  getPerfectJobId,
+  getPlaystyleProgressSummary,
+  STORY_MODE_STEP_IDS,
+} from '../../data/progressIds';
+import { getProgressLabel } from '../../data/progressLabels';
 import { STORY_WALKTHROUGH } from '../../data/storyWalkthrough';
 import { FF7RB_ACHIEVEMENTS } from '../../data/trophiesAndEditions';
 import {
@@ -27,12 +45,16 @@ import {
   PROTORELICS,
   REGIONAL_INTEL_ITEMS,
 } from '../../data/worldIntelAndJobs';
+import { useCompanionMode } from '../../hooks/useCompanionMode';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { useWakeLock } from '../../hooks/useWakeLock';
+import { evaluatePreCutoffGate } from '../../lib/companionStorage';
 import { safeTitle } from '../../lib/spoiler';
 import { ALL_SCOPES, parseRouteBookmark } from '../../lib/storage';
-import type { WalkthroughStep } from '../../types/guide';
+import type { PlaystyleMode, WalkthroughStep } from '../../types/guide';
 import { AtlasCheckbox } from '../ui/AtlasCheckbox';
 import { BusterCrossedBladesIcon } from '../ui/GameIcons';
+import { PlaystyleSelector, RecoveryStatusBadge } from '../ui/PlaystyleSelector';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { ScopeFilterBar } from '../ui/scopeFilter';
 import { matchesScope, SCOPE_OPTIONS } from '../ui/scopeUtils';
@@ -42,12 +64,15 @@ import { ExplorationSiteList } from './ExplorationSiteList';
 import {
   AchievementDossierBody,
   ArenaBoutDossierBody,
+  BossQuickCardDeck,
   CombatSimDossierBody,
   DateCompanionDossierBody,
   EnemyIntelDossierBody,
+  InlineShopUnlocksList,
   ManuscriptDossierBody,
   OddJobDossierBody,
   PianoDossierBody,
+  PreCutoffGatePanel,
   ProtorelicDossierBody,
   QueensBloodCardDossierBody,
   RegionalIntelDossierBody,
@@ -393,6 +418,14 @@ const DOSSIER_KEYS = Object.keys(DOSSIERS) as LinkedIdList[];
 const MATERIA_BY_ID = indexById(MATERIA);
 const ARMOR_BY_ID = indexById(ARMOR);
 const ACCESSORY_BY_ID = indexById(ACCESSORIES);
+const SHOPS_BY_ID = indexById(SHOPS);
+
+const STORY_MODE_STEP_SET = new Set(STORY_MODE_STEP_IDS);
+
+function isStepInPlaystyle(step: WalkthroughStep, playstyle: PlaystyleMode): boolean {
+  if (playstyle !== 'story') return true;
+  return STORY_MODE_STEP_SET.has(step.id);
+}
 
 const ReferencePickupsList = memo(function ReferencePickupsList({
   materiaIds,
@@ -465,11 +498,13 @@ for (const step of STORY_WALKTHROUGH) {
   for (const site of SITES_BY_STEP.get(step.id) ?? []) ids.push(site.id);
   for (const jobId of step.linkedJobIds ?? []) ids.push(getPerfectJobId(jobId));
   if (step.id === 'step-31') ids.push(...ALL_HARD_CHAPTER_IDS);
+  for (const gateId of step.preCutoffGate?.trackedCheckIds ?? []) ids.push(gateId);
+  for (const bossCard of step.bossQuickCards ?? []) ids.push(bossCard.bestiaryId);
   for (const field of DOSSIER_KEYS) {
     const linked = step[field];
     if (linked?.length) ids.push(...linked);
   }
-  STEP_RELEVANT_IDS.set(step, ids);
+  STEP_RELEVANT_IDS.set(step, Array.from(new Set(ids)));
 }
 
 const AffinityQuickReference = memo(function AffinityQuickReference({
@@ -516,10 +551,12 @@ const AffinityQuickReference = memo(function AffinityQuickReference({
 interface StepCardProps {
   step: WalkthroughStep;
   checked: Record<string, true>;
+  gatePickups: Record<string, true>;
   bookmarked: boolean;
   spoilerSafe: boolean;
   hardDrawerOpenNonce: number;
   toggleChecked: (id: string) => void;
+  toggleGatePickup: (id: string) => void;
   onToggleBookmark: (chapter: number, stepId: string, bookmarked: boolean) => void;
 }
 
@@ -530,9 +567,17 @@ function areStepCardPropsEqual(prev: StepCardProps, next: StepCardProps): boolea
     prev.spoilerSafe !== next.spoilerSafe ||
     prev.hardDrawerOpenNonce !== next.hardDrawerOpenNonce ||
     prev.toggleChecked !== next.toggleChecked ||
+    prev.toggleGatePickup !== next.toggleGatePickup ||
     prev.onToggleBookmark !== next.onToggleBookmark
   ) {
     return false;
+  }
+  if (prev.gatePickups !== next.gatePickups) {
+    for (const pickup of next.step.preCutoffGate?.routePickups ?? []) {
+      if (Boolean(prev.gatePickups[pickup.id]) !== Boolean(next.gatePickups[pickup.id])) {
+        return false;
+      }
+    }
   }
   if (prev.checked === next.checked) return true;
   const relevantIds = STEP_RELEVANT_IDS.get(next.step)!;
@@ -546,10 +591,12 @@ function areStepCardPropsEqual(prev: StepCardProps, next: StepCardProps): boolea
 const StepCard = memo(function StepCard({
   step,
   checked,
+  gatePickups,
   bookmarked,
   spoilerSafe,
   hardDrawerOpenNonce,
   toggleChecked,
+  toggleGatePickup,
   onToggleBookmark,
 }: StepCardProps) {
   const handleStepToggle = useCallback(() => toggleChecked(step.id), [step.id, toggleChecked]);
@@ -575,9 +622,10 @@ const StepCard = memo(function StepCard({
             ariaLabel={`Mark Step ${step.order} complete: ${title}`}
           />
           <div className="min-w-0 space-y-1.5">
-            <div className="flex flex-wrap gap-1.5 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <span className="atlas-badge-emerald rounded px-2 py-0.5 font-mono font-medium">Step {step.order}</span>
               <span className="atlas-region-mark px-2 py-0.5 font-mono text-[11px] font-medium">{step.region}</span>
+              {step.recoveryStatus && <RecoveryStatusBadge status={step.recoveryStatus} />}
               {step.scopes.map((scope) => (
                 <span key={scope} className="atlas-badge-muted rounded px-2 py-0.5">{SCOPE_LABELS.get(scope)}</span>
               ))}
@@ -604,10 +652,37 @@ const StepCard = memo(function StepCard({
         </button>
       </div>
       {step.warningBanner && (
-        <div className="atlas-callout-crimson flex items-start gap-2.5 p-3 text-sm font-semibold">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
-          <p><SpoilerText text={step.warningBanner} spoilerSafe={spoilerSafe} allowReveal /></p>
+        <div className="atlas-callout-crimson space-y-1.5 p-3 text-sm font-semibold">
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
+            <p><SpoilerText text={step.warningBanner} spoilerSafe={spoilerSafe} allowReveal /></p>
+          </div>
+          {step.recoveryNote && (
+            <p className="pl-6 text-xs font-normal text-[var(--text-secondary)]">
+              <strong className="text-[var(--text-primary)]">Recovery: </strong>
+              <SpoilerText text={step.recoveryNote} spoilerSafe={spoilerSafe} allowReveal />
+            </p>
+          )}
         </div>
+      )}
+      {step.preCutoffGate && (
+        <PreCutoffGatePanel
+          gate={step.preCutoffGate}
+          checked={checked}
+          gatePickups={gatePickups}
+          spoilerSafe={spoilerSafe}
+          toggleChecked={toggleChecked}
+          toggleGatePickup={toggleGatePickup}
+          resolveLabel={getProgressLabel}
+        />
+      )}
+      {step.bossQuickCards && step.bossQuickCards.length > 0 && (
+        <BossQuickCardDeck
+          cards={step.bossQuickCards}
+          checked={checked}
+          spoilerSafe={spoilerSafe}
+          toggleChecked={toggleChecked}
+        />
       )}
       <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
         <SpoilerText text={step.summary} spoilerSafe={spoilerSafe} allowReveal />
@@ -695,6 +770,20 @@ const StepCard = memo(function StepCard({
             />
           );
         })}
+        {step.inlineShops && step.inlineShops.length > 0 && (
+          <InlineDossierDrawer
+            label="New Shop Stock & Recommended Buys"
+            badgeClass="atlas-badge-gold"
+            badge={`${step.inlineShops.length} ${step.inlineShops.length === 1 ? 'shop' : 'shops'}`}
+            renderBody={() => (
+              <InlineShopUnlocksList
+                unlocks={step.inlineShops!}
+                shopsById={SHOPS_BY_ID}
+                spoilerSafe={spoilerSafe}
+              />
+            )}
+          />
+        )}
         {pickupCount > 0 && (
           <InlineDossierDrawer
             label="Materia, armor & accessories to pick up"
@@ -737,9 +826,20 @@ export function StoryWalkthroughView({
   onConsumeNav: () => void;
 }) {
   const { state, setActiveChapter, setRouteBookmark, setHideCompleted, toggleChecked, toggleScope, updatePreferences } = useGuideProgress();
+  const {
+    playstyle,
+    focusMode,
+    gatePickups,
+    setPlaystyle,
+    toggleFocusMode,
+    toggleGatePickup,
+    setCompanionTelemetry,
+  } = useCompanionMode();
+  const wakeLock = useWakeLock();
   const { checked, preferences } = state;
-  const { spoilerSafe, activeChapter, routeBookmark, hideCompleted, activeScopes } = preferences;
+  const { spoilerSafe, activeChapter, platform, routeBookmark, hideCompleted, activeScopes } = preferences;
   const [forcedVisibleId, setForcedVisibleId] = useState<string | null>(null);
+  const [focusStepId, setFocusStepId] = useState<string | null>(null);
   const [hardDrawerOpenNonce, setHardDrawerOpenNonce] = useState(0);
   const cancelManualFocus = useRef<(() => void) | null>(null);
 
@@ -758,6 +858,7 @@ export function StoryWalkthroughView({
     const chapter = target?.chapter ?? pendingNav.chapter;
     if (chapter !== undefined) setActiveChapter(chapter);
     setForcedVisibleId(target?.id ?? null);
+    setFocusStepId(target?.id ?? null);
     if (isHardChapterAnchor) {
       setHardDrawerOpenNonce((n) => n + 1);
     }
@@ -766,24 +867,98 @@ export function StoryWalkthroughView({
     });
   }, [pendingNav, onConsumeNav, setActiveChapter]);
 
+  const playstyleSummary = useMemo(
+    () => getPlaystyleProgressSummary(checked, platform, playstyle),
+    [checked, platform, playstyle],
+  );
+  const allPlaystyleSteps = useMemo(
+    () => STORY_WALKTHROUGH.filter((step) => isStepInPlaystyle(step, playstyle)),
+    [playstyle],
+  );
   const meta = CHAPTER_META[activeChapter - 1]!;
-  const chapterSteps = STEPS_BY_CHAPTER[activeChapter - 1]!;
+  const rawChapterSteps = STEPS_BY_CHAPTER[activeChapter - 1]!;
+  const chapterSteps = useMemo(
+    () => rawChapterSteps.filter((step) => step.id === forcedVisibleId || isStepInPlaystyle(step, playstyle)),
+    [rawChapterSteps, forcedVisibleId, playstyle],
+  );
   const parsedBookmark = parseRouteBookmark(routeBookmark);
   const bookmarkStep = parsedBookmark ? STEP_BY_ID.get(parsedBookmark.stepId) : undefined;
   const checkedForFilter = hideCompleted || activeScopes.length < ALL_SCOPES.length ? checked : null;
   const visibleSteps = useMemo(() => {
     if (!checkedForFilter) return chapterSteps;
     return chapterSteps.filter((step) => {
-      if (step.id === forcedVisibleId || step.warningBanner) return true;
+      if (step.id === forcedVisibleId || step.preCutoffGate || step.warningBanner) return true;
       if (!hideCompleted && matchesScope(step.scopes, activeScopes)) return true;
       return STEP_RELEVANT_IDS.get(step)!.some((id) => !checkedForFilter[id]);
     });
   }, [chapterSteps, forcedVisibleId, checkedForFilter, hideCompleted, activeScopes]);
   const completedByChapter = useMemo(() => STEPS_BY_CHAPTER.map((steps) => {
     let done = 0;
-    for (const step of steps) if (checked[step.id]) done++;
-    return done;
-  }), [checked]);
+    let total = 0;
+    for (const step of steps) {
+      if (!isStepInPlaystyle(step, playstyle)) continue;
+      total += 1;
+      if (checked[step.id]) done += 1;
+    }
+    return { done, total };
+  }), [checked, playstyle]);
+
+  // Resolve the active step for Focus / Side-by-Side Companion Mode
+  const activeFocusedStep = useMemo(() => {
+    if (focusStepId) {
+      const explicit = STEP_BY_ID.get(focusStepId);
+      if (
+        explicit &&
+        explicit.chapter === activeChapter &&
+        (explicit.id === forcedVisibleId || isStepInPlaystyle(explicit, playstyle))
+      ) {
+        return explicit;
+      }
+    }
+    return (
+      chapterSteps.find((step) => !checked[step.id]) ??
+      chapterSteps[0] ??
+      rawChapterSteps[0]!
+    );
+  }, [focusStepId, activeChapter, forcedVisibleId, playstyle, chapterSteps, checked, rawChapterSteps]);
+
+  const focusedGlobalIndex = useMemo(() => {
+    const idx = allPlaystyleSteps.findIndex((step) => step.id === activeFocusedStep.id);
+    return idx >= 0 ? idx : 0;
+  }, [allPlaystyleSteps, activeFocusedStep]);
+
+  const prevFocusStep = focusedGlobalIndex > 0 ? allPlaystyleSteps[focusedGlobalIndex - 1]! : null;
+  const nextFocusStep =
+    focusedGlobalIndex + 1 < allPlaystyleSteps.length
+      ? allPlaystyleSteps[focusedGlobalIndex + 1]!
+      : null;
+
+  const nextUpcomingCutoff = useMemo(() => {
+    const startIdx = Math.max(0, focusedGlobalIndex);
+    for (let i = startIdx; i < allPlaystyleSteps.length; i += 1) {
+      const candidate = allPlaystyleSteps[i]!;
+      const gate = candidate.preCutoffGate;
+      if (!gate) continue;
+      const status = evaluatePreCutoffGate(gate, checked, gatePickups);
+      if (!status.safeToAdvance) {
+        return { step: candidate, gate, remaining: status.remainingCount };
+      }
+    }
+    return null;
+  }, [allPlaystyleSteps, focusedGlobalIndex, checked, gatePickups]);
+
+  const stepLabel = `Ch. ${activeFocusedStep.chapter} · Step ${activeFocusedStep.order}: ${safeTitle(
+    activeFocusedStep.title,
+    activeFocusedStep.spoilerSafeTitle,
+    true,
+  )}`;
+  const cutoffLabel = nextUpcomingCutoff
+    ? `Ch. ${nextUpcomingCutoff.step.chapter} · ${safeTitle(nextUpcomingCutoff.gate.title, undefined, true)} (${nextUpcomingCutoff.remaining} remaining)`
+    : 'All upcoming missable cutoffs clear';
+  useEffect(() => {
+    setCompanionTelemetry(stepLabel, cutoffLabel);
+  }, [stepLabel, cutoffLabel, setCompanionTelemetry]);
+
   const handleToggleBookmark = useCallback(
     (chapter: number, stepId: string, isBookmarked: boolean) => {
       setRouteBookmark(isBookmarked ? '' : `ch-${chapter}:${stepId}`);
@@ -795,6 +970,7 @@ export function StoryWalkthroughView({
   function jumpTo(chapter: number, anchorId?: string) {
     cancelManualFocus.current?.();
     setForcedVisibleId(anchorId ?? null);
+    setFocusStepId(anchorId ?? null);
     setActiveChapter(chapter);
     cancelManualFocus.current = scheduleAnchorFocus(anchorId ?? HEADING_ID, () => {
       cancelManualFocus.current = null;
@@ -803,7 +979,17 @@ export function StoryWalkthroughView({
 
   function selectChapter(chapter: number) {
     setForcedVisibleId(null);
+    setFocusStepId(null);
     setActiveChapter(chapter);
+  }
+
+  function completeFocusedAndAdvance() {
+    if (!checked[activeFocusedStep.id]) {
+      toggleChecked(activeFocusedStep.id);
+    }
+    if (nextFocusStep) {
+      jumpTo(nextFocusStep.chapter, nextFocusStep.id);
+    }
   }
 
   return (
@@ -831,7 +1017,10 @@ export function StoryWalkthroughView({
         <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
           <span className="atlas-region-mark px-2 py-0.5 font-mono text-[11px] font-medium">{meta.region}</span>
           <span className="atlas-stamp atlas-badge-emerald px-2 py-0.5 font-mono font-medium tabular-nums">
-            {completedByChapter[activeChapter - 1]} / {chapterSteps.length} steps complete
+            {completedByChapter[activeChapter - 1]!.done} / {completedByChapter[activeChapter - 1]!.total} steps complete
+          </span>
+          <span className="atlas-stamp atlas-badge-gold px-2 py-0.5 font-mono font-medium tabular-nums">
+            {playstyleSummary.label}: {playstyleSummary.percent}%
           </span>
         </div>
         <p className="text-sm text-[var(--text-secondary)]">
@@ -851,8 +1040,7 @@ export function StoryWalkthroughView({
         >
           {CHAPTER_META.map(({ chapter, displayNumber, region }, index) => {
             const selected = chapter === activeChapter;
-            const done = completedByChapter[index];
-            const total = STEPS_BY_CHAPTER[index]!.length;
+            const { done, total } = completedByChapter[index]!;
             return (
               <button
                 key={chapter}
@@ -876,66 +1064,275 @@ export function StoryWalkthroughView({
       </div>
 
       <div role="tabpanel" id={CHAPTER_PANEL_ID} aria-labelledby={`${CHAPTER_TAB_PREFIX}-tab-${activeChapter}`} className="space-y-4">
-        <section aria-label="Walkthrough filters and bookmark" className="atlas-card space-y-3 p-4">
-          <ScopeFilterBar
-            activeScopes={activeScopes}
-            onToggleScope={(scope) => {
-              setForcedVisibleId(null);
-              toggleScope(scope);
-            }}
-            onResetScopes={() => {
-              setForcedVisibleId(null);
-              updatePreferences({ activeScopes: [...ALL_SCOPES] });
-            }}
-            compact
-          />
-          <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3">
-            <button
-              type="button"
-              aria-pressed={hideCompleted}
-              onClick={() => {
-                setForcedVisibleId(null);
-                setHideCompleted(!hideCompleted);
-              }}
-              className={`atlas-touch px-3 py-2 text-xs font-bold ${hideCompleted ? 'atlas-btn-active' : 'atlas-btn-ghost'}`}
-            >
-              Hide Completed Steps
-            </button>
-            <button
-              type="button"
-              disabled={!bookmarkStep}
-              onClick={() => bookmarkStep && jumpTo(bookmarkStep.chapter, bookmarkStep.id)}
-              className="atlas-btn-ghost atlas-touch px-3 py-2 text-xs font-bold disabled:opacity-60"
-            >
-              Jump to Bookmark{bookmarkStep && ` · Ch. ${bookmarkStep.chapter}, Step ${bookmarkStep.order}`}
-            </button>
-            <p role="status" className="ml-auto text-xs text-[var(--text-secondary)]">
-              Showing {visibleSteps.length} of {chapterSteps.length} {chapterSteps.length === 1 ? 'step' : 'steps'}
-            </p>
+        <section
+          aria-label="Side-by-Side Companion & Playstyle Controls"
+          data-survey="gold"
+          className="atlas-card space-y-3 p-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="rebirth-ribbon font-mono text-[11px] font-bold">
+              <Crosshair className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Side-by-Side Companion</span>
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                aria-pressed={focusMode}
+                onClick={toggleFocusMode}
+                className={`atlas-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold ${
+                  focusMode ? 'atlas-btn-active' : 'atlas-btn-ghost'
+                }`}
+              >
+                <Crosshair className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{focusMode ? 'Focus Mode ON' : 'Focus / Current Step'}</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={wakeLock.enabled}
+                disabled={!wakeLock.supported}
+                onClick={wakeLock.toggle}
+                title={
+                  wakeLock.supported
+                    ? 'Keep your phone or tablet screen awake while following the walkthrough'
+                    : 'Screen Wake Lock is not supported in this browser'
+                }
+                className={`atlas-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold disabled:opacity-60 ${
+                  wakeLock.enabled ? 'atlas-btn-active' : 'atlas-btn-ghost'
+                }`}
+              >
+                <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {!wakeLock.supported
+                    ? 'Wake Lock Unavailable'
+                    : wakeLock.active
+                      ? 'Screen Awake ON'
+                      : wakeLock.enabled
+                        ? 'Screen Awake (Pending)'
+                        : 'Keep Screen Awake'}
+                </span>
+              </button>
+            </div>
           </div>
-          <p className="text-xs text-[var(--text-secondary)]">
-            Cutoff warnings and unfinished steps or checklist items stay visible, even outside your selected scopes.
-          </p>
-        </section>
-        {visibleSteps.length === 0 && (
-          <p className="atlas-callout-ocean p-4 text-sm">
-            {hideCompleted
-              ? 'All steps and inline checklists in this chapter are complete.'
-              : 'All steps in this chapter are complete, and none match the selected scopes.'}
-          </p>
-        )}
-        {visibleSteps.map((step) => (
-          <StepCard
-            key={step.id}
-            step={step}
-            checked={checked}
-            bookmarked={bookmarkStep?.id === step.id}
-            spoilerSafe={spoilerSafe}
-            hardDrawerOpenNonce={step.id === 'step-31' ? hardDrawerOpenNonce : 0}
-            toggleChecked={toggleChecked}
-            onToggleBookmark={handleToggleBookmark}
+
+          {wakeLock.statusMessage && (
+            <p role="status" className="atlas-callout-gold px-3 py-2 text-xs font-medium text-[var(--text-primary)]">
+              {wakeLock.statusMessage}
+            </p>
+          )}
+
+          <PlaystyleSelector
+            mode={playstyle}
+            onChange={(nextMode) => {
+              setForcedVisibleId(null);
+              setPlaystyle(nextMode);
+            }}
+            summary={playstyleSummary}
+            compact
+            headingId="walkthrough-playstyle-label"
           />
-        ))}
+
+          {/* Live Next Missable Cutoff Callout */}
+          {nextUpcomingCutoff ? (
+            <div
+              className={`${
+                nextUpcomingCutoff.gate.recoveryStatus === 'chapter-select'
+                  ? 'atlas-callout-gold'
+                  : 'atlas-callout-crimson'
+              } flex flex-wrap items-center justify-between gap-2 p-2.5 text-xs`}
+            >
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 font-mono font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                    <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Next Missable Cutoff</span>
+                  </span>
+                  <span className="atlas-badge-muted rounded px-1.5 py-0.5 font-mono font-bold">
+                    Ch. {nextUpcomingCutoff.step.chapter} · Step {nextUpcomingCutoff.step.order}
+                  </span>
+                  <span className="atlas-badge-crimson rounded px-1.5 py-0.5 font-mono font-bold">
+                    {nextUpcomingCutoff.remaining} remaining
+                  </span>
+                  <RecoveryStatusBadge status={nextUpcomingCutoff.gate.recoveryStatus} />
+                </div>
+                <p className="font-semibold text-[var(--text-primary)]">
+                  <SpoilerText text={nextUpcomingCutoff.gate.title} spoilerSafe={spoilerSafe} />
+                </p>
+              </div>
+              {nextUpcomingCutoff.step.id !== activeFocusedStep.id && (
+                <button
+                  type="button"
+                  onClick={() => jumpTo(nextUpcomingCutoff.step.chapter, nextUpcomingCutoff.step.id)}
+                  className="atlas-btn-ghost atlas-touch inline-flex shrink-0 items-center gap-1 px-3 py-1.5 text-xs font-bold"
+                >
+                  <span>Jump to Cutoff</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="atlas-callout-emerald flex items-center gap-2 p-2.5 text-xs font-semibold text-[var(--accent-emerald-strong)]">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>All upcoming Pre-Cutoff Gates are clear — safe to advance!</span>
+            </div>
+          )}
+
+          {!focusMode && (
+            <>
+              <div className="border-t border-[var(--border-subtle)] pt-3">
+                <ScopeFilterBar
+                  activeScopes={activeScopes}
+                  onToggleScope={(scope) => {
+                    setForcedVisibleId(null);
+                    toggleScope(scope);
+                  }}
+                  onResetScopes={() => {
+                    setForcedVisibleId(null);
+                    updatePreferences({ activeScopes: [...ALL_SCOPES] });
+                  }}
+                  compact
+                />
+              </div>
+              <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3">
+                <button
+                  type="button"
+                  aria-pressed={hideCompleted}
+                  onClick={() => {
+                    setForcedVisibleId(null);
+                    setHideCompleted(!hideCompleted);
+                  }}
+                  className={`atlas-touch px-3 py-2 text-xs font-bold ${hideCompleted ? 'atlas-btn-active' : 'atlas-btn-ghost'}`}
+                >
+                  Hide Completed Steps
+                </button>
+                <button
+                  type="button"
+                  disabled={!bookmarkStep}
+                  onClick={() => bookmarkStep && jumpTo(bookmarkStep.chapter, bookmarkStep.id)}
+                  className="atlas-btn-ghost atlas-touch px-3 py-2 text-xs font-bold disabled:opacity-60"
+                >
+                  Jump to Bookmark{bookmarkStep && ` · Ch. ${bookmarkStep.chapter}, Step ${bookmarkStep.order}`}
+                </button>
+                <p role="status" className="ml-auto text-xs text-[var(--text-secondary)]">
+                  Showing {visibleSteps.length} of {chapterSteps.length} {chapterSteps.length === 1 ? 'step' : 'steps'}
+                </p>
+              </div>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Cutoff gates, Points of No Return, and unfinished steps stay visible, even outside your selected scopes.
+              </p>
+            </>
+          )}
+        </section>
+
+        {focusMode ? (
+          <div className="space-y-3" aria-label="Focused walkthrough step">
+            <div className="atlas-card flex flex-wrap items-center justify-between gap-2 p-3">
+              <button
+                type="button"
+                disabled={!prevFocusStep}
+                onClick={() => prevFocusStep && jumpTo(prevFocusStep.chapter, prevFocusStep.id)}
+                className="atlas-btn-ghost atlas-touch inline-flex min-h-[48px] items-center gap-1.5 px-4 py-2 text-sm font-bold disabled:opacity-50"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Prev</span>
+              </button>
+              <div className="text-center font-mono text-xs">
+                <p className="font-bold text-[var(--text-primary)]">
+                  Ch. {activeFocusedStep.chapter} · Step {activeFocusedStep.order}
+                </p>
+                <p className="text-[var(--text-secondary)]">
+                  Route step {focusedGlobalIndex + 1} / {allPlaystyleSteps.length} ({playstyleSummary.label})
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={completeFocusedAndAdvance}
+                disabled={Boolean(checked[activeFocusedStep.id]) && !nextFocusStep}
+                className="atlas-btn-primary atlas-touch inline-flex min-h-[48px] items-center gap-1.5 px-4 py-2 text-sm disabled:opacity-50"
+              >
+                <span>
+                  {checked[activeFocusedStep.id]
+                    ? nextFocusStep
+                      ? 'Next Step'
+                      : 'Route Complete'
+                    : nextFocusStep
+                      ? 'Complete Step & Advance'
+                      : 'Complete Final Step'}
+                </span>
+                {nextFocusStep && <ChevronRight className="h-4 w-4" aria-hidden="true" />}
+              </button>
+            </div>
+
+            <StepCard
+              key={activeFocusedStep.id}
+              step={activeFocusedStep}
+              checked={checked}
+              gatePickups={gatePickups}
+              bookmarked={bookmarkStep?.id === activeFocusedStep.id}
+              spoilerSafe={spoilerSafe}
+              hardDrawerOpenNonce={activeFocusedStep.id === 'step-31' ? hardDrawerOpenNonce : 0}
+              toggleChecked={toggleChecked}
+              toggleGatePickup={toggleGatePickup}
+              onToggleBookmark={handleToggleBookmark}
+            />
+
+            <div className="atlas-card grid grid-cols-1 gap-2 p-3 sm:grid-cols-2">
+              <button
+                type="button"
+                disabled={!prevFocusStep}
+                onClick={() => prevFocusStep && jumpTo(prevFocusStep.chapter, prevFocusStep.id)}
+                className="atlas-btn-ghost atlas-touch inline-flex min-h-[48px] items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold disabled:opacity-50"
+              >
+                <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {prevFocusStep
+                    ? `Prev · Ch. ${prevFocusStep.chapter} Step ${prevFocusStep.order}`
+                    : 'Start of Route'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={completeFocusedAndAdvance}
+                disabled={Boolean(checked[activeFocusedStep.id]) && !nextFocusStep}
+                className="atlas-btn-primary atlas-touch inline-flex min-h-[48px] items-center justify-center gap-2 px-4 py-2.5 text-sm disabled:opacity-50"
+              >
+                <span>
+                  {checked[activeFocusedStep.id]
+                    ? nextFocusStep
+                      ? `Next · Ch. ${nextFocusStep.chapter} Step ${nextFocusStep.order}`
+                      : 'All Route Steps Complete'
+                    : nextFocusStep
+                      ? `Complete Step & Advance (Ch. ${nextFocusStep.chapter} Step ${nextFocusStep.order})`
+                      : 'Complete Final Step'}
+                </span>
+                {nextFocusStep && <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            {visibleSteps.length === 0 && (
+              <p className="atlas-callout-ocean p-4 text-sm">
+                {hideCompleted
+                  ? 'All steps and inline checklists in this chapter are complete.'
+                  : 'All steps in this chapter are complete, and none match the selected scopes.'}
+              </p>
+            )}
+            {visibleSteps.map((step) => (
+              <StepCard
+                key={step.id}
+                step={step}
+                checked={checked}
+                gatePickups={gatePickups}
+                bookmarked={bookmarkStep?.id === step.id}
+                spoilerSafe={spoilerSafe}
+                hardDrawerOpenNonce={step.id === 'step-31' ? hardDrawerOpenNonce : 0}
+                toggleChecked={toggleChecked}
+                toggleGatePickup={toggleGatePickup}
+                onToggleBookmark={handleToggleBookmark}
+              />
+            ))}
+          </>
+        )}
         <div className="atlas-card p-3">
           <ChapterPager chapter={activeChapter} onSelect={jumpTo} />
         </div>

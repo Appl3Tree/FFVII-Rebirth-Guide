@@ -17,6 +17,13 @@ export type GuideScopeTag =
   | 'hard-mode'
   | 'vr-superboss';
 
+export type PlaystyleMode = 'story' | 'platinum' | '100%';
+
+export type RecoveryStatus =
+  | 'chapter-select'
+  | 'playthrough-lock-in'
+  | 'permanent';
+
 export type GaiaRegion =
   | 'Grasslands'
   | 'Junon'
@@ -69,6 +76,8 @@ export interface CriticalWatchpoint {
   severity: 'critical' | 'warning' | 'info';
   cutoff: string;
   action: string;
+  recoveryStatus: RecoveryStatus;
+  recoveryNote: string;
   targetView: ActiveView;
   targetChapter?: number;
   targetAnchorId?: string;
@@ -109,6 +118,44 @@ export interface GuideSectionGroup {
   sections: GuideSectionBlock[];
 }
 
+export interface BossQuickCard {
+  bestiaryId: string;
+  bossName: string;
+  spoilerSafeName?: string;
+  weakness: string;
+  immuneResist: string;
+  mustStealOrAssess: string;
+  staggerTrigger: string;
+  killMoveWarning: string;
+}
+
+export interface InlineShopUnlock {
+  shopId: string;
+  hubLabel: string;
+  recommendedBuys: string[];
+  note?: string;
+}
+
+export interface PreCutoffRoutePickup {
+  /** Stable key persisted locally in `ff-guides:companion:ff7-rebirth`. */
+  id: string;
+  /** Existing Arsenal catalog ID (`acc-35`, `arm-36`, `mat-20`, `itm-59`, etc.) when applicable. */
+  catalogId?: string;
+  label: string;
+  spoilerSafeLabel?: string;
+  category: 'missable' | 'chest' | 'relic' | 'gear' | 'affinity' | 'shop';
+  recoveryStatus: RecoveryStatus;
+}
+
+export interface PreCutoffGate {
+  title: string;
+  cutoffTrigger: string;
+  recoveryStatus: RecoveryStatus;
+  recoverySummary: string;
+  trackedCheckIds: string[];
+  routePickups?: PreCutoffRoutePickup[];
+}
+
 export interface WalkthroughStep {
   id: string; // step-01..step-32
   order: number;
@@ -121,6 +168,11 @@ export interface WalkthroughStep {
   objectives: string[];
   walkthroughGuide?: GuideSectionGroup;
   warningBanner?: string;
+  recoveryStatus?: RecoveryStatus;
+  recoveryNote?: string;
+  preCutoffGate?: PreCutoffGate;
+  bossQuickCards?: BossQuickCard[];
+  inlineShops?: InlineShopUnlock[];
   hardModeTip?: string;
   linkedJobIds?: string[];
   linkedProtoIds?: string[];

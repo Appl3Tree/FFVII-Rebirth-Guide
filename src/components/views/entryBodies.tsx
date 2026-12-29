@@ -2,6 +2,7 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  CheckCircle2,
   ChevronDown,
   ShieldAlert,
   Sparkles,
@@ -12,27 +13,37 @@ import {
   FolioConstellationIcon,
   GaiaHorizonCompassIcon,
   GoldSaucerTroveIcon,
+  MoogleShopIcon,
   PianoScoreIcon,
   PlayLogTrophyIcon,
 } from '../ui/GameIcons';
 import type {
   AchievementEntry,
   ArenaBoutEntry,
+  BossQuickCard,
   CombatSimEntry,
   DateCompanionEntry,
   EnemyIntelEntry,
   GuideSectionGroup,
+  InlineShopUnlock,
   ManuscriptEntry,
   OddJobEntry,
   PianoSongEntry,
+  PreCutoffGate,
+  PreCutoffRoutePickup,
   ProtorelicEntry,
   QueensBloodCardEntry,
   RegionalIntelItemEntry,
+  ShopEntry,
   TreasureTroveEntry,
   WeaponDetails,
   WeaponEntry,
 } from '../../types/guide';
-import { SpoilerText } from '../ui/SpoilerText';
+import { evaluatePreCutoffGate } from '../../lib/companionStorage';
+import { safeTitle } from '../../lib/spoiler';
+import { AtlasCheckbox } from '../ui/AtlasCheckbox';
+import { RecoveryStatusBadge } from '../ui/PlaystyleSelector';
+import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 
 const TONE_BADGE_CLASS = {
   emerald: 'atlas-badge-emerald',
@@ -635,6 +646,406 @@ export const AchievementDossierBody = memo(function AchievementDossierBody({
         />
         <SpoilerText text={ach.guideTip} spoilerSafe={spoilerSafe} allowReveal />
       </p>
+    </div>
+  );
+});
+
+export const BossQuickCardDeck = memo(function BossQuickCardDeck({
+  cards,
+  checked,
+  spoilerSafe,
+  toggleChecked,
+}: {
+  cards: readonly BossQuickCard[];
+  checked: Record<string, true>;
+  spoilerSafe: boolean;
+  toggleChecked: (id: string) => void;
+}) {
+  return (
+    <div className="space-y-2.5" aria-label="Boss quick-cards">
+      {cards.map((card) => {
+        const assessed = Boolean(checked[card.bestiaryId]);
+        const intelCode = card.bestiaryId.replace(/^ei-/, '#');
+        return (
+          <section
+            key={`${card.bestiaryId}-${card.bossName}`}
+            data-survey="crimson"
+            className="atlas-inset space-y-2.5 border-l-4 border-l-[var(--accent-crimson)] p-3"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rebirth-ribbon font-mono text-[10px] font-bold">
+                  <AssessReticleIcon className="h-3 w-3 shrink-0" />
+                  <span>Boss Quick-Card</span>
+                </span>
+                <h3 className="font-atlas text-sm font-extrabold text-[var(--text-primary)]">
+                  <SpoilerRevealTitle
+                    safeText={card.spoilerSafeName}
+                    realText={card.bossName}
+                    itemLabel={`Boss ${intelCode}`}
+                    spoilerSafe={spoilerSafe}
+                  />
+                </h3>
+              </div>
+              <label className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs font-bold">
+                <AtlasCheckbox
+                  checked={assessed}
+                  onChange={() => toggleChecked(card.bestiaryId)}
+                  ariaLabel={`Mark boss assessed (${intelCode})`}
+                />
+                <span
+                  className={`rounded px-2 py-0.5 ${
+                    assessed ? 'atlas-badge-emerald' : 'atlas-badge-crimson'
+                  }`}
+                >
+                  {assessed ? `Assessed ${intelCode}` : `Assess ${intelCode}`}
+                </span>
+              </label>
+            </div>
+
+            <dl className="grid gap-2 text-xs sm:grid-cols-2">
+              <div className="atlas-card p-2">
+                <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-emerald-strong)]">
+                  Weakness
+                </dt>
+                <dd className="mt-0.5 font-semibold text-[var(--text-primary)]">
+                  <SpoilerText text={card.weakness} spoilerSafe={spoilerSafe} allowReveal />
+                </dd>
+              </div>
+              <div className="atlas-card p-2">
+                <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-ocean-strong)]">
+                  Immune / Resist
+                </dt>
+                <dd className="mt-0.5 text-[var(--text-secondary)]">
+                  <SpoilerText text={card.immuneResist} spoilerSafe={spoilerSafe} allowReveal />
+                </dd>
+              </div>
+              <div className="atlas-card p-2">
+                <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                  Must-Steal / Key Assess
+                </dt>
+                <dd className="mt-0.5 font-medium text-[var(--text-primary)]">
+                  <SpoilerText text={card.mustStealOrAssess} spoilerSafe={spoilerSafe} allowReveal />
+                </dd>
+              </div>
+              <div className="atlas-card p-2">
+                <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-violet-strong)]">
+                  Stagger / Break Trigger
+                </dt>
+                <dd className="mt-0.5 text-[var(--text-primary)]">
+                  <SpoilerText text={card.staggerTrigger} spoilerSafe={spoilerSafe} allowReveal />
+                </dd>
+              </div>
+            </dl>
+
+            <div className="atlas-callout-crimson flex items-start gap-2 px-2.5 py-2 text-xs">
+              <AlertTriangle
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
+                aria-hidden="true"
+              />
+              <p className="text-[var(--text-primary)]">
+                <strong className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-crimson-strong)]">
+                  Kill-Move Warning:{' '}
+                </strong>
+                <SpoilerText text={card.killMoveWarning} spoilerSafe={spoilerSafe} allowReveal />
+              </p>
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+});
+
+const PICKUP_CATEGORY_META: Record<
+  PreCutoffRoutePickup['category'],
+  { label: string; badgeClass: string }
+> = {
+  missable: { label: 'Missable', badgeClass: 'atlas-badge-crimson' },
+  chest: { label: 'Chest', badgeClass: 'atlas-badge-gold' },
+  relic: { label: 'Relic / Key', badgeClass: 'atlas-badge-violet' },
+  gear: { label: 'Gear / Materia', badgeClass: 'atlas-badge-emerald' },
+  affinity: { label: 'Affinity', badgeClass: 'atlas-badge-ocean' },
+  shop: { label: 'Shop', badgeClass: 'atlas-badge-gold' },
+};
+
+export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
+  gate,
+  checked,
+  gatePickups,
+  spoilerSafe,
+  toggleChecked,
+  toggleGatePickup,
+  resolveLabel,
+}: {
+  gate: PreCutoffGate;
+  checked: Record<string, true>;
+  gatePickups: Record<string, true>;
+  spoilerSafe: boolean;
+  toggleChecked: (id: string) => void;
+  toggleGatePickup: (id: string) => void;
+  resolveLabel: (id: string, spoilerSafe: boolean) => string;
+}) {
+  const status = evaluatePreCutoffGate(gate, checked, gatePickups);
+  const { remainingTrackedIds, remainingPickups, remainingCount, doneCount, totalCount, safeToAdvance } = status;
+  const completedPickups = (gate.routePickups ?? []).filter((pickup) =>
+    Object.prototype.hasOwnProperty.call(gatePickups, pickup.id),
+  );
+  const calloutClass = safeToAdvance
+    ? 'atlas-callout-emerald'
+    : gate.recoveryStatus === 'chapter-select'
+      ? 'atlas-callout-gold'
+      : 'atlas-callout-crimson';
+
+  return (
+    <section
+      aria-label={safeTitle(gate.title, undefined, spoilerSafe)}
+      className={`${calloutClass} space-y-2.5 p-3 text-xs sm:p-3.5`}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0 space-y-1">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {safeToAdvance ? (
+              <span className="atlas-stamp atlas-badge-emerald px-2 py-0.5 font-mono text-[11px] font-bold">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Safe to Advance · 0 Remaining</span>
+              </span>
+            ) : (
+              <span
+                className={`atlas-stamp ${
+                  gate.recoveryStatus === 'chapter-select'
+                    ? 'atlas-badge-gold'
+                    : 'atlas-badge-crimson'
+                } px-2 py-0.5 font-mono text-[11px] font-bold`}
+              >
+                <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>
+                  Before You Leave · {remainingCount} Remaining
+                </span>
+              </span>
+            )}
+            <RecoveryStatusBadge status={gate.recoveryStatus} />
+          </div>
+          <h3 className="font-atlas text-sm font-bold text-[var(--text-primary)]">
+            <SpoilerText text={gate.title} spoilerSafe={spoilerSafe} />
+          </h3>
+        </div>
+        <span className="atlas-badge-muted shrink-0 rounded px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums">
+          {doneCount} / {totalCount} cleared
+        </span>
+      </div>
+
+      <p className="text-[var(--text-secondary)]">
+        <strong className="text-[var(--text-primary)]">Trigger: </strong>
+        <SpoilerText text={gate.cutoffTrigger} spoilerSafe={spoilerSafe} allowReveal />
+        {' · '}
+        <SpoilerText text={gate.recoverySummary} spoilerSafe={spoilerSafe} />
+      </p>
+
+      {safeToAdvance ? (
+        <p className="font-semibold text-[var(--accent-emerald-strong)]">
+          All {totalCount} tracked milestones and one-time route pickups for this departure gate are checked off — safe to advance!
+        </p>
+      ) : (
+        <div className="space-y-2.5">
+          {remainingTrackedIds.length > 0 && (
+            <div className="space-y-1.5">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                Unchecked Milestones, Weapons, Trove &amp; Assess ({remainingTrackedIds.length})
+              </p>
+              <ul role="list" className="grid gap-1.5 sm:grid-cols-2">
+                {remainingTrackedIds.map((id) => {
+                  const label = resolveLabel(id, spoilerSafe);
+                  return (
+                    <li key={id} className="atlas-card flex items-center gap-2 px-2 py-1">
+                      <AtlasCheckbox
+                        checked={false}
+                        onChange={() => toggleChecked(id)}
+                        ariaLabel={`Complete pre-cutoff milestone: ${label}`}
+                      />
+                      <span className="min-w-0 flex-1 font-medium text-[var(--text-primary)]">
+                        {label}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+
+          {remainingPickups.length > 0 && (
+            <div className="space-y-1.5">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                Unchecked One-Time Gear, Relics, Chests &amp; Route Checks ({remainingPickups.length})
+              </p>
+              <ul role="list" className="space-y-1.5">
+                {remainingPickups.map((pickup) => {
+                  const meta = PICKUP_CATEGORY_META[pickup.category];
+                  return (
+                    <li key={pickup.id} className="atlas-card flex items-start gap-2 px-2 py-1.5">
+                      <AtlasCheckbox
+                        checked={false}
+                        onChange={() => toggleGatePickup(pickup.id)}
+                        ariaLabel={`Complete route pickup: ${safeTitle(pickup.label, pickup.spoilerSafeLabel, spoilerSafe)}`}
+                      />
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className={`${meta.badgeClass} rounded px-1.5 py-0.5 font-mono text-[10px] font-bold`}>
+                            {meta.label}
+                          </span>
+                          {pickup.catalogId && (
+                            <span className="atlas-badge-muted rounded px-1.5 py-0.5 font-mono text-[10px]">
+                              {pickup.catalogId}
+                            </span>
+                          )}
+                          <RecoveryStatusBadge status={pickup.recoveryStatus} />
+                        </div>
+                        <p className="font-medium text-[var(--text-primary)]">
+                          <SpoilerText
+                            safeText={pickup.spoilerSafeLabel ?? pickup.label}
+                            realText={pickup.label}
+                            spoilerSafe={spoilerSafe}
+                            allowReveal
+                          />
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
+      {completedPickups.length > 0 && (
+        <details className="atlas-card overflow-hidden">
+          <summary className="cursor-pointer px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[var(--text-secondary)]">
+            Completed route pickups ({completedPickups.length}) — click to review or undo
+          </summary>
+          <ul role="list" className="space-y-1 border-t border-[var(--border-subtle)] p-2">
+            {completedPickups.map((pickup) => (
+              <li key={pickup.id} className="flex items-center gap-2 text-xs">
+                <AtlasCheckbox
+                  checked={true}
+                  onChange={() => toggleGatePickup(pickup.id)}
+                  ariaLabel={`Undo route pickup: ${safeTitle(pickup.label, pickup.spoilerSafeLabel, spoilerSafe)}`}
+                />
+                <span className="min-w-0 flex-1 text-[var(--text-secondary)] line-through">
+                  <SpoilerText
+                    safeText={pickup.spoilerSafeLabel ?? pickup.label}
+                    realText={pickup.label}
+                    spoilerSafe={spoilerSafe}
+                    allowReveal
+                  />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+  );
+});
+
+export const InlineShopUnlocksList = memo(function InlineShopUnlocksList({
+  unlocks,
+  shopsById,
+  spoilerSafe,
+}: {
+  unlocks: readonly InlineShopUnlock[];
+  shopsById: ReadonlyMap<string, ShopEntry>;
+  spoilerSafe: boolean;
+}) {
+  return (
+    <div className="space-y-2.5 text-xs">
+      {unlocks.map((unlock) => {
+        const shop = shopsById.get(unlock.shopId);
+        return (
+          <article
+            key={`${unlock.shopId}-${unlock.hubLabel}`}
+            data-survey="gold"
+            className="atlas-card space-y-2 p-3"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="inline-flex items-center gap-1.5 font-atlas text-sm font-bold text-[var(--text-primary)]">
+                <MoogleShopIcon className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" />
+                <span>
+                  <SpoilerText text={unlock.hubLabel} spoilerSafe={spoilerSafe} />
+                </span>
+              </h4>
+              {shop && (
+                <span className="atlas-badge-gold rounded px-2 py-0.5 font-mono text-[11px] font-bold">
+                  {shop.currency}
+                </span>
+              )}
+            </div>
+
+            <div className="space-y-1">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-emerald-strong)]">
+                Recommended Buys
+              </p>
+              <ul className="list-disc space-y-1 pl-4 text-[var(--text-primary)] marker:text-[var(--accent-gold-strong)]">
+                {unlock.recommendedBuys.map((buy) => (
+                  <li key={buy}>
+                    <SpoilerText text={buy} spoilerSafe={spoilerSafe} allowReveal />
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {unlock.note && (
+              <p className="atlas-callout-ocean p-2 text-[var(--text-primary)]">
+                <SpoilerText text={unlock.note} spoilerSafe={spoilerSafe} allowReveal />
+              </p>
+            )}
+
+            {shop && (
+              <details className="atlas-inset group/stock">
+                <summary className="atlas-touch flex cursor-pointer list-none items-center justify-between gap-2 px-2.5 py-1.5 font-mono text-[11px] font-bold text-[var(--text-secondary)] [&::-webkit-details-marker]:hidden">
+                  <span>
+                    Full Verified Stock Table · {shop.name} ({shop.stock.length} rows)
+                  </span>
+                  <ChevronDown
+                    className="h-3.5 w-3.5 shrink-0 transition-transform group-open/stock:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <div className="overflow-x-auto border-t border-[var(--border-subtle)] p-2">
+                  <table className="w-full border-collapse text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-[var(--border-subtle)] font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                        <th className="py-1 pr-3">Item</th>
+                        <th className="py-1 pr-3">Price</th>
+                        <th className="py-1">Unlock / Vendor</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-subtle)]">
+                      {shop.stock.map((row) => (
+                        <tr key={`${row.item}-${row.price}-${row.condition ?? ''}`}>
+                          <td className="py-1.5 pr-3 font-medium text-[var(--text-primary)]">
+                            <SpoilerText text={row.item} spoilerSafe={spoilerSafe} allowReveal />
+                          </td>
+                          <td className="whitespace-nowrap py-1.5 pr-3 font-mono font-semibold text-[var(--accent-gold-strong)]">
+                            {row.price}
+                          </td>
+                          <td className="py-1.5 text-[var(--text-secondary)]">
+                            {row.condition ? (
+                              <SpoilerText text={row.condition} spoilerSafe={spoilerSafe} allowReveal />
+                            ) : (
+                              '—'
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            )}
+          </article>
+        );
+      })}
     </div>
   );
 });

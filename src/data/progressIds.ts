@@ -1,5 +1,5 @@
 // Strictly ZERO runtime imports so core entry chunk & storage.ts stay lightweight.
-import type { GuidePlatform } from '../types/guide';
+import type { GuidePlatform, PlaystyleMode } from '../types/guide';
 
 function numberedIds(prefix: string, count: number, padWidth = 2): string[] {
   return Array.from(
@@ -86,6 +86,54 @@ export const ALL_ACHIEVEMENT_IDS: readonly string[] = numberedIds('ach', 61, 2);
 
 // Core achievements excluding Platinum wrapper (ach-01 The Planet's Hope)
 export const CORE_ACHIEVEMENT_IDS: readonly string[] = ALL_ACHIEVEMENT_IDS.slice(1); // 60
+
+// Main story steps plus the Chapter 12 departure check.
+export const STORY_MODE_STEP_IDS: readonly string[] = [
+  'step-01',
+  'step-02',
+  'step-04',
+  'step-05',
+  'step-06',
+  'step-07',
+  'step-08',
+  'step-09',
+  'step-10',
+  'step-12',
+  'step-13',
+  'step-14',
+  'step-17',
+  'step-19',
+  'step-21',
+  'step-24',
+  'step-25',
+  'step-23',
+  'step-27',
+  'step-28',
+  'step-29',
+];
+
+// Story completion trophies (Ch. 1–14 clears: ach-02..ach-15)
+export const STORY_ACHIEVEMENT_IDS: readonly string[] = ALL_ACHIEVEMENT_IDS.slice(1, 15); // 14
+
+// Dorian's 6 Piano Outreach sheets required for Piano Virtuoso (excludes bonus #7 & #8)
+export const PLATINUM_PIANO_IDS: readonly string[] = ALL_PIANO_IDS.slice(0, 6); // 6
+
+const PLATINUM_BASE_IDS: readonly string[] = [
+  ...ALL_STEP_IDS,
+  ...ALL_JOB_IDS,
+  ...ALL_PROTO_IDS,
+  ...ALL_EXC_IDS,
+  ...ALL_MOOGLE_IDS,
+  ...ALL_CLASSIFIED_IDS,
+  ...ALL_REGIONAL_INTEL_IDS,
+  ...ALL_TROVE_IDS,
+  ...PLATINUM_PIANO_IDS,
+  ...ALL_VR_IDS,
+  ...ALL_SHINRA_SIM_IDS,
+  ...ALL_COLOSSEUM_IDS,
+  ...ALL_BEAST_BG_IDS,
+  ...ALL_WEAPON_IDS,
+]; // 488 base Platinum milestones (+ 60 core trophies = 548 on achievement platforms)
 
 export const ALL_CHOCOBO_STOP_IDS: readonly string[] = numberedIds('stop', 48);
 export const ALL_CACHE_IDS: readonly string[] = numberedIds('cache', 49);
@@ -320,5 +368,76 @@ export function getProgressSummary(
     overallDone,
     overallTotal,
     overallPercent: calcProgressPercent(overallDone, overallTotal),
+  };
+}
+
+export interface PlaystyleProgressSummary {
+  mode: PlaystyleMode;
+  label: string;
+  scopeDescription: string;
+  done: number;
+  total: number;
+  percent: number;
+  stepsDone: number;
+  stepsTotal: number;
+}
+
+export function getPlaystyleProgressSummary(
+  checked: Record<string, true>,
+  platform: GuidePlatform,
+  mode: PlaystyleMode,
+): PlaystyleProgressSummary {
+  const hasSystemAchievements = platform !== 'switch2';
+
+  if (mode === 'story') {
+    const stepsDone = countDone(STORY_MODE_STEP_IDS, checked);
+    const storyAchDone = hasSystemAchievements ? countDone(STORY_ACHIEVEMENT_IDS, checked) : 0;
+    const done = stepsDone + storyAchDone;
+    const total =
+      STORY_MODE_STEP_IDS.length + (hasSystemAchievements ? STORY_ACHIEVEMENT_IDS.length : 0);
+    return {
+      mode,
+      label: 'Story / Casual · Zero Missables',
+      scopeDescription: hasSystemAchievements
+        ? '20 main-story & cutoff steps + 14 chapter clear trophies — every cutoff & Point of No Return stays visible.'
+        : '20 main-story & cutoff steps — every cutoff & Point of No Return stays visible.',
+      done,
+      total,
+      percent: calcProgressPercent(done, total),
+      stepsDone,
+      stepsTotal: STORY_MODE_STEP_IDS.length,
+    };
+  }
+
+  if (mode === 'platinum') {
+    const baseDone = countDone(PLATINUM_BASE_IDS, checked);
+    const coreAchDone = hasSystemAchievements ? countDone(CORE_ACHIEVEMENT_IDS, checked) : 0;
+    const done = baseDone + coreAchDone;
+    const total =
+      PLATINUM_BASE_IDS.length + (hasSystemAchievements ? CORE_ACHIEVEMENT_IDS.length : 0);
+    return {
+      mode,
+      label: hasSystemAchievements ? 'Platinum / Trophies' : 'Core Completion',
+      scopeDescription:
+        'All 32 route steps, 169 World Intel, 36 Odd Jobs, 88 Trove, 6 Dorian Piano sheets, 108 VR & Arena bouts, and 49 Weapons (excludes 230 Assess, 112 Manuscripts, 145 Cards & bonus Play Log extras).',
+      done,
+      total,
+      percent: calcProgressPercent(done, total),
+      stepsDone: countDone(ALL_STEP_IDS, checked),
+      stepsTotal: ALL_STEP_IDS.length,
+    };
+  }
+
+  const full = getProgressSummary(checked, platform);
+  return {
+    mode: '100%',
+    label: 'True 100%',
+    scopeDescription:
+      'Every guide milestone including 230/230 Enemy Intel Assessed, 112/112 Manuscripts, 145/145 Queen\'s Blood Cards, all 6 Dates & all 8 Piano Sheets.',
+    done: full.overallDone,
+    total: full.overallTotal,
+    percent: full.overallPercent,
+    stepsDone: full.stepsDone,
+    stepsTotal: full.stepsTotal,
   };
 }

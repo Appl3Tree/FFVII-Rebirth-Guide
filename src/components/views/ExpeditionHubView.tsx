@@ -3,8 +3,9 @@ import { ArrowRight, Bookmark } from 'lucide-react';
 import { CHAPTER_META, CRITICAL_WATCHPOINTS } from '../../data/chapterMeta';
 import {
   ALL_CACHE_IDS, ALL_CHOCOBO_STOP_IDS, ALL_HARD_CHAPTER_IDS, ALL_JOB_IDS,
-  getProgressSummary, STEP_ORDER_BY_ID,
+  getPlaystyleProgressSummary, getProgressSummary, STEP_ORDER_BY_ID,
 } from '../../data/progressIds';
+import { useCompanionMode } from '../../hooks/useCompanionMode';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { safeTitle } from '../../lib/spoiler';
 import { parseRouteBookmark } from '../../lib/storage';
@@ -24,6 +25,7 @@ import {
   RemnawaveTowerIcon,
   WatchpointSparkIcon,
 } from '../ui/GameIcons';
+import { PlaystyleSelector, RecoveryStatusBadge } from '../ui/PlaystyleSelector';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 
@@ -107,9 +109,14 @@ export function ExpeditionHubView({
   onNavigateView: (view: ActiveView, chapter?: number, anchorId?: string) => void;
 }) {
   const { state, setPlatform, toggleReviewedWatchpoint } = useGuideProgress();
+  const { playstyle, setPlaystyle } = useCompanionMode();
   const { checked, preferences } = state;
   const { activeChapter, platform, reviewedWatchpoints, routeBookmark, spoilerSafe } = preferences;
   const summary = useMemo(() => getProgressSummary(checked, platform), [checked, platform]);
+  const playstyleSummary = useMemo(
+    () => getPlaystyleProgressSummary(checked, platform, playstyle),
+    [checked, platform, playstyle],
+  );
   const reviews = useMemo(() => new Set(reviewedWatchpoints), [reviewedWatchpoints]);
 
   const bookmark = parseRouteBookmark(routeBookmark);
@@ -133,7 +140,7 @@ export function ExpeditionHubView({
               <span>Folio 00 · Gaia Expedition Atlas</span>
             </span>
             <span className="rebirth-leader-tag font-mono text-[11px] font-bold">
-              Survey {summary.overallPercent}% Charted
+              {playstyleSummary.label} · {playstyleSummary.percent}% Charted
             </span>
           </div>
 
@@ -197,6 +204,16 @@ export function ExpeditionHubView({
             ))}
           </div>
         </div>
+
+        {/* Playstyle Mode Selector Strip (local-only companion setting) */}
+        <div className="mx-auto max-w-4xl border-t border-[var(--border-subtle)] pt-3.5">
+          <PlaystyleSelector
+            mode={playstyle}
+            onChange={setPlaystyle}
+            summary={playstyleSummary}
+            headingId="hub-playstyle-label"
+          />
+        </div>
       </header>
 
       <section aria-labelledby="hub-route-heading" data-survey="gold" className="atlas-card space-y-3 p-4 sm:p-5">
@@ -251,13 +268,15 @@ export function ExpeditionHubView({
         <h2 id="hub-progress-heading" className="font-atlas text-xl font-extrabold tracking-tight">Expedition Progress</h2>
         <div className="atlas-callout-emerald space-y-2 p-4">
           <ProgressMeter
-            label="Guide Checklist"
-            done={summary.overallDone}
-            total={summary.overallTotal}
-            percent={summary.overallPercent}
+            label={`Active Playstyle · ${playstyleSummary.label}`}
+            done={playstyleSummary.done}
+            total={playstyleSummary.total}
+            percent={playstyleSummary.percent}
           />
           <p className="text-xs text-[var(--text-secondary)]">
-            This measures the guide’s main checklist, not the in-game Play Log. Track the extra Play Log goals separately below.
+            {playstyle === '100%'
+              ? 'This measures the guide’s main checklist, not the in-game Play Log. Track the extra Play Log goals separately below.'
+              : `Recalculated for ${playstyleSummary.label}. Full True 100% Guide Checklist: ${summary.overallDone} / ${summary.overallTotal} (${summary.overallPercent}%).`}
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -341,9 +360,10 @@ export function ExpeditionHubView({
                   ariaLabel={`Mark watchpoint reviewed: ${title}`}
                 />
                 <div className="min-w-0 flex-1 space-y-2.5">
-                  <div className="flex flex-wrap gap-1.5 text-xs font-semibold">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
                     <span className={`${severity.badge} rounded px-2 py-0.5`}>{severity.label}</span>
                     <span className="atlas-badge-muted rounded px-2 py-0.5">{watchpoint.chapterLabel}</span>
+                    <RecoveryStatusBadge status={watchpoint.recoveryStatus} />
                   </div>
                   <h3 className="font-atlas text-sm font-bold">{title}</h3>
                   <p className="text-xs font-semibold text-[var(--accent-gold-strong)]">
@@ -351,6 +371,10 @@ export function ExpeditionHubView({
                   </p>
                   <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                     <SpoilerText text={watchpoint.action} spoilerSafe={spoilerSafe} allowReveal />
+                  </p>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    <strong className="text-[var(--text-primary)]">Recovery: </strong>
+                    <SpoilerText text={watchpoint.recoveryNote} spoilerSafe={spoilerSafe} />
                   </p>
                   <button
                     type="button"

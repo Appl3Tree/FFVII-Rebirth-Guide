@@ -222,6 +222,9 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     cutoff: 'Ghost Square Hotel rest (Ch. 12) & Northwood dock confirmation (Ch. 13)',
     action:
       'Resting at Ghost Square Hotel locks your Chapter 12 Date and starts the Loveless/Arena sequence, while open-world Tiny Bronco access actually continues at the start of Chapter 13 (including Meridian Ocean\'s final island). Docking at Northwood is the true Point of No Return until credits. Because one party member is temporarily unavailable during early Chapter 13, use Chapter 12 via Chapter Select whenever you need the full seven-hero party.',
+    recoveryStatus: 'playthrough-lock-in',
+    recoveryNote:
+      'Locks your Ch. 12 Date for this run and closes free-roam past Northwood until credits; fully replayable afterward via Chapter Select & Extra Settings.',
     targetView: 'walkthrough',
     targetChapter: 13,
     targetAnchorId: 'step-27',
@@ -234,6 +237,9 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     cutoff: 'Every time you load a chapter in Chapter Select',
     action:
       'Choose "Reset All Quest Data" when hunting the 27 Hard Mode side-quest Manuscripts, then choose "Restore Previously Completed Quest Data" afterward to instantly recover your 35/36 or 36/36 completion state. Resetting quests never erases your permanent Play Log record.',
+    recoveryStatus: 'chapter-select',
+    recoveryNote:
+      'Zero permanent loss — Play Log history is always preserved and completed quest state restores anytime.',
     targetView: 'walkthrough',
     targetChapter: 14,
     targetAnchorId: 'step-30',
@@ -246,6 +252,9 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     cutoff: 'Cosmo Canyon River of Lights festival sequence',
     action:
       'Talk to Tifa, Barret, Red XIII, and Yuffie BEFORE approaching Aerith. Initiating Aerith\'s dialogue immediately concludes the festival and skips any remaining companions\' affinity conversations until Chapter Select.',
+    recoveryStatus: 'playthrough-lock-in',
+    recoveryNote:
+      'Skips remaining festival affinity boosts on this playthrough unless you reload a prior save or replay Ch. 10 via Chapter Select.',
     targetView: 'walkthrough',
     targetChapter: 10,
     targetAnchorId: 'step-19',
@@ -258,6 +267,9 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     cutoff: 'One-time Protorelic battles & summon-chain encounters',
     action:
       'Keep Assess equipped during Grasslands Protorelic fights (Beck, Butch, Burke, Burt #026–#029), Corel Cactuar Crush/Protorelic variants (Gold Cactuar #173, Orange Cactrot #175), Tonberry King\'s spawned Tonberry (#050), Gongaga\'s Grangalan Junior & Baby Grangalan (#102–#103), and Bahamut Arisen Whisper (#223).',
+    recoveryStatus: 'chapter-select',
+    recoveryNote:
+      'Recoverable postgame via Chapter Select (using Reset All Quest Data for one-time Protorelic or Odd Job foes).',
     targetView: 'walkthrough',
     targetChapter: 2,
     targetAnchorId: 'step-03',
@@ -270,6 +282,9 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     cutoff: 'Before earning the "A Materia World" trophy / achievement',
     action:
       'Streamlined Progression and Head Start do not globally disable trophies or achievements, EXCEPT toggling "Max Materia Levels" permanently maxes every owned non-summon orb and can block "A Materia World". Always level one Materia orb legitimately first.',
+    recoveryStatus: 'permanent',
+    recoveryNote:
+      'Permanent on that save file — once every owned orb is maxed, unlocking A Materia World requires a fresh save or acquiring an unmaxed orb.',
     targetView: 'trophies',
     targetAnchorId: 'ach-26',
   },
@@ -281,6 +296,9 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     cutoff: 'All 14 Hard Mode chapters & open-world Hard quests',
     action:
       'Consumable items are completely disabled in Hard Mode and standard benches restore HP only — but resting with a Cushion at any repaired Chocobo Stop restores BOTH 100% HP and 100% MP. Pair with MP Absorption Materia and Mako Shard crate reloads inside linear dungeons.',
+    recoveryStatus: 'chapter-select',
+    recoveryNote:
+      'All 14 Hard Mode chapters can be retried in any order via Chapter Select.',
     targetView: 'walkthrough',
     targetChapter: 14,
     targetAnchorId: 'step-31',
@@ -293,6 +311,9 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     cutoff: 'Ultimate Party Animal G-Bike Expert challenge (32,000+ score)',
     action:
       'PS5 Patch 1.020 broke G-Bike Expert score registration for Quest #36. Patch 1.030 (and all PS5 Pro, PC, Xbox, and Switch 2 builds) permanently fixed it; if returning to an older stuck save, simply re-clear G-Bike Expert above 32,000 points — prior quest objectives stay saved.',
+    recoveryStatus: 'chapter-select',
+    recoveryNote:
+      'Permanently fixed in Patch 1.030+ and replayable anytime in Ch. 12 or Chapter Select.',
     targetView: 'world',
     targetChapter: 12,
     targetAnchorId: 'job-36',
@@ -305,6 +326,9 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     cutoff: 'Before finalizing Johnny\'s 88/88 Treasure Trove (#37–#43)',
     action:
       'The Critically Acclaimed trophy only requires a single S-Rank performance, but collecting all seven Loveless Treasure Trove plaques (#37–#43) requires clearing Loveless at S-Rank three separate times with Aerith, Tifa, and Yuffie as Rosa using Postgame Extra Settings.',
+    recoveryStatus: 'chapter-select',
+    recoveryNote:
+      'Recoverable postgame via Extra Settings + Chapter Select (set companion before loading Ch. 12).',
     targetView: 'walkthrough',
     targetChapter: 12,
     targetAnchorId: 'step-24',

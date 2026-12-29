@@ -86,7 +86,7 @@ describe('Gaia Expedition Atlas search index & ranking', () => {
     expect(kindCounts.get('Materia')).toBe(88);
     expect(kindCounts.get('Transmuter Recipe')).toBe(110);
     expect(kindCounts.get('Item')).toBe(109);
-    expect(kindCounts.get('Shop')).toBe(25);
+    expect(kindCounts.get('Shop')).toBe(28);
     expect(kindCounts.get('Enemy Intel')).toBe(230);
   });
 

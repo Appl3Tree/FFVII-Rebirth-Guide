@@ -350,7 +350,7 @@ check(
   `TRANSMUTER_RECIPES expected 110, got ${TRANSMUTER_RECIPES.length}`,
 );
 check(ITEMS.length === 109, `ITEMS expected 109, got ${ITEMS.length}`);
-check(SHOPS.length === 25, `SHOPS expected 25, got ${SHOPS.length}`);
+check(SHOPS.length === 28, `SHOPS expected 28, got ${SHOPS.length}`);
 
 check(
   FF7RB_ACHIEVEMENTS.length === 61,
@@ -673,10 +673,16 @@ for (const entry of lootCatalog) {
   assertSetEquality(new Set(entry.bestiarySources), sources, `${entry.id} ${entry.name}: enemy loot pairs`);
 }
 
-// 6a.2 Validate optional read-only walkthrough ref*Ids against MATERIA / ARMOR / ACCESSORIES
+// 6a.2 Validate optional read-only walkthrough ref*Ids, inlineShops, bossQuickCards & preCutoffGate
 const materiaIds = new Set(MATERIA.map((m) => m.id));
 const armorIds = new Set(ARMOR.map((a) => a.id));
 const accessoryIds = new Set(ACCESSORIES.map((a) => a.id));
+const itemIds = new Set(ITEMS.map((it) => it.id));
+const allRefCatalogIds = new Set([...materiaIds, ...armorIds, ...accessoryIds, ...itemIds]);
+const shopIdSet = new Set(SHOPS.map((s) => s.id));
+const coveredInlineShopIds = new Set();
+const seenGatePickupIds = new Set();
+const allTrackableSet = new Set(ALL_TRACKABLE_IDS);
 for (const step of STORY_WALKTHROUGH) {
   for (const id of step.refMateriaIds ?? []) {
     check(materiaIds.has(id), `STORY_WALKTHROUGH[${step.id}].refMateriaIds unknown Materia "${id}"`);
@@ -687,7 +693,44 @@ for (const step of STORY_WALKTHROUGH) {
   for (const id of step.refAccessoryIds ?? []) {
     check(accessoryIds.has(id), `STORY_WALKTHROUGH[${step.id}].refAccessoryIds unknown Accessory "${id}"`);
   }
+  for (const shopUnlock of step.inlineShops ?? []) {
+    check(
+      shopIdSet.has(shopUnlock.shopId),
+      `STORY_WALKTHROUGH[${step.id}].inlineShops unknown shopId "${shopUnlock.shopId}"`,
+    );
+    coveredInlineShopIds.add(shopUnlock.shopId);
+  }
+  for (const bossCard of step.bossQuickCards ?? []) {
+    check(
+      bestiaryById.has(bossCard.bestiaryId),
+      `STORY_WALKTHROUGH[${step.id}].bossQuickCards unknown bestiaryId "${bossCard.bestiaryId}"`,
+    );
+  }
+  for (const gateId of step.preCutoffGate?.trackedCheckIds ?? []) {
+    check(
+      allTrackableSet.has(gateId),
+      `STORY_WALKTHROUGH[${step.id}].preCutoffGate unknown trackedCheckId "${gateId}"`,
+    );
+  }
+  for (const pickup of step.preCutoffGate?.routePickups ?? []) {
+    check(
+      /^[a-z0-9][a-z0-9_:-]{0,63}$/.test(pickup.id) && !seenGatePickupIds.has(pickup.id),
+      `STORY_WALKTHROUGH[${step.id}].preCutoffGate invalid or duplicate routePickup id "${pickup.id}"`,
+    );
+    seenGatePickupIds.add(pickup.id);
+    if (pickup.catalogId) {
+      check(
+        allRefCatalogIds.has(pickup.catalogId),
+        `STORY_WALKTHROUGH[${step.id}].preCutoffGate routePickup "${pickup.id}" references unknown catalogId "${pickup.catalogId}"`,
+      );
+    }
+  }
 }
+assertSetEquality(
+  coveredInlineShopIds,
+  shopIdSet,
+  'STORY_WALKTHROUGH inlineShops coverage across all SHOPS',
+);
 
 // 6b. Bestiary tacticalNotes must never claim an elemental weakness absent from damageAffinities
 const ELEMENT_NAMES = ['Fire', 'Ice', 'Lightning', 'Wind'];
@@ -821,5 +864,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `[audit:data] PASS — ${ALL_TRACKABLE_IDS.length} labeled trackable IDs; all ${linkSpec.length} walkthrough checklists cover their full catalogs; 169 World Intel, 6 Dates, 145 Cards, 108 Sim & Arena Bouts, 230 Bestiary dossiers, 68 Armor, 98 Accessories, 110 Transmuter Recipes, 109 Items & Materials, 25 Shops (100% ingredient & loot closure); zero hygiene/jargon/import violations.`,
+  `[audit:data] PASS — ${ALL_TRACKABLE_IDS.length} labeled trackable IDs; all ${linkSpec.length} walkthrough checklists cover their full catalogs; 169 World Intel, 6 Dates, 145 Cards, 108 Sim & Arena Bouts, 230 Bestiary dossiers, 68 Armor, 98 Accessories, 110 Transmuter Recipes, 109 Items & Materials, 28 Shops (100% inline shop, ingredient & loot closure); zero hygiene/jargon/import violations.`,
 );

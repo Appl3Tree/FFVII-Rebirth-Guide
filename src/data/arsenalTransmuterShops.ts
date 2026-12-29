@@ -3431,6 +3431,7 @@ export const ITEMS: ItemEntry[] = [
     acquisition: 'Item Transmuter Lv. 6, Costa del Sol Portside Provisions (500 Gil), Upper Junon Cecilia\'s (500 Gil, Ch. 4), Moogle Emporium Rank 1 (1 Moogle Medal), and Shinra crates.',
     bestiarySources: ['Reno'],
     shopSources: [
+      'Upper Junon Vendors — Cecilia\'s of Junon, The Full Arsenal & The Glabrescent (500 Gil)',
       'Costa del Sol — Portside, East & West Coast Provisions (500 Gil)',
       'Moogle Emporium — Merchant Ranks 1-7 (1 Moogle Medal)',
     ],
@@ -4580,10 +4581,11 @@ export const ITEMS: ItemEntry[] = [
 ];
 
 /**
- * Concrete Shop Tables (25 shops across all 5 currencies with exact verified prices).
+ * Concrete Shop Tables (28 shops across all 5 currencies with exact verified prices).
  * Includes all 7 Chadley Materia Development regional catalogs, Moogle Emporium Ranks 1-7,
  * all 7 Gold Saucer GP Exchange Squares, Chocobo Sage's Chocograss Exchange, Thorin's Card Shop,
- * all 6 Regional Town Vendors & full progressive Tack Shop materials, Costa del Sol Provisions, and The Dustbowl.
+ * all 6 Regional Town Vendors & full progressive Tack Shop materials, Costa del Sol Provisions,
+ * The Dustbowl, Crow's Nest Vending Machine, Upper Junon one-time hub, and Shinra-8 Card/Vending.
  */
 export const SHOPS: ShopEntry[] = [
   // =========================================================================
@@ -5005,6 +5007,53 @@ export const SHOPS: ShopEntry[] = [
       { item: 'Echo Mist', price: '100 Gil', condition: 'Max Volume (Item Shop)' },
       { item: 'Gold Needle', price: '100 Gil', condition: 'Max Volume (Item Shop)' },
       { item: 'Cushion', price: '250 Gil', condition: 'Max Volume (Item Shop)' },
+    ],
+  },
+  {
+    id: 'shop-26',
+    name: 'Crow\'s Nest Vending Machine',
+    regionOrHub: 'Junon Region — Crow\'s Nest (Ch. 4+, unlocked via When Words Won\'t Do)',
+    currency: 'Gil',
+    notes: 'All-in-one vending machine inside the Crow\'s Nest resistance settlement; debuts Queen\'s Blood Booster Pack: Shut Up \'n\' Drive alongside full Junon-tier armor, accessories, and Materia.',
+    stock: [
+      { item: 'Potion / Hi-Potion / Phoenix Down / Antidote / Smelling Salts / Cushion', price: '50 / 300 / 300 / 80 / 80 / 250 Gil' },
+      { item: 'Elphadunk Bangle & Wisefox Bracelet (Armor)', price: '2,500 Gil each' },
+      { item: 'Power Wristguards / Bulletproof Vest / Earrings / Talisman', price: '800 Gil each' },
+      { item: 'Revival Earrings', price: '500 Gil' },
+      { item: 'Poison / Item Master / Luck Up Materia', price: '1,500 / 1,000 / 2,000 Gil' },
+      { item: 'Healing / Core Magic & Command Materia (Fire, Ice, Lightning, Wind, Assess, Steal, Chakra, PDF, HP Up)', price: '300–2,000 Gil' },
+      { item: 'QB Booster Pack: Shut Up \'n\' Drive', price: '500 Gil', condition: 'Limit 1 — unlocks at Crow\'s Nest' },
+      { item: 'QB Booster Pack: Weird & Wicked (plus Ch. 2 catch-up packs)', price: '500 Gil each', condition: 'Limit 1 each' },
+    ],
+  },
+  {
+    id: 'shop-27',
+    name: 'Upper Junon Vendors — Cecilia\'s of Junon, The Full Arsenal & The Glabrescent',
+    regionOrHub: 'Junon Region — Upper Junon (Ch. 4 One-Time Hub)',
+    currency: 'Gil',
+    notes: 'One-time Chapter 4 city hub during the Inauguration Parade sequence (revisitable only via Chapter Select). Cecilia\'s of Junon is the earliest town Gil vendor for Ether (500 Gil) ahead of Costa del Sol.',
+    stock: [
+      { item: 'Ether', price: '500 Gil', condition: 'Cecilia\'s of Junon — earliest town Gil Ether vendor!' },
+      { item: 'Potion / Hi-Potion / Phoenix Down / Antidote / Smelling Salts / Cushion', price: '50 / 300 / 300 / 80 / 80 / 250 Gil', condition: 'Cecilia\'s of Junon' },
+      { item: 'Junon Materia Tier (Poison 1,500 · Item Master 1,000 · HP/Luck Up 2,000 · Core Magic & Command)', price: '300–2,000 Gil', condition: 'Cecilia\'s of Junon' },
+      { item: 'Elphadunk Bangle & Wisefox Bracelet (Armor)', price: '2,500 Gil each', condition: 'The Full Arsenal' },
+      { item: 'Missed Ch. 2–3 Purple-Chest Weapons (Sleek Saber, Hi-Caliber Rifle, Sylph Gloves, Timeless Rod, Renegade\'s Collar)', price: '3,000 Gil each', condition: 'The Full Arsenal — fallback if chest missed' },
+      { item: 'Power Wristguards / Bulletproof Vest / Earrings / Talisman', price: '800 Gil each', condition: 'The Glabrescent' },
+      { item: 'Revival Earrings', price: '500 Gil', condition: 'The Glabrescent' },
+    ],
+  },
+  {
+    id: 'shop-28',
+    name: 'Shinra-8 — Royal Lounge Card Shop & Ship Vending Machine',
+    regionOrHub: 'Meridian Ferry — Shinra-8 (Ch. 5 One-Time Hub)',
+    currency: 'Gil',
+    notes: 'One-time Chapter 5 cruise ship. Buy any missed Chapters 2–4 Queen\'s Blood booster packs from the attendant left of the registration counter BEFORE entering Round 1; the ship vending machine also debuts Echo Mist.',
+    stock: [
+      { item: 'Ch. 2–4 Queen\'s Blood Booster Packs (Suppressive Strikers, Ruffians, Weird & Wicked, Shut Up \'n\' Drive)', price: '500 Gil each', condition: 'Royal Lounge Card Attendant — buy before Round 1!' },
+      { item: 'Echo Mist', price: '100 Gil', condition: 'Ship Vending Machine — earliest vending source' },
+      { item: 'Potion / Hi-Potion / Phoenix Down / Antidote / Smelling Salts / Cushion', price: '50 / 300 / 300 / 80 / 80 / 250 Gil', condition: 'Ship Vending Machine' },
+      { item: 'Elphadunk Bangle & Wisefox Bracelet (Armor)', price: '2,500 Gil each', condition: 'Ship Vending Machine' },
+      { item: 'Junon Materia Tier (Poison 1,500 · Item Master 1,000 · HP/Luck Up 2,000 · Core Magic & Command)', price: '300–2,000 Gil', condition: 'Ship Vending Machine' },
     ],
   },
 ];

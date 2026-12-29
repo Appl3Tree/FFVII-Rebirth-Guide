@@ -578,7 +578,7 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     });
   }
 
-  // 20. Shops (23)
+  // 20. Shops (28)
   for (const shop of SHOPS) {
     pushSanitized(items, spoilerSafe, {
       id: shop.id,
