@@ -56,9 +56,9 @@ const REGION_CARDS: ReadonlyArray<RegionCardSpec> = [
     intel: 28,
     summonLine: 'Summon: Kujata',
     breakdown: '8 Stops · 9 Caches · 4 Protorelics',
-    accent: 'var(--accent-emerald)',
-    accentStrong: 'var(--accent-emerald-strong)',
-    accentSoft: 'var(--accent-emerald-soft)',
+    accent: 'var(--region-gongaga)',
+    accentStrong: 'var(--region-gongaga-ink)',
+    accentSoft: 'var(--region-gongaga-wash)',
     x: 22,
     y: 174,
   },
@@ -197,7 +197,7 @@ export const GaiaWorldIntelSvg = memo(function GaiaWorldIntelSvg() {
           y="6"
           width="1148"
           height="328"
-          rx="10"
+          rx="4"
           fill="var(--bg-atlas)"
           stroke="var(--border-subtle)"
           strokeWidth="1.5"
@@ -211,6 +211,7 @@ export const GaiaWorldIntelSvg = memo(function GaiaWorldIntelSvg() {
           fontSize="12.5"
           fontWeight="700"
           letterSpacing="0.04em"
+          className="font-atlas"
         >
           GAIA WORLD INTEL FIELD SCHEMATIC · 6 OPEN-WORLD REGIONS → MERIDIAN OCEAN
         </text>
@@ -219,10 +220,11 @@ export const GaiaWorldIntelSvg = memo(function GaiaWorldIntelSvg() {
           y="16"
           width="196"
           height="26"
-          rx="5"
+          rx="2"
           fill="var(--accent-ocean-soft)"
           stroke="var(--accent-ocean)"
           strokeWidth="1.25"
+          strokeDasharray="4 2"
         />
         <text
           x="1040"
@@ -230,8 +232,9 @@ export const GaiaWorldIntelSvg = memo(function GaiaWorldIntelSvg() {
           textAnchor="middle"
           fill="var(--accent-ocean-strong)"
           fontSize="11"
-          fontWeight="700"
+          fontWeight="500"
           letterSpacing="0.03em"
+          className="font-mono"
         >
           169 TOTAL WORLD INTEL
         </text>
@@ -252,18 +255,18 @@ export const GaiaWorldIntelSvg = memo(function GaiaWorldIntelSvg() {
               y={reg.y}
               width="258"
               height="96"
-              rx="8"
+              rx="4"
               fill="var(--bg-elevated)"
               stroke={reg.accent}
               strokeWidth="1.25"
             />
-            {/* Top accent strip */}
+            {/* Top expedition ribbon */}
             <rect
               x={reg.x}
               y={reg.y}
               width="258"
-              height="4"
-              rx="2"
+              height="5"
+              rx="1"
               fill={reg.accent}
             />
             {/* Region title & chapter */}
@@ -273,6 +276,7 @@ export const GaiaWorldIntelSvg = memo(function GaiaWorldIntelSvg() {
               fill="var(--text-primary)"
               fontSize="13"
               fontWeight="700"
+              className="font-atlas"
             >
               {reg.name}
             </text>
@@ -281,29 +285,32 @@ export const GaiaWorldIntelSvg = memo(function GaiaWorldIntelSvg() {
               y={reg.y + 44}
               fill="var(--text-muted)"
               fontSize="10"
-              fontWeight="600"
+              fontWeight="500"
+              className="font-mono"
             >
               {reg.chapter}
             </text>
 
-            {/* Intel count pill */}
+            {/* Intel count stamp */}
             <rect
-              x={reg.x + 186}
+              x={reg.x + 182}
               y={reg.y + 13}
-              width="58"
+              width="64"
               height="24"
-              rx="5"
+              rx="2"
               fill={reg.accentSoft}
               stroke={reg.accent}
               strokeWidth="1"
+              strokeDasharray="3 2"
             />
             <text
-              x={reg.x + 215}
+              x={reg.x + 214}
               y={reg.y + 29}
               textAnchor="middle"
               fill={reg.accentStrong}
-              fontSize="11.5"
-              fontWeight="700"
+              fontSize="11"
+              fontWeight="500"
+              className="font-mono"
             >
               {reg.intel} Intel
             </text>
@@ -354,30 +361,35 @@ export const GaiaWorldIntelSvg = memo(function GaiaWorldIntelSvg() {
           y="64"
           width="262"
           height="206"
-          rx="8"
+          rx="4"
           fill="var(--bg-elevated)"
-          stroke="var(--accent-gold)"
+          stroke="var(--region-meridian)"
           strokeWidth="1.5"
         />
-        <path
-          d="M 876.75 100 L 876.75 72 A 7.25 7.25 0 0 1 884 64.75 L 1130 64.75 A 7.25 7.25 0 0 1 1137.25 72 L 1137.25 100 Z"
-          fill="var(--accent-gold-soft)"
+        <rect
+          x="876.75"
+          y="64.75"
+          width="260.5"
+          height="35.25"
+          rx="3"
+          fill="var(--region-meridian-wash)"
         />
         <line
           x1="876.75"
           y1="100"
           x2="1137.25"
           y2="100"
-          stroke="var(--accent-gold)"
+          stroke="var(--region-meridian)"
           strokeWidth="1"
         />
         <text
           x="890"
           y="87"
-          fill="var(--accent-gold-strong)"
+          fill="var(--region-meridian-ink)"
           fontSize="12.5"
           fontWeight="700"
           letterSpacing="0.03em"
+          className="font-atlas"
         >
           MERIDIAN OCEAN
         </text>
@@ -386,18 +398,20 @@ export const GaiaWorldIntelSvg = memo(function GaiaWorldIntelSvg() {
           y="71"
           width="56"
           height="22"
-          rx="4"
+          rx="2"
           fill="var(--bg-atlas)"
-          stroke="var(--accent-gold)"
+          stroke="var(--region-meridian)"
           strokeWidth="1"
+          strokeDasharray="3 2"
         />
         <text
           x="1098"
           y="86"
           textAnchor="middle"
-          fill="var(--accent-gold-strong)"
-          fontSize="11"
-          fontWeight="700"
+          fill="var(--region-meridian-ink)"
+          fontSize="10.5"
+          fontWeight="500"
+          className="font-mono"
         >
           4 Intel
         </text>
@@ -450,7 +464,7 @@ export const GaiaWorldIntelSvg = memo(function GaiaWorldIntelSvg() {
           y="282"
           width="1116"
           height="40"
-          rx="6"
+          rx="4"
           fill="var(--bg-inset)"
           stroke="var(--border-subtle)"
           strokeWidth="1.15"
@@ -467,8 +481,9 @@ export const GaiaWorldIntelSvg = memo(function GaiaWorldIntelSvg() {
               textAnchor="middle"
               fill={kpi.accentStrong}
               fontSize="11"
-              fontWeight="700"
+              fontWeight="500"
               letterSpacing="0.03em"
+              className="font-mono"
             >
               {kpi.value}
             </text>

@@ -11,6 +11,7 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { redactSpoilers, safeTitle } from '../../lib/spoiler';
 import { foldSearch, matchesFoldedTokens, tokenizeQuery } from '../../lib/textSearch';
 import type { AchievementEntry, ActiveView, GuidePlatform } from '../../types/guide';
+import { SurveyMeterSvg } from '../svg/SurveyMeterSvg';
 import { AtlasCheckbox } from '../ui/AtlasCheckbox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
@@ -277,27 +278,31 @@ export function TrophiesView({
 
   return (
     <div className="space-y-6">
-      <header className="atlas-card atlas-crest-rule space-y-4 p-4 sm:p-5">
+      <header data-survey="gold" className="atlas-card atlas-titleplate space-y-4 p-4 sm:p-5">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div className="space-y-2">
-            <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-emerald-strong)]">
-              <span className="atlas-badge-emerald rounded-md px-2 py-0.5">A6</span>
-              <span>Atlas 6 · Trophies, Achievements &amp; Edition Intel</span>
+            <p className="atlas-panel-label inline-flex items-center gap-2 font-mono text-xs font-medium">
+              <span className="atlas-badge-gold rounded px-2 py-0.5 font-bold">A6</span>
+              <span>Folio 06 · Trophies, Achievements &amp; Edition Intel</span>
             </p>
-            <h1 id="trophies-top" tabIndex={-1} className="font-atlas text-2xl font-bold tracking-tight sm:text-3xl">Trophies &amp; Editions</h1>
+            <h1 id="trophies-top" tabIndex={-1} className="font-atlas text-2xl font-extrabold tracking-tight sm:text-3xl">Trophies &amp; Editions</h1>
             <p className="text-sm text-[var(--text-secondary)]">
               Track every trophy and achievement, compare editions, and check which settings to leave off until you&apos;ve earned their trophies.
             </p>
           </div>
           <div className="atlas-inset space-y-2 p-3 lg:min-w-56">
-            <p className="flex flex-wrap justify-between gap-3 font-mono text-xs font-bold">
+            <p className="flex flex-wrap justify-between gap-3 font-mono text-xs font-medium">
               <span id="trophies-progress-label">
                 {!hasAchievements ? 'Atlas Milestones' : isPlayStation ? 'Trophies Earned' : 'Achievements Earned'}
               </span>
               <span className="text-[var(--accent-gold-strong)]">{done} / {total}</span>
             </p>
-            <progress className={`atlas-progress w-full ${hasAchievements ? 'atlas-progress-gold' : 'atlas-progress-ocean'}`}
-              value={done} max={total} aria-labelledby="trophies-progress-label" />
+            <SurveyMeterSvg
+              value={done}
+              max={total}
+              tone={hasAchievements ? 'gold' : 'ocean'}
+              ariaLabelledBy="trophies-progress-label"
+            />
           </div>
         </div>
         <div role="group" aria-label="Platform edition" className="flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-3">

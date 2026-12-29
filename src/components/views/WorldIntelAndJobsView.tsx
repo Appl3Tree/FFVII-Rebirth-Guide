@@ -1,4 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Radar } from 'lucide-react';
 import { EXPLORATION_SITES } from '../../data/explorationSites';
 import { ALL_CACHE_IDS, ALL_CHOCOBO_STOP_IDS, calcProgressPercent, getPerfectJobId, getProgressSummary } from '../../data/progressIds';
 import {
@@ -27,6 +28,7 @@ import type {
   RegionalIntelItemEntry,
 } from '../../types/guide';
 import { GaiaWorldIntelSvg } from '../svg/GaiaWorldIntelSvg';
+import { SurveyMeterSvg } from '../svg/SurveyMeterSvg';
 import { AtlasCheckbox } from '../ui/AtlasCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
@@ -166,8 +168,8 @@ const RegionMatrix = memo(function RegionMatrix() {
           </thead>
           <tbody className="divide-y divide-[var(--border-subtle)]">
             {REGION_INTEL_SUMMARIES.map((row) => (
-              <tr key={row.region}>
-                <th scope="row" className="min-w-32 px-3 py-2 font-semibold">
+              <tr key={row.region} data-region={row.region}>
+                <th scope="row" className="min-w-32 border-l-4 border-l-[var(--survey-ribbon,var(--accent-emerald))] px-3 py-2 font-semibold">
                   {row.region}
                   <span className="block font-mono font-normal text-[var(--text-muted)]">{row.unlockChapter}</span>
                 </th>
@@ -239,7 +241,7 @@ const IntelDossier = memo(function IntelDossier({
   }
 });
 
-function TrackedCard({ id, label, heading, checked, onToggle, children, action = 'complete' }: {
+function TrackedCard({ id, label, heading, checked, onToggle, children, action = 'complete', region, survey }: {
   id: string;
   label: string;
   heading: ReactNode;
@@ -247,11 +249,19 @@ function TrackedCard({ id, label, heading, checked, onToggle, children, action =
   onToggle: (id: string) => void;
   children: ReactNode;
   action?: 'complete' | 'seen';
+  region?: string;
+  survey?: 'ocean' | 'gold' | 'violet' | 'crimson';
 }) {
   const handleCheck = useCallback(() => onToggle(id), [id, onToggle]);
 
   return (
-    <article id={id} tabIndex={-1} className="atlas-card flex items-start gap-2 p-3.5">
+    <article
+      id={id}
+      tabIndex={-1}
+      data-region={region}
+      data-survey={survey}
+      className="atlas-card flex items-start gap-2 p-3.5"
+    >
       <AtlasCheckbox checked={checked} onChange={handleCheck} ariaLabel={`Mark ${label} ${action}`} />
       <div className="min-w-0 flex-1 space-y-2">
         <h3 className="font-atlas text-sm font-bold">{heading}</h3>
@@ -280,7 +290,14 @@ const IntelCard = memo(function IntelCard({
     />
   ) : item.title;
   return (
-    <TrackedCard id={item.entry.id} label={item.title} heading={heading} checked={checked} onToggle={toggleChecked}>
+    <TrackedCard
+      id={item.entry.id}
+      label={item.title}
+      heading={heading}
+      checked={checked}
+      onToggle={toggleChecked}
+      region={item.entry.region}
+    >
       <IntelDossier item={item} spoilerSafe={spoilerSafe} />
     </TrackedCard>
   );
@@ -299,8 +316,15 @@ const DateCompanionCard = memo(function DateCompanionCard({
 }) {
   const name = safeTitle(date.companion, date.spoilerSafeName, spoilerSafe);
   return (
-    <TrackedCard id={date.id} label={`Chapter 12 date with ${name}`} action="seen" checked={checked} onToggle={toggleChecked}
-      heading={<SpoilerRevealTitle safeText={date.spoilerSafeName} realText={date.companion} spoilerSafe={spoilerSafe} />}>
+    <TrackedCard
+      id={date.id}
+      label={`Chapter 12 date with ${name}`}
+      action="seen"
+      checked={checked}
+      onToggle={toggleChecked}
+      survey="violet"
+      heading={<SpoilerRevealTitle safeText={date.spoilerSafeName} realText={date.companion} spoilerSafe={spoilerSafe} />}
+    >
       <DateCompanionDossierBody date={date} spoilerSafe={spoilerSafe} />
     </TrackedCard>
   );
@@ -328,6 +352,7 @@ const OddJobCard = memo(function OddJobCard({
       heading={title}
       checked={checked}
       onToggle={toggleChecked}
+      region={job.region}
     >
       <OddJobDossierBody job={job} spoilerSafe={spoilerSafe} />
       <label className="flex w-fit cursor-pointer items-center gap-1 text-xs font-semibold">
@@ -531,14 +556,18 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
 
   return (
     <div className="space-y-5">
-      <header className="atlas-card atlas-crest-rule p-4 sm:p-5">
+      <header data-survey="ocean" className="atlas-card atlas-titleplate p-4 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-2">
-            <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-emerald-strong)]">
-              <span className="atlas-badge-emerald rounded-md px-2 py-0.5">A2</span>
-              <span>Atlas 2 · Regional Cartography, Odd Jobs &amp; Relationships</span>
+            <p className="atlas-panel-label inline-flex flex-wrap items-center gap-2 font-mono text-xs font-medium">
+              <span className="atlas-badge-ocean rounded px-2 py-0.5 font-bold">A2</span>
+              <span>Folio 02 · Regional Cartography, Odd Jobs &amp; Relationships</span>
+              <span className="atlas-stamp atlas-badge-emerald px-2 py-0.5 normal-case tracking-normal">
+                <Radar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Chadley World Intel</span>
+              </span>
             </p>
-            <h1 className="font-atlas text-2xl font-bold tracking-tight sm:text-3xl">World Intel, Jobs &amp; Dates</h1>
+            <h1 className="font-atlas text-2xl font-extrabold tracking-tight sm:text-3xl">World Intel, Jobs &amp; Dates</h1>
             <p className="max-w-3xl text-sm text-[var(--text-secondary)]">
               Track all {worldIntelTotal} World Intel sites across Gaia, complete 36 Odd Jobs, and plan your Chapter 12 dates.
             </p>
@@ -547,25 +576,33 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
             <div className="atlas-inset p-2.5 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-[var(--text-secondary)]">World Intel</span>
-                <span className="font-mono font-bold text-[var(--accent-ocean-strong)]">
+                <span className="font-mono font-medium text-[var(--accent-ocean-strong)]">
                   {worldIntelDone}/{worldIntelTotal}
                 </span>
               </div>
-              <progress value={worldIntelDone} max={worldIntelTotal}
-                aria-label={`World Intel sites completed: ${worldIntelDone} of ${worldIntelTotal}`}
-                className="atlas-progress atlas-progress-ocean mt-1.5 w-full" />
+              <SurveyMeterSvg
+                value={worldIntelDone}
+                max={worldIntelTotal}
+                tone="ocean"
+                ariaLabel={`World Intel sites completed: ${worldIntelDone} of ${worldIntelTotal}`}
+                className="mt-1.5"
+              />
               <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">{intelPct}% · {worldIntelTotal} tracked sites</p>
             </div>
             <div className="atlas-inset p-2.5 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-[var(--text-secondary)]">Odd Jobs</span>
-                <span className="font-mono font-bold text-[var(--accent-emerald-strong)]">
+                <span className="font-mono font-medium text-[var(--accent-emerald-strong)]">
                   {summary.jobsDone}/{summary.jobsTotal}
                 </span>
               </div>
-              <progress value={summary.jobsDone} max={summary.jobsTotal}
-                aria-label={`Odd Jobs completed: ${summary.jobsDone} of ${summary.jobsTotal}`}
-                className="atlas-progress mt-1.5 w-full" />
+              <SurveyMeterSvg
+                value={summary.jobsDone}
+                max={summary.jobsTotal}
+                tone="emerald"
+                ariaLabel={`Odd Jobs completed: ${summary.jobsDone} of ${summary.jobsTotal}`}
+                className="mt-1.5"
+              />
               <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
                 {jobsPct}% · {(summary.jobsDone * 10).toLocaleString()} / 360 Party EXP
               </p>
@@ -850,8 +887,12 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
               <p role="status" className="font-mono text-xs text-[var(--accent-violet-strong)]">
                 {companionDone} of {companionJobs.length} complete
               </p>
-              <progress value={companionDone} max={pillar.oddJobCount} aria-label={`${pillar.companion}’s Odd Jobs completed`}
-                className="atlas-progress atlas-progress-violet w-full" />
+              <SurveyMeterSvg
+                value={companionDone}
+                max={pillar.oddJobCount}
+                tone="violet"
+                ariaLabel={`${pillar.companion}’s Odd Jobs completed`}
+              />
               <ul className="grid gap-2 md:grid-cols-2">
                 {companionJobs.map(({ job, title }) => (
                   <li key={job.id} className="atlas-inset flex items-center gap-2 p-2 text-sm">

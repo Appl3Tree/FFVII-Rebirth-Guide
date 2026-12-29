@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
-import { ArrowRight, Award, Bookmark, Gem, Globe2, ShieldAlert, Skull, Swords } from 'lucide-react';
+import { ArrowRight, Award, Bookmark, Crown, Gem, Globe2, Radar, ShieldAlert, Skull, Swords } from 'lucide-react';
 import { CHAPTER_META, CRITICAL_WATCHPOINTS } from '../../data/chapterMeta';
 import {
   ALL_CACHE_IDS, ALL_CHOCOBO_STOP_IDS, ALL_HARD_CHAPTER_IDS, ALL_JOB_IDS,
@@ -11,6 +11,7 @@ import { parseRouteBookmark } from '../../lib/storage';
 import type { ActiveView, CriticalWatchpoint, GuidePlatform } from '../../types/guide';
 import { ChapterSelectAndHardModeSvg } from '../svg/ChapterSelectAndHardModeSvg';
 import { GaiaCompassSvg } from '../svg/GaiaCompassSvg';
+import { SurveyMeterSvg, type SurveyMeterTone } from '../svg/SurveyMeterSvg';
 import { AtlasCheckbox } from '../ui/AtlasCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
@@ -24,11 +25,11 @@ const PLATFORMS = [
 ] as const satisfies readonly { id: GuidePlatform; label: string }[];
 
 const QUICK_LAUNCH = [
-  { view: 'world', label: 'World Intel', Icon: Globe2, accent: 'text-[var(--accent-ocean-strong)]' },
-  { view: 'trove', label: 'Trove & VR', Icon: Gem, accent: 'text-[var(--accent-gold-strong)]' },
-  { view: 'bestiary', label: 'Bestiary', Icon: Skull, accent: 'text-[var(--accent-crimson-strong)]' },
-  { view: 'arsenal', label: 'Arsenal', Icon: Swords, accent: 'text-[var(--accent-violet-strong)]' },
-  { view: 'trophies', label: 'Trophies & Editions', Icon: Award, accent: 'text-[var(--accent-emerald-strong)]' },
+  { view: 'world', label: 'World Intel', code: 'A2', survey: 'ocean', Icon: Globe2 },
+  { view: 'trove', label: 'Trove & VR', code: 'A3', survey: 'gold', Icon: Gem },
+  { view: 'bestiary', label: 'Bestiary', code: 'A4', survey: 'crimson', Icon: Skull },
+  { view: 'arsenal', label: 'Arsenal', code: 'A5', survey: 'violet', Icon: Swords },
+  { view: 'trophies', label: 'Trophies & Editions', code: 'A6', survey: 'emerald', Icon: Award },
 ] as const;
 
 const WATCHPOINT_SEVERITY = {
@@ -41,37 +42,48 @@ function ProgressMeter({
   label,
   done,
   total,
-  accent,
+  tone = 'emerald',
   percent,
 }: {
   label: string;
   done: number;
   total: number;
-  accent?: string;
+  tone?: SurveyMeterTone;
   percent?: number;
 }) {
   return (
     <div className="space-y-1.5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-2">
         <span className="text-sm font-medium text-[var(--text-primary)]">{label}</span>
-        <span className="font-mono text-xs font-bold tabular-nums text-[var(--text-secondary)]">
+        <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
           {done} / {total}{percent !== undefined && ` (${percent}%)`}
         </span>
       </div>
-      <progress
-        className={`atlas-progress w-full ${accent ?? ''}`}
+      <SurveyMeterSvg
         value={done}
         max={total}
-        aria-label={label}
-        aria-valuetext={`${done} of ${total} milestones`}
+        tone={tone}
+        ariaLabel={label}
+        ariaValueText={`${done} of ${total} milestones`}
       />
     </div>
   );
 }
 
-function ProgressCard({ title, children }: { title: string; children: ReactNode }) {
+function ProgressCard({
+  title,
+  survey,
+  children,
+}: {
+  title: string;
+  survey?: SurveyMeterTone;
+  children: ReactNode;
+}) {
   return (
-    <div className="atlas-card space-y-3 p-4">
+    <div
+      data-survey={survey && survey !== 'emerald' ? survey : undefined}
+      className="atlas-card space-y-3 p-4"
+    >
       <h3 className="font-atlas font-bold text-[var(--text-primary)]">{title}</h3>
       {children}
     </div>
@@ -97,21 +109,69 @@ export function ExpeditionHubView({
 
   return (
     <div className="space-y-6">
-      <header className="atlas-card atlas-crest-rule p-5 sm:p-6">
-        <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-emerald-strong)]">
-          <span className="atlas-badge-emerald rounded-md px-2 py-0.5">A0</span>
-          <span>Atlas 0 · Gaia Expedition Command Center</span>
-        </p>
-        <h1 className="mt-2 flex items-center gap-3 font-atlas text-2xl font-bold tracking-tight sm:text-4xl">
-          <GaiaCompassSvg size={44} className="shrink-0" />
-          <span>Gaia Expedition Atlas</span>
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
-          Your Final Fantasy VII Rebirth guide from Nibelheim to the postgame. Follow the story,
-          keep track of what you find, and plan your next trip across Gaia.
-        </p>
-        <div className="mt-4 space-y-2.5 border-t border-[var(--border-subtle)] pt-4">
-          <p id="hub-platform-label" className="font-atlas text-sm font-bold">Choose your platform</p>
+      <header className="atlas-card atlas-titleplate overflow-hidden">
+        <div className="grid sm:grid-cols-[minmax(0,1fr)_240px] xl:grid-cols-[minmax(0,1fr)_280px]">
+          <div className="p-5 sm:p-6">
+            <p className="atlas-panel-label inline-flex items-center gap-2 font-mono text-xs font-medium">
+              <span className="atlas-badge-emerald rounded px-2 py-0.5 font-bold">A0</span>
+              <span>Folio 00 · Gaia Planetology &amp; World Intel Survey</span>
+            </p>
+            <h1 className="mt-2 font-atlas text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl">
+              Gaia Expedition Atlas
+            </h1>
+            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+              Your Final Fantasy VII Rebirth survey from Nibelheim to the postgame. Chart all six
+              open-world regions and the Meridian Ocean, track Chadley World Intel, and log every
+              trophy and Play Log milestone.
+            </p>
+
+            {/* Stamped Expedition Emblems */}
+            <div className="mt-4 flex flex-wrap gap-2 font-mono text-[11px] font-medium">
+              <span className="atlas-stamp atlas-badge-ocean px-2.5 py-1">
+                <Radar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>World Intel {summary.worldIntelDone}/{summary.worldIntelTotal}</span>
+              </span>
+              <span className="atlas-stamp atlas-badge-crimson px-2.5 py-1">
+                <Crown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Queen&apos;s Blood #{String(summary.qbCardsDone).padStart(3, '0')}/145</span>
+              </span>
+              <span className="atlas-stamp atlas-badge-gold px-2.5 py-1">
+                <Gem className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Johnny&apos;s Trove {summary.troveDone}/{summary.troveTotal}</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Right Cartographic Compass & Topographic Survey Plate */}
+          <div className="atlas-hero-chart flex items-center justify-between gap-4 px-5 py-4 text-left sm:flex-col sm:justify-between sm:p-5 sm:text-center">
+            <GaiaCompassSvg size={72} className="shrink-0 sm:hidden" />
+            <p className="atlas-chart-caption hidden w-full py-1 font-mono text-[10px] font-medium uppercase tracking-widest sm:block">
+              6 Regions · Meridian Ocean
+            </p>
+            <GaiaCompassSvg size={92} className="my-1 hidden shrink-0 sm:block" />
+            <div className="min-w-0 flex-1 space-y-1 sm:w-full sm:flex-none">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-widest text-[var(--accent-emerald-strong)] sm:hidden">
+                6 Regions · Meridian Ocean
+              </p>
+              <p className="font-mono text-xs font-medium text-[var(--text-primary)]">
+                Survey {summary.overallPercent}% Charted
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                Ch. 1–14 · Party Lv. 10 · 3,125 EXP
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p id="hub-platform-label" className="font-atlas text-sm font-bold">Choose your platform</p>
+            <p role="status" className="font-mono text-xs text-[var(--text-secondary)]">
+              {summary.hasSystemAchievements
+                ? `${summary.platformAchTotal} ${achievementLabel} · ${summary.overallTotal} guide milestones`
+                : `Switch 2 · ${summary.overallTotal} guide milestones, no system achievements`}
+            </p>
+          </div>
           <div role="group" aria-labelledby="hub-platform-label" className="flex flex-wrap gap-2">
             {PLATFORMS.map(({ id, label }) => (
               <button
@@ -125,22 +185,17 @@ export function ExpeditionHubView({
               </button>
             ))}
           </div>
-          <p role="status" className="text-sm text-[var(--text-secondary)]">
-            {summary.hasSystemAchievements
-              ? `${summary.platformAchTotal} ${achievementLabel} · ${summary.overallTotal} guide milestones`
-              : `Switch 2 · ${summary.overallTotal} guide milestones, no system achievements`}
-          </p>
         </div>
       </header>
 
-      <section aria-labelledby="hub-route-heading" className="atlas-card space-y-3 p-4 sm:p-5">
+      <section aria-labelledby="hub-route-heading" data-survey="gold" className="atlas-card space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 id="hub-route-heading" className="flex items-center gap-2 font-atlas text-lg font-bold">
               <Bookmark className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
               Resume Your Route
             </h2>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
               {bookmarkedOrder !== undefined
                 ? `Bookmark: Ch. ${resumeChapter} · Step ${bookmarkedOrder}`
                 : `Ch. ${resumeChapter} · No bookmarked step`}
@@ -155,23 +210,34 @@ export function ExpeditionHubView({
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
-        <nav aria-label="Quick launch" className="flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-3">
-          {QUICK_LAUNCH.map(({ view, label, Icon, accent }) => (
+        <nav
+          aria-label="Quick launch"
+          className="grid gap-2 border-t border-[var(--border-subtle)] pt-3 sm:grid-cols-2 lg:grid-cols-5"
+        >
+          {QUICK_LAUNCH.map(({ view, label, code, survey, Icon }) => (
             <button
               key={view}
               type="button"
+              data-survey={survey}
               onClick={() => onNavigateView(view)}
-              className="atlas-btn-ghost atlas-touch inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold"
+              className="atlas-field-link atlas-btn-ghost atlas-ribbon-btn atlas-touch flex items-center gap-2.5 px-3 py-2 text-left text-xs font-bold"
             >
-              <Icon className={`h-4 w-4 shrink-0 ${accent}`} aria-hidden="true" />
-              {label}
+              <span className="atlas-emblem" aria-hidden="true">
+                <Icon className="h-4 w-4" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-mono text-[10px] font-medium text-[var(--text-muted)]">
+                  {code}
+                </span>
+                <span className="block truncate text-[var(--text-primary)]">{label}</span>
+              </span>
             </button>
           ))}
         </nav>
       </section>
 
       <section aria-labelledby="hub-progress-heading" className="space-y-3">
-        <h2 id="hub-progress-heading" className="font-atlas text-xl font-bold">Expedition Progress</h2>
+        <h2 id="hub-progress-heading" className="font-atlas text-xl font-extrabold tracking-tight">Expedition Progress</h2>
         <div className="atlas-callout-emerald space-y-2 p-4">
           <ProgressMeter
             label="Guide Checklist"
@@ -184,54 +250,54 @@ export function ExpeditionHubView({
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          <ProgressCard title="Story, Jobs & Dates">
+          <ProgressCard title="Story, Jobs & Dates" survey="emerald">
             <ProgressMeter label="Story Steps" done={summary.stepsDone} total={summary.stepsTotal} />
-            <ProgressMeter label="Odd Jobs" done={summary.jobsDone} total={summary.jobsTotal} accent="atlas-progress-ocean" />
-            <ProgressMeter label="Ch. 12 Dates" done={summary.datesDone} total={summary.datesTotal} accent="atlas-progress-violet" />
+            <ProgressMeter label="Odd Jobs" done={summary.jobsDone} total={summary.jobsTotal} tone="ocean" />
+            <ProgressMeter label="Ch. 12 Dates" done={summary.datesDone} total={summary.datesTotal} tone="violet" />
           </ProgressCard>
-          <ProgressCard title="World Intel">
-            <ProgressMeter label="World Intel" done={summary.worldIntelDone} total={summary.worldIntelTotal} accent="atlas-progress-ocean" />
-            <ProgressMeter label="Regional Sites" done={summary.regionalIntelDone} total={summary.regionalIntelTotal} accent="atlas-progress-ocean" />
-            <ProgressMeter label="Protorelics" done={summary.protoDone} total={summary.protoTotal} accent="atlas-progress-ocean" />
-            <ProgressMeter label="Excavations" done={summary.excDone} total={summary.excTotal} accent="atlas-progress-ocean" />
-            <ProgressMeter label="Moogle Emporiums" done={summary.moogleDone} total={summary.moogleTotal} accent="atlas-progress-ocean" />
-            <ProgressMeter label="Classified Intel" done={summary.classifiedDone} total={summary.classifiedTotal} accent="atlas-progress-ocean" />
+          <ProgressCard title="World Intel" survey="ocean">
+            <ProgressMeter label="World Intel" done={summary.worldIntelDone} total={summary.worldIntelTotal} tone="ocean" />
+            <ProgressMeter label="Regional Sites" done={summary.regionalIntelDone} total={summary.regionalIntelTotal} tone="ocean" />
+            <ProgressMeter label="Protorelics" done={summary.protoDone} total={summary.protoTotal} tone="ocean" />
+            <ProgressMeter label="Excavations" done={summary.excDone} total={summary.excTotal} tone="ocean" />
+            <ProgressMeter label="Moogle Emporiums" done={summary.moogleDone} total={summary.moogleTotal} tone="ocean" />
+            <ProgressMeter label="Classified Intel" done={summary.classifiedDone} total={summary.classifiedTotal} tone="ocean" />
           </ProgressCard>
-          <ProgressCard title="Trove, Piano & Cards">
-            <ProgressMeter label="Johnny's Treasure Trove" done={summary.troveDone} total={summary.troveTotal} accent="atlas-progress-gold" />
-            <ProgressMeter label="Piano Sheets" done={summary.pianoDone} total={summary.pianoTotal} accent="atlas-progress-gold" />
-            <ProgressMeter label="Queen's Blood Cards" done={summary.qbCardsDone} total={summary.qbCardsTotal} accent="atlas-progress-crimson" />
+          <ProgressCard title="Trove, Piano & Cards" survey="gold">
+            <ProgressMeter label="Johnny's Treasure Trove" done={summary.troveDone} total={summary.troveTotal} tone="gold" />
+            <ProgressMeter label="Piano Sheets" done={summary.pianoDone} total={summary.pianoTotal} tone="gold" />
+            <ProgressMeter label="Queen's Blood Cards" done={summary.qbCardsDone} total={summary.qbCardsTotal} tone="crimson" />
           </ProgressCard>
-          <ProgressCard title="Weapon Mastery">
-            <ProgressMeter label="Weapon Manuscripts" done={summary.manuscriptsDone} total={summary.manuscriptsTotal} accent="atlas-progress-violet" />
+          <ProgressCard title="Weapon Mastery" survey="violet">
+            <ProgressMeter label="Weapon Manuscripts" done={summary.manuscriptsDone} total={summary.manuscriptsTotal} tone="violet" />
             <p className="text-xs text-[var(--text-secondary)]">
               At Lv. 70, all 16 Manuscripts per character bring them to 440 SP and Weapon Lv. 9.
             </p>
-            <ProgressMeter label="Weapons" done={summary.weaponsDone} total={summary.weaponsTotal} accent="atlas-progress-violet" />
+            <ProgressMeter label="Weapons" done={summary.weaponsDone} total={summary.weaponsTotal} tone="violet" />
           </ProgressCard>
-          <ProgressCard title="Combat Simulators & Arenas">
-            <ProgressMeter label="Chadley VR" done={summary.vrDone} total={summary.vrTotal} accent="atlas-progress-crimson" />
-            <ProgressMeter label="Shinra Manor VR" done={summary.shinraSimDone} total={summary.shinraSimTotal} accent="atlas-progress-crimson" />
-            <ProgressMeter label="Musclehead Colosseum" done={summary.colosseumDone} total={summary.colosseumTotal} accent="atlas-progress-crimson" />
-            <ProgressMeter label="Beast Battleground" done={summary.beastBgDone} total={summary.beastBgTotal} accent="atlas-progress-crimson" />
+          <ProgressCard title="Combat Simulators & Arenas" survey="crimson">
+            <ProgressMeter label="Chadley VR" done={summary.vrDone} total={summary.vrTotal} tone="crimson" />
+            <ProgressMeter label="Shinra Manor VR" done={summary.shinraSimDone} total={summary.shinraSimTotal} tone="crimson" />
+            <ProgressMeter label="Musclehead Colosseum" done={summary.colosseumDone} total={summary.colosseumTotal} tone="crimson" />
+            <ProgressMeter label="Beast Battleground" done={summary.beastBgDone} total={summary.beastBgTotal} tone="crimson" />
           </ProgressCard>
-          <ProgressCard title="Play Log Checklists">
+          <ProgressCard title="Play Log Checklists" survey="gold">
             <ProgressMeter label="Chocobo Stops" done={summary.chocoboStopsDone} total={ALL_CHOCOBO_STOP_IDS.length} />
-            <ProgressMeter label="Treasure Caches" done={summary.cachesDone} total={ALL_CACHE_IDS.length} accent="atlas-progress-gold" />
-            <ProgressMeter label="Gold-Star Odd Jobs" done={summary.perfectJobsDone} total={ALL_JOB_IDS.length} accent="atlas-progress-gold" />
-            <ProgressMeter label="Hard Mode Chapter Clears" done={summary.hardChaptersDone} total={ALL_HARD_CHAPTER_IDS.length} accent="atlas-progress-crimson" />
+            <ProgressMeter label="Treasure Caches" done={summary.cachesDone} total={ALL_CACHE_IDS.length} tone="gold" />
+            <ProgressMeter label="Gold-Star Odd Jobs" done={summary.perfectJobsDone} total={ALL_JOB_IDS.length} tone="gold" />
+            <ProgressMeter label="Hard Mode Chapter Clears" done={summary.hardChaptersDone} total={ALL_HARD_CHAPTER_IDS.length} tone="crimson" />
           </ProgressCard>
-          <ProgressCard title="Enemy Intel & Platform Awards">
-            <ProgressMeter label="Enemy Intel Assessed" done={summary.bestiaryDone} total={summary.bestiaryTotal} accent="atlas-progress-crimson" />
+          <ProgressCard title="Enemy Intel & Platform Awards" survey="crimson">
+            <ProgressMeter label="Enemy Intel Assessed" done={summary.bestiaryDone} total={summary.bestiaryTotal} tone="crimson" />
             {summary.hasSystemAchievements ? (
               <ProgressMeter
                 label={`Platform ${achievementLabel}`}
                 done={summary.platformAchDone}
                 total={summary.platformAchTotal}
-                accent="atlas-progress-gold"
+                tone="gold"
               />
             ) : (
-              <p className="atlas-badge-emerald inline-block rounded-md px-2.5 py-1 text-xs font-bold">
+              <p className="atlas-badge-emerald inline-block rounded px-2.5 py-1 font-mono text-xs font-medium">
                 Switch 2 · No system achievements
               </p>
             )}
@@ -239,7 +305,7 @@ export function ExpeditionHubView({
         </div>
       </section>
 
-      <section aria-labelledby="hub-watchpoints-heading" className="atlas-card space-y-3 p-4 sm:p-5">
+      <section aria-labelledby="hub-watchpoints-heading" data-survey="crimson" className="atlas-card space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="hub-watchpoints-heading" className="flex items-center gap-2 font-atlas text-xl font-bold">
             <ShieldAlert className="h-5 w-5 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
@@ -291,13 +357,17 @@ export function ExpeditionHubView({
       </section>
 
       <section aria-labelledby="hub-chapters-heading" className="space-y-3">
-        <h2 id="hub-chapters-heading" className="font-atlas text-xl font-bold">Gaia Expedition Chapters</h2>
+        <h2 id="hub-chapters-heading" className="font-atlas text-xl font-extrabold tracking-tight">Gaia Expedition Chapters</h2>
         <div className="grid gap-3 md:grid-cols-2">
           {CHAPTER_META.map((chapter) => (
-            <article key={chapter.chapter} className="atlas-card flex flex-col gap-2.5 p-4">
+            <article
+              key={chapter.chapter}
+              data-region={chapter.region}
+              className="atlas-card flex flex-col gap-2.5 p-4"
+            >
               <div className="flex flex-wrap gap-1.5 text-xs">
-                <span className="atlas-badge-emerald rounded px-2 py-0.5 font-mono font-bold">{chapter.displayNumber}</span>
-                <span className="atlas-badge-ocean rounded px-2 py-0.5 font-semibold">{chapter.region}</span>
+                <span className="atlas-badge-emerald rounded px-2 py-0.5 font-mono font-medium">{chapter.displayNumber}</span>
+                <span className="atlas-region-mark px-2 py-0.5 font-mono text-[11px] font-medium">{chapter.region}</span>
                 {chapter.chapter === activeChapter && (
                   <span className="atlas-badge-gold rounded px-2 py-0.5 font-semibold">Current Chapter</span>
                 )}

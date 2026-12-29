@@ -108,7 +108,7 @@ export function ScratchpadBox({
   };
 
   return (
-    <section className="atlas-card border-l-[3px] border-l-[var(--accent-emerald)] p-3.5 sm:p-4">
+    <section className="atlas-card atlas-scratchpad p-3.5 sm:p-4">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <label
           htmlFor={textareaId}

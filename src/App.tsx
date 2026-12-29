@@ -31,6 +31,7 @@ import { CHAPTER_META } from './data/chapterMeta';
 import { getProgressSummary } from './data/progressIds';
 import { useGuideProgress } from './hooks/useGuideProgress';
 import { GaiaCompassSvg } from './components/svg/GaiaCompassSvg';
+import { SurveyMeterSvg } from './components/svg/SurveyMeterSvg';
 import { ModalShell } from './components/ui/ModalShell';
 import { lockBodyScroll } from './components/ui/scrollLock';
 import { ModalErrorBoundary, ViewBoundary } from './components/ui/ViewBoundary';
@@ -401,7 +402,7 @@ export function App() {
         target.focus();
       } else {
         const activeTabEl = document.querySelector<HTMLElement>(
-          '.atlas-nav-pill[aria-current="page"]',
+          '.atlas-index-tab[aria-current="page"]',
         );
         if (activeTabEl && activeTabEl.getClientRects().length > 0) {
           activeTabEl.focus();
@@ -565,11 +566,11 @@ export function App() {
   const SyncConflictModal = lazyModals.conflict;
 
   return (
-    <div className="min-h-screen bg-[var(--bg-ground)] text-[var(--text-primary)]">
+    <div className="atlas-canvas min-h-screen text-[var(--text-primary)]">
       <a
         href="#atlas-main-content"
         inert={effectiveOverlay !== 'none'}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-lg focus:bg-[var(--accent-emerald)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[var(--accent-emerald-ink)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded focus:bg-[var(--primary-fill)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[var(--accent-emerald-ink)]"
       >
         Skip to main content
       </a>
@@ -577,17 +578,17 @@ export function App() {
       {/* <lg Compact Mobile/Tablet Expedition Top Bar */}
       <header
         inert={effectiveOverlay !== 'none'}
-        className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-atlas)] lg:hidden"
+        className="atlas-masthead sticky top-0 z-40 lg:hidden"
       >
-        <div className="flex h-[56px] items-center justify-between gap-2 px-3 sm:px-5">
-          <div className="min-w-0 font-atlas text-base font-bold tracking-tight text-[var(--text-primary)]">
+        <div className="flex h-[56px] items-center justify-between gap-1.5 px-3 sm:px-5">
+          <div className="min-w-0 font-atlas text-sm font-extrabold tracking-tight text-[var(--text-primary)] sm:text-base">
             <button
               type="button"
               onClick={() => navigateTo('hub')}
-              className="atlas-touch inline-flex max-w-full items-center gap-2 text-left"
+              className="atlas-touch inline-flex max-w-full items-center gap-1.5 text-left sm:gap-2"
             >
-              <GaiaCompassSvg size={30} className="shrink-0" />
-              <span className="truncate">FFVII Rebirth Atlas</span>
+              <GaiaCompassSvg size={28} className="shrink-0" />
+              <span className="truncate">FFVII Rebirth</span>
             </button>
           </div>
 
@@ -608,8 +609,8 @@ export function App() {
               onClick={() => setTheme(isDark ? 'light' : 'dark')}
               aria-label={
                 isDark
-                  ? 'Switch to Gaia Cartography Light theme'
-                  : 'Switch to Lifestream Canopy Dark theme'
+                  ? 'Switch to Grasslands Cartographic Parchment light theme'
+                  : 'Switch to Cosmo Starlit Planetology Atlas dark theme'
               }
               className="atlas-btn-ghost atlas-touch inline-flex h-11 w-11 items-center justify-center"
             >
@@ -629,7 +630,7 @@ export function App() {
                 effectiveOverlay === 'drawer' ? 'atlas-expedition-drawer' : undefined
               }
               aria-haspopup="dialog"
-              className="atlas-btn-primary atlas-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs"
+              className="atlas-btn-primary atlas-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs sm:px-3"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
               <span>Atlas</span>
@@ -637,8 +638,14 @@ export function App() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 sm:px-5">
-          <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 sm:px-5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <a
+              href="https://appl3tree.github.io/FF-Guides/"
+              className="atlas-hub-link inline-flex min-h-11 px-2.5 font-mono text-xs font-bold"
+            >
+              ← All Guides
+            </a>
             <button
               type="button"
               aria-label="Spoiler-Safe mode"
@@ -653,13 +660,16 @@ export function App() {
               ) : (
                 <Eye className="h-3.5 w-3.5" aria-hidden="true" />
               )}
-              <span aria-hidden="true">Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
+              <span aria-hidden="true">
+                <span className="sm:hidden">Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
+                <span className="hidden sm:inline">Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
+              </span>
             </button>
             <button
               type="button"
               onClick={() => openOverlay('auth')}
               aria-label={getSyncAriaLabel(syncStatus, Boolean(user))}
-              className="atlas-btn-ghost atlas-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
+              className="atlas-btn-ghost atlas-touch inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
             >
               <Cloud
                 className={`h-3.5 w-3.5 ${getSyncIconClass(syncStatus, Boolean(user))}`}
@@ -673,13 +683,13 @@ export function App() {
               type="button"
               onClick={() => openOverlay('backup')}
               aria-label="Backup & Restore Progress"
-              className="atlas-btn-ghost atlas-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
+              className="atlas-btn-ghost atlas-touch inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
             >
               <Archive className="h-3.5 w-3.5 text-[var(--accent-gold-strong)]" aria-hidden="true" />
               <span className="hidden sm:inline">Backup</span>
             </button>
           </div>
-          <span className="font-mono text-xs font-bold text-[var(--text-secondary)]">
+          <span className="font-mono text-[11px] font-medium text-[var(--text-secondary)] sm:text-xs">
             {summary.troveDone}/{summary.troveTotal} Trove · {summary.overallPercent}%
           </span>
         </div>
@@ -689,39 +699,45 @@ export function App() {
       <div inert={effectiveOverlay !== 'none'} className="mx-auto flex max-w-[1440px] items-start">
         <aside
           aria-label="Gaia Expedition Atlas Sidebar"
-          className="sticky top-0 hidden h-screen w-[280px] shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-atlas)] lg:flex"
+          className="atlas-spine sticky top-0 hidden h-screen w-[280px] shrink-0 flex-col lg:flex"
         >
-          {/* Compass Brand Crest */}
-          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-4">
+          {/* Persistent Hub Back-Link + Compass Brand Crest */}
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 pb-3.5 pt-3">
+            <a
+              href="https://appl3tree.github.io/FF-Guides/"
+              className="atlas-hub-link mb-2.5 flex min-h-11 w-full px-3 font-mono text-xs font-bold tracking-wide"
+            >
+              ← All Guides
+            </a>
+
             <button
               type="button"
               onClick={() => navigateTo('hub')}
               className="atlas-touch flex w-full items-center gap-3 text-left"
             >
-              <GaiaCompassSvg size={38} className="shrink-0" />
+              <GaiaCompassSvg size={40} className="shrink-0" />
               <div className="min-w-0">
-                <p className="font-atlas text-base font-bold leading-tight tracking-tight text-[var(--text-primary)]">
+                <p className="font-atlas text-base font-extrabold leading-tight tracking-tight text-[var(--text-primary)]">
                   FFVII Rebirth
                 </p>
-                <p className="font-mono text-[11px] font-semibold text-[var(--accent-emerald-strong)]">
+                <p className="font-mono text-[11px] font-medium text-[var(--accent-emerald-strong)]">
                   Gaia Expedition Atlas
                 </p>
               </div>
             </button>
 
-            {/* Live Guide Checklist & Trove Progress */}
-            <div className="mt-3 space-y-1.5">
-              <div className="flex items-center justify-between font-mono text-[11px] font-bold">
-                <span className="text-[var(--text-secondary)]">Guide Checklist</span>
+            {/* Live Guide Checklist & Trove Survey Scale */}
+            <div className="mt-3 space-y-1.5 border-t border-[var(--border-subtle)] pt-2.5">
+              <div className="flex items-center justify-between font-mono text-[11px] font-medium">
+                <span className="text-[var(--text-secondary)]">Survey Log</span>
                 <span className="text-[var(--accent-emerald-strong)]">
                   {summary.overallPercent}% ({summary.overallDone}/{summary.overallTotal})
                 </span>
               </div>
-              <progress
-                className="atlas-progress w-full"
+              <SurveyMeterSvg
                 value={summary.overallDone}
                 max={summary.overallTotal}
-                aria-label="Overall guide checklist progress"
+                ariaLabel="Overall guide checklist progress"
               />
               <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
                 <span>Trove {summary.troveDone}/88</span>
@@ -743,9 +759,9 @@ export function App() {
                     type="button"
                     aria-current={current ? 'page' : undefined}
                     onClick={() => navigateTo(tab.id)}
-                    className="atlas-nav-pill atlas-touch flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs font-bold"
+                    className="atlas-index-tab atlas-touch flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs font-bold"
                   >
-                    <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                    <span className="font-mono text-[10px] font-medium text-[var(--text-muted)]">
                       {tab.code}
                     </span>
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -756,7 +772,7 @@ export function App() {
             </nav>
 
             <div className="border-t border-[var(--border-subtle)] pt-3.5">
-              <p className="mb-2 px-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-ocean-strong)]">
+              <p className="mb-2 px-1 font-mono text-[10px] font-medium uppercase tracking-widest text-[var(--accent-ocean-strong)]">
                 Chapter Field Index (1–14)
               </p>
               <div className="grid grid-cols-2 gap-1.5">
@@ -767,13 +783,14 @@ export function App() {
                     <button
                       key={ch.chapter}
                       type="button"
+                      data-region={ch.region}
                       aria-current={isCurrent ? 'true' : undefined}
                       onClick={() => navigateTo('walkthrough', ch.chapter)}
                       className={`atlas-touch flex flex-col items-start justify-center px-2.5 py-1.5 text-left text-xs ${
                         isCurrent ? 'atlas-btn-active' : 'atlas-btn-ghost'
-                      }`}
+                      } atlas-ribbon-btn`}
                     >
-                      <span className="font-mono font-bold text-[var(--text-primary)]">
+                      <span className="font-mono font-medium text-[var(--text-primary)]">
                         {ch.displayNumber}
                       </span>
                       <span className="w-full truncate font-mono text-[10px] text-[var(--text-muted)]">
@@ -840,10 +857,14 @@ export function App() {
                 onClick={() => setTheme(isDark ? 'light' : 'dark')}
                 aria-label={
                   isDark
-                    ? 'Switch to Gaia Cartography Light theme'
-                    : 'Switch to Lifestream Canopy Dark theme'
+                    ? 'Switch to Grasslands Cartographic Parchment light theme'
+                    : 'Switch to Cosmo Starlit Planetology Atlas dark theme'
                 }
-                title={isDark ? 'Gaia Cartography (Light)' : 'Lifestream Canopy (Dark)'}
+                title={
+                  isDark
+                    ? 'Grasslands Sunlit Parchment (Light)'
+                    : 'Cosmo Starlit Planetology Atlas (Dark)'
+                }
                 className="atlas-btn-ghost atlas-touch inline-flex flex-col items-center justify-center gap-0.5 px-1.5 py-1.5 text-[10px] font-bold"
               >
                 {isDark ? (
@@ -851,7 +872,7 @@ export function App() {
                 ) : (
                   <Moon className="h-4 w-4 text-[var(--accent-emerald-strong)]" aria-hidden="true" />
                 )}
-                <span>{isDark ? 'Light' : 'Dark'}</span>
+                <span>{isDark ? 'Parchment' : 'Cosmo'}</span>
               </button>
             </div>
           </div>
@@ -859,14 +880,14 @@ export function App() {
 
         {/* Right Expedition Canvas */}
         <div className="min-w-0 flex-1">
-          {/* Desktop lg+ Slim Floating Search & Telemetry Strip */}
-          <div className="sticky top-0 z-30 hidden h-[56px] items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-atlas)] px-6 lg:flex">
+          {/* Desktop lg+ Slim Floating Search & Telemetry Masthead */}
+          <div className="atlas-masthead sticky top-0 z-30 hidden h-[58px] items-center justify-between gap-3 px-6 lg:flex">
             <button
               type="button"
               onClick={() => openOverlay('search')}
               aria-label="Search Gaia Expedition Atlas…"
               aria-keyshortcuts="Control+K Meta+K"
-              className="atlas-control atlas-touch flex w-full max-w-md items-center justify-between gap-3 px-3.5 text-left text-xs text-[var(--text-muted)] hover:border-[var(--accent-emerald)]"
+              className="atlas-control atlas-touch flex w-full max-w-md items-center justify-between gap-3 px-3.5 text-left text-xs text-[var(--text-muted)] hover:border-[var(--border-emerald)]"
             >
               <span className="inline-flex items-center gap-2 truncate">
                 <Search
@@ -884,13 +905,13 @@ export function App() {
             </button>
 
             <div className="flex shrink-0 items-center gap-2 font-mono text-xs">
-              <span className="atlas-badge-gold rounded-full px-2.5 py-1 font-bold">
+              <span className="atlas-stamp atlas-badge-gold px-2.5 py-1 font-medium">
                 Trove {summary.troveDone}/{summary.troveTotal}
               </span>
-              <span className="atlas-badge-ocean rounded-full px-2.5 py-1 font-bold">
+              <span className="atlas-stamp atlas-badge-ocean px-2.5 py-1 font-medium">
                 Jobs {summary.jobsDone}/{summary.jobsTotal}
               </span>
-              <span className="atlas-badge-violet rounded-full px-2.5 py-1 font-bold">
+              <span className="atlas-stamp atlas-badge-violet px-2.5 py-1 font-medium">
                 Books {summary.manuscriptsDone}/{summary.manuscriptsTotal}
               </span>
             </div>
@@ -1032,6 +1053,13 @@ export function App() {
             </div>
 
             <div className="flex-1 space-y-5 overflow-y-auto p-4">
+              <a
+                href="https://appl3tree.github.io/FF-Guides/"
+                className="atlas-hub-link flex min-h-11 w-full px-3 font-mono text-xs font-bold tracking-wide"
+              >
+                ← All Guides
+              </a>
+
               <nav aria-label="Primary Atlas sections" className="space-y-1.5">
                 {ATLAS_TABS.map((tab) => {
                   const Icon = tab.icon;
@@ -1072,6 +1100,7 @@ export function App() {
                       <button
                         key={ch.chapter}
                         type="button"
+                        data-region={ch.region}
                         aria-current={isCurrent ? 'true' : undefined}
                         onClick={() => {
                           closeOverlay({ skipFocusRestore: true });
@@ -1080,7 +1109,7 @@ export function App() {
                         }}
                         className={`atlas-touch flex flex-col items-start justify-center px-2.5 py-2 text-left text-xs ${
                           isCurrent ? 'atlas-btn-active' : 'atlas-btn-ghost'
-                        }`}
+                        } atlas-ribbon-btn`}
                       >
                         <span className="font-mono font-bold text-[var(--text-primary)]">
                           {ch.displayNumber}

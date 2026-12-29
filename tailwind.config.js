@@ -5,9 +5,13 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        atlas: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        atlas: ['Syne', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
+      borderRadius: {
+        md: '3px',
+        lg: '4px',
       },
     },
   },

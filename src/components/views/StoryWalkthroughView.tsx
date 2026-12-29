@@ -564,7 +564,7 @@ const StepCard = memo(function StepCard({
   const sites = SITES_BY_STEP.get(step.id);
   const pickupCount = (step.refMateriaIds?.length ?? 0) + (step.refArmorIds?.length ?? 0) + (step.refAccessoryIds?.length ?? 0);
   return (
-    <article id={step.id} tabIndex={-1} className="atlas-card space-y-4 p-4 sm:p-5">
+    <article id={step.id} tabIndex={-1} data-region={step.region} className="atlas-card space-y-4 p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex min-w-0 flex-1 items-start gap-2">
           <AtlasCheckbox
@@ -574,8 +574,8 @@ const StepCard = memo(function StepCard({
           />
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap gap-1.5 text-xs">
-              <span className="atlas-badge-emerald rounded px-2 py-0.5 font-mono font-bold">Step {step.order}</span>
-              <span className="atlas-badge-ocean rounded px-2 py-0.5">{step.region}</span>
+              <span className="atlas-badge-emerald rounded px-2 py-0.5 font-mono font-medium">Step {step.order}</span>
+              <span className="atlas-region-mark px-2 py-0.5 font-mono text-[11px] font-medium">{step.region}</span>
               {step.scopes.map((scope) => (
                 <span key={scope} className="atlas-badge-muted rounded px-2 py-0.5">{SCOPE_LABELS.get(scope)}</span>
               ))}
@@ -798,12 +798,12 @@ export function StoryWalkthroughView({
 
   return (
     <div className="space-y-4">
-      <header className="atlas-card atlas-crest-rule space-y-3 p-5 sm:p-6">
-        <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-emerald-strong)]">
-          <span className="atlas-badge-emerald rounded-md px-2 py-0.5">A1</span>
-          <span>Atlas 1 · Chapters 1–14 &amp; Postgame Route</span>
+      <header data-region={meta.region} className="atlas-card atlas-titleplate space-y-3 p-5 sm:p-6">
+        <p className="atlas-panel-label inline-flex items-center gap-2 font-mono text-xs font-medium">
+          <span className="atlas-badge-emerald rounded px-2 py-0.5 font-bold">A1</span>
+          <span>Folio 01 · Chapters 1–14 &amp; Postgame Route</span>
         </p>
-        <h1 id={HEADING_ID} tabIndex={-1} className="font-atlas text-2xl font-bold tracking-tight sm:text-3xl">
+        <h1 id={HEADING_ID} tabIndex={-1} className="font-atlas text-2xl font-extrabold tracking-tight sm:text-3xl">
           <SpoilerRevealTitle
             key={activeChapter}
             safeText={meta.spoilerSafeTitle}
@@ -816,8 +816,8 @@ export function StoryWalkthroughView({
           <SpoilerText key={activeChapter} text={meta.summary} spoilerSafe={spoilerSafe} allowReveal />
         </p>
         <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-          <span className="atlas-badge-ocean rounded px-2 py-0.5">{meta.region}</span>
-          <span className="atlas-badge-emerald rounded px-2 py-0.5 font-mono tabular-nums">
+          <span className="atlas-region-mark px-2 py-0.5 font-mono text-[11px] font-medium">{meta.region}</span>
+          <span className="atlas-stamp atlas-badge-emerald px-2 py-0.5 font-mono font-medium tabular-nums">
             {completedByChapter[activeChapter - 1]} / {chapterSteps.length} steps complete
           </span>
         </div>
@@ -836,7 +836,7 @@ export function StoryWalkthroughView({
           onKeyDown={(event) => handleTabListKeyDown(event, CHAPTER_TABS, String(activeChapter), (tab) => selectChapter(Number(tab)), CHAPTER_TAB_PREFIX)}
           className="grid grid-cols-4 gap-1.5 sm:grid-cols-7"
         >
-          {CHAPTER_META.map(({ chapter, displayNumber }, index) => {
+          {CHAPTER_META.map(({ chapter, displayNumber, region }, index) => {
             const selected = chapter === activeChapter;
             const done = completedByChapter[index];
             const total = STEPS_BY_CHAPTER[index]!.length;
@@ -846,12 +846,13 @@ export function StoryWalkthroughView({
                 id={`${CHAPTER_TAB_PREFIX}-tab-${chapter}`}
                 type="button"
                 role="tab"
+                data-region={region}
                 aria-selected={selected}
                 aria-controls={selected ? CHAPTER_PANEL_ID : undefined}
                 aria-label={`${displayNumber}, ${done} of ${total} steps complete`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => selectChapter(chapter)}
-                className={`atlas-touch flex flex-col items-center justify-center gap-0.5 px-1 py-2 text-xs font-bold ${selected ? 'atlas-btn-active' : 'atlas-btn-ghost'}`}
+                className={`atlas-touch flex flex-col items-center justify-center gap-0.5 px-1 py-2 text-xs font-bold ${selected ? 'atlas-btn-active' : 'atlas-btn-ghost'} atlas-ribbon-btn`}
               >
                 <span>{displayNumber}</span>
                 <span className="font-mono tabular-nums text-[var(--text-secondary)]">{done}/{total}</span>

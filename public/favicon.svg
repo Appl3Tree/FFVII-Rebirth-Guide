@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <circle cx="32" cy="32" r="29" fill="#0c1b18" stroke="#10b981" stroke-width="3"/>
-  <circle cx="32" cy="32" r="20" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
-  <polygon points="32,8 37,27 56,32 37,37 32,56 27,37 8,32 27,27" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="2"/>
-  <circle cx="32" cy="32" r="6" fill="#f59e0b"/>
+  <circle cx="32" cy="32" r="29" fill="#081116" stroke="#f59e0b" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="24" fill="#0f1c24" stroke="#2dd4bf" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="17" stroke="#38bdf8" stroke-width="1.25" stroke-dasharray="3 2.5"/>
+  <polygon points="32,6 36.5,27.5 32,32 27.5,27.5" fill="#f59e0b"/>
+  <polygon points="58,32 36.5,36.5 32,32 36.5,27.5" fill="#2dd4bf"/>
+  <polygon points="32,58 27.5,36.5 32,32 36.5,36.5" fill="#2dd4bf"/>
+  <polygon points="6,32 27.5,27.5 32,32 27.5,36.5" fill="#2dd4bf"/>
+  <circle cx="32" cy="32" r="7" fill="#081116" stroke="#f59e0b" stroke-width="1.6"/>
+  <circle cx="32" cy="32" r="4" fill="#2dd4bf"/>
 </svg>

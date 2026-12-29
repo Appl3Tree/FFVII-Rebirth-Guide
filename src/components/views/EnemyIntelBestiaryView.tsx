@@ -6,6 +6,7 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { redactSpoilers, safeTitle } from '../../lib/spoiler';
 import { foldSearch, matchesFoldedTokens, tokenizeQuery } from '../../lib/textSearch';
 import type { EnemyIntelBucket, EnemyIntelEntry } from '../../types/guide';
+import { SurveyMeterSvg } from '../svg/SurveyMeterSvg';
 import { AtlasCheckbox } from '../ui/AtlasCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
@@ -101,8 +102,17 @@ const BestiaryCard = memo(function BestiaryCard({
   spoilerSafe: boolean;
   toggleChecked: (id: string) => void;
 }) {
+  const nonRegionBucket =
+    entry.bucket === 'Story & Finale' || entry.bucket === 'Combat Simulator & Arena';
   return (
-    <article id={entry.id} tabIndex={-1} aria-label={title} className="atlas-card space-y-3 p-4">
+    <article
+      id={entry.id}
+      tabIndex={-1}
+      aria-label={title}
+      data-region={nonRegionBucket ? undefined : entry.bucket}
+      data-survey={nonRegionBucket ? 'crimson' : undefined}
+      className="atlas-card space-y-3 p-4"
+    >
       <div className="flex items-center gap-2">
         <AtlasCheckbox checked={assessed} onChange={() => toggleChecked(entry.id)} ariaLabel={`Mark ${title} as assessed`} />
         <h3 className="min-w-0 font-atlas text-base font-bold">
@@ -217,13 +227,13 @@ export function EnemyIntelBestiaryView({
 
   return (
     <div className="space-y-5">
-      <header className="atlas-card atlas-crest-rule grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+      <header data-survey="crimson" className="atlas-card atlas-titleplate grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div className="space-y-2">
-          <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-emerald-strong)]">
-            <span className="atlas-badge-emerald rounded-md px-2 py-0.5">A4</span>
-            <span>Atlas 4 · Field Ecology &amp; Tactical Analysis</span>
+          <p className="atlas-panel-label inline-flex items-center gap-2 font-mono text-xs font-medium">
+            <span className="atlas-badge-crimson rounded px-2 py-0.5 font-bold">A4</span>
+            <span>Folio 04 · Field Ecology &amp; Tactical Analysis</span>
           </p>
-          <h1 id="bestiary-top" tabIndex={-1} className="font-atlas text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 id="bestiary-top" tabIndex={-1} className="font-atlas text-2xl font-extrabold tracking-tight sm:text-3xl">
             Enemy Intel Bestiary (230 Entries)
           </h1>
           <p className="max-w-2xl text-sm text-[var(--text-secondary)]">
@@ -232,11 +242,16 @@ export function EnemyIntelBestiaryView({
           </p>
         </div>
         <div className="atlas-inset space-y-2 p-3 lg:min-w-56">
-          <p className="flex flex-wrap justify-between gap-2 font-mono text-xs font-bold">
+          <p className="flex flex-wrap justify-between gap-2 font-mono text-xs font-medium">
             <span id="bestiary-progress-label">Enemy Intel Assessed</span>
-            <span className="text-[var(--accent-emerald-strong)]">{bestiaryDone} / {bestiaryTotal}</span>
+            <span className="text-[var(--accent-crimson-strong)]">{bestiaryDone} / {bestiaryTotal}</span>
           </p>
-          <progress className="atlas-progress w-full" value={bestiaryDone} max={bestiaryTotal} aria-labelledby="bestiary-progress-label" />
+          <SurveyMeterSvg
+            value={bestiaryDone}
+            max={bestiaryTotal}
+            tone="crimson"
+            ariaLabelledBy="bestiary-progress-label"
+          />
         </div>
       </header>
 

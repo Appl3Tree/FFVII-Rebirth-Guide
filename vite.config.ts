@@ -19,7 +19,6 @@ export default defineConfig(({ command, mode }) => {
     "'self'",
     ...(firebaseConfigured ? ['https://apis.google.com/js/', 'https://accounts.google.com/gsi/'] : []),
   ].join(' ');
-  const styleSrc = isDev ? "'self' 'unsafe-inline'" : "'self'";
   const connectSrc = [
     "'self'",
     ...(isDev ? ['ws://localhost:*', 'ws://127.0.0.1:*'] : []),
@@ -40,7 +39,7 @@ export default defineConfig(({ command, mode }) => {
   const csp = [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
-    `style-src ${styleSrc}`,
+    "style-src 'self'",
     "font-src 'self'",
     "img-src 'self' data:",
     `connect-src ${connectSrc}`,

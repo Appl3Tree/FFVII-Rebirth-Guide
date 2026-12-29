@@ -93,10 +93,10 @@ export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="atlas-badge-emerald rounded-md px-2 py-0.5 font-mono font-bold">
+        <span className="atlas-stamp atlas-badge-emerald px-2 py-0.5 font-mono font-medium">
           Intel #{String(entry.intelNumber).padStart(3, '0')}
         </span>
-        <span className="atlas-badge-ocean rounded-md px-2 py-0.5 font-semibold">
+        <span data-region={entry.bucket} className="atlas-region-mark px-2 py-0.5 font-mono text-[11px] font-medium">
           {entry.bucket}
         </span>
         {entry.isBoss && (
@@ -157,10 +157,10 @@ export const OddJobDossierBody = memo(function OddJobDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="atlas-badge-emerald rounded-md px-2 py-0.5 font-mono font-bold">
+        <span className="atlas-stamp atlas-badge-emerald px-2 py-0.5 font-mono font-medium">
           Job #{String(job.number).padStart(2, '0')} · Ch. {job.chapter}
         </span>
-        <span className="atlas-badge-ocean rounded-md px-2 py-0.5 font-semibold">{job.region}</span>
+        <span data-region={job.region} className="atlas-region-mark px-2 py-0.5 font-mono text-[11px] font-medium">{job.region}</span>
         {job.affinityCompanion !== 'None' && (
           <span className="atlas-badge-violet rounded-md px-2 py-0.5 font-bold">
             Affinity: {job.affinityCompanion}
@@ -238,8 +238,9 @@ export const TreasureTroveDossierBody = memo(function TreasureTroveDossierBody({
   return (
     <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="atlas-badge-gold rounded-md px-2 py-0.5 font-mono font-bold">
-          Trove #{String(item.number).padStart(2, '0')} / 88
+        <span className="atlas-stamp atlas-badge-gold px-2 py-0.5 font-mono font-medium">
+          <Gem className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <span>Trove #{String(item.number).padStart(2, '0')} / 88</span>
         </span>
         <span className="atlas-badge-ocean rounded-md px-2 py-0.5 font-semibold">
           {item.category}
@@ -390,7 +391,7 @@ export const QueensBloodCardDossierBody = memo(function QueensBloodCardDossierBo
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="atlas-badge-crimson rounded-md px-2 py-0.5 font-mono font-bold">
+        <span className="atlas-stamp atlas-badge-crimson px-2 py-0.5 font-mono font-medium">
           Card #{String(card.cardNumber).padStart(3, '0')}
         </span>
         <span className={`rounded-md px-2 py-0.5 font-semibold ${card.rarity === 'Legendary' ? 'atlas-badge-gold' : 'atlas-badge-ocean'}`}>
@@ -440,8 +441,8 @@ export const RegionalIntelDossierBody = memo(function RegionalIntelDossierBody({
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="atlas-badge-ocean rounded-md px-2 py-0.5 font-semibold">{entry.kind}</span>
-        <span className="atlas-badge-muted rounded-md px-2 py-0.5">
+        <span className="atlas-stamp atlas-badge-ocean px-2 py-0.5 font-mono font-medium">{entry.kind}</span>
+        <span data-region={entry.region} className="atlas-region-mark px-2 py-0.5 font-mono text-[11px] font-medium">
           {entry.region} · <SpoilerText text={entry.chapter} spoilerSafe={spoilerSafe} />
         </span>
       </div>

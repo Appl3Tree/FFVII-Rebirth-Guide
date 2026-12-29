@@ -18,6 +18,7 @@ import { foldSearch, matchesFoldedTokens, tokenizeQuery } from '../../lib/textSe
 import type {
   AccessoryEntry, ActiveView, ArmorEntry, ItemEntry, MateriaEntry, ShopEntry, TransmuterRecipeEntry, WeaponEntry,
 } from '../../types/guide';
+import { SurveyMeterSvg } from '../svg/SurveyMeterSvg';
 import { AtlasCheckbox } from '../ui/AtlasCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
@@ -478,24 +479,29 @@ export function ArsenalTransmuterView({
 
   return (
     <div className="space-y-5">
-      <header className="atlas-card atlas-crest-rule space-y-4 p-4 sm:p-5">
+      <header data-survey="violet" className="atlas-card atlas-titleplate space-y-4 p-4 sm:p-5">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div className="space-y-2">
-            <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-emerald-strong)]">
-              <span className="atlas-badge-emerald rounded-md px-2 py-0.5">A5</span>
-              <span>Atlas 5 · Weapons, Gear, Materia, Item Transmuter &amp; Shops</span>
+            <p className="atlas-panel-label inline-flex items-center gap-2 font-mono text-xs font-medium">
+              <span className="atlas-badge-violet rounded px-2 py-0.5 font-bold">A5</span>
+              <span>Folio 05 · Weapons, Gear, Materia, Item Transmuter &amp; Shops</span>
             </p>
-            <h1 id="arsenal-top" tabIndex={-1} className="font-atlas text-2xl font-bold tracking-tight sm:text-3xl">Arsenal, Transmuter &amp; Shops</h1>
+            <h1 id="arsenal-top" tabIndex={-1} className="font-atlas text-2xl font-extrabold tracking-tight sm:text-3xl">Arsenal, Transmuter &amp; Shops</h1>
             <p className="text-sm text-[var(--text-secondary)]">
               Master seven weapon abilities per hero. Browse all {ARMOR.length} armor pieces and {ACCESSORIES.length} accessories, find limited Materia, or trace a recipe to enemies and shops.
             </p>
           </div>
           <div className="atlas-inset space-y-2 p-3 lg:min-w-64">
-            <p className="flex flex-wrap justify-between gap-2 font-mono text-xs font-bold">
+            <p className="flex flex-wrap justify-between gap-2 font-mono text-xs font-medium">
               <span id="weapons-progress-label">Weapon Abilities Mastered</span>
               <span className="text-[var(--accent-gold-strong)]">{weaponsDone} / {weaponsTotal}</span>
             </p>
-            <progress className="atlas-progress atlas-progress-gold w-full" value={weaponsDone} max={weaponsTotal} aria-labelledby="weapons-progress-label" />
+            <SurveyMeterSvg
+              value={weaponsDone}
+              max={weaponsTotal}
+              tone="gold"
+              ariaLabelledBy="weapons-progress-label"
+            />
             <p className="text-xs text-[var(--text-secondary)]">Well-Rounded also requires every Folio Limit Break.</p>
           </div>
         </div>

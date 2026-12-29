@@ -29,10 +29,10 @@ export const AtlasCheckbox = memo(function AtlasCheckbox({
       />
       <span
         aria-hidden="true"
-        className={`pointer-events-none inline-flex h-6 w-6 items-center justify-center rounded-md border-2 transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--accent-emerald)] ${
+        className={`atlas-checkbox-box pointer-events-none inline-flex h-6 w-6 items-center justify-center rounded border-2 transition-colors ${
           checked
-            ? 'border-[var(--accent-emerald-strong)] bg-[var(--accent-emerald)] text-[var(--accent-emerald-ink)]'
-            : 'border-[var(--border-control)] bg-[var(--bg-inset)] text-transparent peer-hover:border-[var(--accent-emerald)]'
+            ? 'border-[var(--primary-fill)] bg-[var(--primary-fill)] text-[var(--accent-emerald-ink)]'
+            : 'border-[var(--border-control)] bg-[var(--bg-inset)] text-transparent peer-hover:border-[var(--border-emerald)]'
         }`}
       >
         <Check className="h-3.5 w-3.5 stroke-[3]" />

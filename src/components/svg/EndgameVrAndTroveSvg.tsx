@@ -128,7 +128,7 @@ export const EndgameVrAndTroveSvg = memo(function EndgameVrAndTroveSvg() {
           y="6"
           width="1148"
           height="308"
-          rx="10"
+          rx="4"
           fill="var(--bg-atlas)"
           stroke="var(--border-subtle)"
           strokeWidth="1.5"
@@ -181,7 +181,7 @@ export const EndgameVrAndTroveSvg = memo(function EndgameVrAndTroveSvg() {
           y="64"
           width="252"
           height="234"
-          rx="8"
+          rx="4"
           fill="var(--bg-elevated)"
           stroke="var(--accent-gold)"
           strokeWidth="1.25"
@@ -285,7 +285,7 @@ export const EndgameVrAndTroveSvg = memo(function EndgameVrAndTroveSvg() {
           y="64"
           width="256"
           height="234"
-          rx="8"
+          rx="4"
           fill="var(--bg-elevated)"
           stroke="var(--accent-violet)"
           strokeWidth="1.25"
@@ -475,7 +475,7 @@ export const EndgameVrAndTroveSvg = memo(function EndgameVrAndTroveSvg() {
           y="64"
           width="264"
           height="234"
-          rx="8"
+          rx="4"
           fill="var(--bg-elevated)"
           stroke="var(--accent-emerald)"
           strokeWidth="1.25"
@@ -487,6 +487,7 @@ export const EndgameVrAndTroveSvg = memo(function EndgameVrAndTroveSvg() {
           fontSize="11"
           fontWeight="700"
           letterSpacing="0.03em"
+          className="font-atlas"
         >
           PARTY LEVEL 10
         </text>
@@ -495,10 +496,11 @@ export const EndgameVrAndTroveSvg = memo(function EndgameVrAndTroveSvg() {
           y="71"
           width="72"
           height="20"
-          rx="4"
+          rx="2"
           fill="var(--accent-emerald-soft)"
           stroke="var(--accent-emerald)"
           strokeWidth="1"
+          strokeDasharray="3 2"
         />
         <text
           x="774"
@@ -506,7 +508,8 @@ export const EndgameVrAndTroveSvg = memo(function EndgameVrAndTroveSvg() {
           textAnchor="middle"
           fill="var(--accent-emerald-strong)"
           fontSize="10"
-          fontWeight="700"
+          fontWeight="500"
+          className="font-mono"
         >
           3,125 EXP
         </text>
@@ -578,7 +581,7 @@ export const EndgameVrAndTroveSvg = memo(function EndgameVrAndTroveSvg() {
           y="64"
           width="302"
           height="234"
-          rx="8"
+          rx="4"
           fill="var(--bg-elevated)"
           stroke="var(--accent-crimson)"
           strokeWidth="1.25"

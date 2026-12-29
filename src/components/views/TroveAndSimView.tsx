@@ -40,6 +40,7 @@ import type {
   TreasureTroveEntry,
 } from '../../types/guide';
 import { EndgameVrAndTroveSvg } from '../svg/EndgameVrAndTroveSvg';
+import { SurveyMeterSvg } from '../svg/SurveyMeterSvg';
 import { AtlasCheckbox } from '../ui/AtlasCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
@@ -236,7 +237,7 @@ const TroveCard = memo(function TroveCard({
 }) {
   const handleToggle = useCallback(() => toggleChecked(item.id), [item.id, toggleChecked]);
   return (
-    <article id={item.id} tabIndex={-1} className="atlas-card flex items-start gap-2.5 p-3.5">
+    <article id={item.id} tabIndex={-1} data-survey="gold" className="atlas-card flex items-start gap-2.5 p-3.5">
       <AtlasCheckbox
         checked={checked}
         onChange={handleToggle}
@@ -304,7 +305,7 @@ const ManuscriptCard = memo(function ManuscriptCard({
 }) {
   const handleToggle = useCallback(() => toggleChecked(ms.id), [ms.id, toggleChecked]);
   return (
-    <article id={ms.id} tabIndex={-1} className="atlas-card flex items-start gap-2.5 p-3.5">
+    <article id={ms.id} tabIndex={-1} data-survey="violet" className="atlas-card flex items-start gap-2.5 p-3.5">
       <AtlasCheckbox
         checked={checked}
         onChange={handleToggle}
@@ -334,8 +335,12 @@ const CombatBoutCard = memo(function CombatBoutCard({
   toggleChecked: (id: string) => void;
 }) {
   const handleToggle = useCallback(() => toggleChecked(bout.id), [bout.id, toggleChecked]);
+  const boutSurvey =
+    'terminal' in bout && bout.tier !== 'Brutal Challenge' && bout.tier !== 'Legendary Bout'
+      ? 'ocean'
+      : 'crimson';
   return (
-    <article id={bout.id} tabIndex={-1} className="atlas-card flex items-start gap-2.5 p-3.5">
+    <article id={bout.id} tabIndex={-1} data-survey={boutSurvey} className="atlas-card flex items-start gap-2.5 p-3.5">
       <AtlasCheckbox
         checked={checked}
         onChange={handleToggle}
@@ -372,7 +377,7 @@ const QueensBloodCard = memo(function QueensBloodCard({
 }) {
   const handleToggle = useCallback(() => toggleChecked(card.id), [card.id, toggleChecked]);
   return (
-    <article id={card.id} tabIndex={-1} className="atlas-card flex items-start gap-2.5 p-3.5">
+    <article id={card.id} tabIndex={-1} data-survey="crimson" className="atlas-card flex items-start gap-2.5 p-3.5">
       <AtlasCheckbox checked={checked} onChange={handleToggle} ariaLabel={`Mark card #${card.cardNumber} ${title} collected`} />
       <div className="min-w-0 flex-1 space-y-2">
         <h3 className="font-atlas text-sm font-bold leading-snug text-[var(--text-primary)]">
@@ -712,35 +717,46 @@ export function TroveAndSimView({
   return (
     <div className="space-y-5">
       {/* Atlas Masthead */}
-      <header className="atlas-card atlas-crest-rule p-4 sm:p-5">
+      <header data-survey="gold" className="atlas-card atlas-titleplate p-4 sm:p-5">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-emerald-strong)]">
-              <span className="atlas-badge-emerald rounded-md px-2 py-0.5">A3</span>
-              <span>Atlas 3 · Treasure Trove, Minigames, Manuscripts &amp; Combat Sim</span>
+          <div className="min-w-0 flex-1 space-y-2">
+            <p className="atlas-panel-label inline-flex flex-wrap items-center gap-2 font-mono text-xs font-medium">
+              <span className="atlas-badge-gold rounded px-2 py-0.5 font-bold">A3</span>
+              <span>Folio 03 · Treasure Trove, Minigames, Manuscripts &amp; Combat Sim</span>
             </p>
-            <h1 className="font-atlas text-2xl font-bold tracking-tight sm:text-3xl">
+            <h1 className="font-atlas text-2xl font-extrabold tracking-tight sm:text-3xl">
               Trove, Minigames, Manuscripts &amp; VR
             </h1>
             <p className="max-w-3xl text-sm text-[var(--text-secondary)]">
               Track all 88 Johnny’s Treasure Trove items, 8 Piano sheets, 145 Queen’s Blood cards,
               112 Weapon Manuscripts, and {COMBAT_BOUTS.length} simulator and arena bouts. Use the 19-row Play Log as a reference for your in-game counters.
             </p>
+            <div className="flex flex-wrap gap-2 font-mono text-[11px] font-medium">
+              <span className="atlas-stamp atlas-badge-gold px-2 py-0.5">
+                <Gem className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Johnny&apos;s Trove · 88 Items</span>
+              </span>
+              <span className="atlas-stamp atlas-badge-crimson px-2 py-0.5">
+                <Crown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Queen&apos;s Blood · #001–#145</span>
+              </span>
+            </div>
           </div>
 
           <div className="grid shrink-0 grid-cols-1 gap-2.5 sm:grid-cols-3 xl:w-[440px]">
             <div className="atlas-inset p-2.5 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-[var(--text-secondary)]">Trove</span>
-                <span className="font-mono font-bold text-[var(--accent-gold-strong)]">
+                <span className="font-mono font-medium text-[var(--accent-gold-strong)]">
                   {summary.troveDone}/{summary.troveTotal}
                 </span>
               </div>
-              <progress
+              <SurveyMeterSvg
                 value={summary.troveDone}
                 max={summary.troveTotal}
-                aria-label={`Treasure Trove progress: ${summary.troveDone} of ${summary.troveTotal}`}
-                className="atlas-progress atlas-progress-gold mt-1.5 w-full"
+                tone="gold"
+                ariaLabel={`Treasure Trove progress: ${summary.troveDone} of ${summary.troveTotal}`}
+                className="mt-1.5"
               />
               <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
                 {calcProgressPercent(summary.troveDone, summary.troveTotal)}% ·{' '}
@@ -751,15 +767,16 @@ export function TroveAndSimView({
             <div className="atlas-inset p-2.5 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-[var(--text-secondary)]">Manuscripts</span>
-                <span className="font-mono font-bold text-[var(--accent-violet-strong)]">
+                <span className="font-mono font-medium text-[var(--accent-violet-strong)]">
                   {summary.manuscriptsDone}/{summary.manuscriptsTotal}
                 </span>
               </div>
-              <progress
+              <SurveyMeterSvg
                 value={summary.manuscriptsDone}
                 max={summary.manuscriptsTotal}
-                aria-label={`Weapon Manuscripts progress: ${summary.manuscriptsDone} of ${summary.manuscriptsTotal}`}
-                className="atlas-progress atlas-progress-violet mt-1.5 w-full"
+                tone="violet"
+                ariaLabel={`Weapon Manuscripts progress: ${summary.manuscriptsDone} of ${summary.manuscriptsTotal}`}
+                className="mt-1.5"
               />
               <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
                 {calcProgressPercent(summary.manuscriptsDone, summary.manuscriptsTotal)}% · 50 Any /
@@ -770,15 +787,16 @@ export function TroveAndSimView({
             <div className="atlas-inset p-2.5 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-[var(--text-secondary)]">Sim &amp; Arenas</span>
-                <span className="font-mono font-bold text-[var(--accent-crimson-strong)]">
+                <span className="font-mono font-medium text-[var(--accent-crimson-strong)]">
                   {totalCombatDone}/{COMBAT_BOUTS.length}
                 </span>
               </div>
-              <progress
+              <SurveyMeterSvg
                 value={totalCombatDone}
                 max={COMBAT_BOUTS.length}
-                aria-label={`Simulator and arena bouts cleared: ${totalCombatDone} of ${COMBAT_BOUTS.length}`}
-                className="atlas-progress atlas-progress-crimson mt-1.5 w-full"
+                tone="crimson"
+                ariaLabel={`Simulator and arena bouts cleared: ${totalCombatDone} of ${COMBAT_BOUTS.length}`}
+                className="mt-1.5"
               />
               <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
                 {calcProgressPercent(totalCombatDone, COMBAT_BOUTS.length)}% cleared
@@ -1245,7 +1263,7 @@ export function TroveAndSimView({
             <div className="grid gap-2.5 text-xs sm:grid-cols-2 lg:grid-cols-4">
               <div className="atlas-inset p-3">
                 <p className="font-mono text-[11px] text-[var(--text-muted)]">Character Cap</p>
-                <p className="font-atlas text-lg font-bold text-[var(--accent-emerald-strong)]">
+                <p className="font-mono text-lg font-medium tabular-nums text-[var(--accent-emerald-strong)]">
                   Lv. {PROGRESSION_CAPS.maxCharacterLevel}
                 </p>
                 <p className="font-mono text-[11px] text-[var(--text-secondary)]">
@@ -1254,21 +1272,21 @@ export function TroveAndSimView({
               </div>
               <div className="atlas-inset p-3">
                 <p className="font-mono text-[11px] text-[var(--text-muted)]">Max SP / Hero</p>
-                <p className="font-atlas text-lg font-bold text-[var(--accent-violet-strong)]">
+                <p className="font-mono text-lg font-medium tabular-nums text-[var(--accent-violet-strong)]">
                   {PROGRESSION_CAPS.maxSpPerCharacter} SP
                 </p>
                 <p className="text-[11px] text-[var(--text-secondary)]">16 Manuscripts × 10 SP</p>
               </div>
               <div className="atlas-inset p-3">
                 <p className="font-mono text-[11px] text-[var(--text-muted)]">Weapon Level</p>
-                <p className="font-atlas text-lg font-bold text-[var(--accent-gold-strong)]">
+                <p className="font-mono text-lg font-medium tabular-nums text-[var(--accent-gold-strong)]">
                   Weapon Lv. {PROGRESSION_CAPS.maxWeaponLevel}
                 </p>
                 <p className="text-[11px] text-[var(--text-secondary)]">Unlocked at 440 SP</p>
               </div>
               <div className="atlas-inset p-3">
                 <p className="font-mono text-[11px] text-[var(--text-muted)]">Party Level</p>
-                <p className="font-atlas text-lg font-bold text-[var(--accent-ocean-strong)]">
+                <p className="font-mono text-lg font-medium tabular-nums text-[var(--accent-ocean-strong)]">
                   Party Lv. {PROGRESSION_CAPS.maxPartyLevel}
                 </p>
                 <p className="font-mono text-[11px] text-[var(--text-secondary)]">
