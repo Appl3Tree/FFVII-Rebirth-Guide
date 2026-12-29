@@ -1,9 +1,10 @@
 // Strictly ZERO runtime catalog imports — memoized dossier bodies shared by Walkthrough & Directory views.
-import { memo } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Award,
   BookOpen,
+  ChevronDown,
   Compass,
   Gem,
   Music,
@@ -18,6 +19,7 @@ import type {
   CombatSimEntry,
   DateCompanionEntry,
   EnemyIntelEntry,
+  GuideSectionGroup,
   ManuscriptEntry,
   OddJobEntry,
   PianoSongEntry,
@@ -29,6 +31,135 @@ import type {
   WeaponEntry,
 } from '../../types/guide';
 import { SpoilerText } from '../ui/SpoilerText';
+
+const TONE_BADGE_CLASS = {
+  emerald: 'atlas-badge-emerald',
+  ocean: 'atlas-badge-ocean',
+  gold: 'atlas-badge-gold',
+  crimson: 'atlas-badge-crimson',
+  violet: 'atlas-badge-violet',
+} as const;
+
+const TONE_CALLOUT_CLASS = {
+  emerald: 'atlas-callout-emerald',
+  ocean: 'atlas-callout-ocean',
+  gold: 'atlas-callout-gold',
+  crimson: 'atlas-callout-crimson',
+  violet: 'atlas-callout-violet',
+} as const;
+
+const TONE_HEADING_CLASS = {
+  emerald: 'text-[var(--accent-emerald-strong)]',
+  ocean: 'text-[var(--accent-ocean-strong)]',
+  gold: 'text-[var(--accent-gold-strong)]',
+  crimson: 'text-[var(--accent-crimson-strong)]',
+  violet: 'text-[var(--accent-violet-strong)]',
+} as const;
+
+export const StrategyGuideDrawer = memo(function StrategyGuideDrawer({
+  guide,
+  spoilerSafe,
+  defaultOpen = false,
+  headingLevel = 'h4',
+}: {
+  guide: GuideSectionGroup;
+  spoilerSafe?: boolean;
+  defaultOpen?: boolean;
+  headingLevel?: 'h3' | 'h4';
+}) {
+  const detailsRef = useRef<HTMLDetailsElement | null>(null);
+  const [open, setOpen] = useState(defaultOpen);
+  useEffect(() => {
+    if (defaultOpen && detailsRef.current) {
+      detailsRef.current.open = true;
+    }
+  }, [defaultOpen]);
+
+  const tone = guide.tone ?? 'emerald';
+  const badgeClass = TONE_BADGE_CLASS[tone];
+  const calloutClass = TONE_CALLOUT_CLASS[tone];
+  const headingClass = TONE_HEADING_CLASS[tone];
+  const HeadingTag = headingLevel;
+
+  return (
+    <details
+      ref={detailsRef}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+      className="atlas-inset group/strategy"
+    >
+      <summary className="atlas-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-atlas text-xs font-bold text-[var(--text-primary)] sm:text-sm [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0">
+          <SpoilerText text={guide.label} spoilerSafe={spoilerSafe} />
+        </span>
+        <span className="flex shrink-0 items-center gap-2">
+          {guide.badge && (
+            <span className={`${badgeClass} rounded px-2 py-0.5 font-mono text-[11px] font-bold`}>
+              <SpoilerText text={guide.badge} spoilerSafe={spoilerSafe} />
+            </span>
+          )}
+          <ChevronDown
+            className="h-4 w-4 text-[var(--text-secondary)] transition-transform group-open/strategy:rotate-180"
+            aria-hidden="true"
+          />
+        </span>
+      </summary>
+      {open && (
+        <div className="space-y-3 border-t border-[var(--border-subtle)] p-3 text-xs leading-relaxed">
+          {guide.sections.map((section) => (
+            <div key={section.heading} data-survey={tone} className="atlas-card space-y-2 p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <HeadingTag className={`font-atlas text-xs font-bold sm:text-sm ${headingClass}`}>
+                  <SpoilerText text={section.heading} spoilerSafe={spoilerSafe} />
+                </HeadingTag>
+                {section.badge && (
+                  <span className={`${badgeClass} rounded px-2 py-0.5 font-mono text-[11px] font-semibold`}>
+                    <SpoilerText text={section.badge} spoilerSafe={spoilerSafe} />
+                  </span>
+                )}
+              </div>
+              {section.intro && (
+                <p className="text-[var(--text-secondary)]">
+                  <SpoilerText text={section.intro} spoilerSafe={spoilerSafe} allowReveal />
+                </p>
+              )}
+              {section.rows && section.rows.length > 0 && (
+                <dl className="atlas-inset divide-y divide-[var(--border-subtle)]">
+                  {section.rows.map((row) => (
+                    <div
+                      key={row.label}
+                      className="grid gap-1 p-2 sm:grid-cols-[minmax(9.5rem,13.5rem)_minmax(0,1fr)] sm:gap-3"
+                    >
+                      <dt className="font-semibold text-[var(--text-primary)]">
+                        <SpoilerText text={row.label} spoilerSafe={spoilerSafe} />
+                      </dt>
+                      <dd className="text-[var(--text-secondary)]">
+                        <SpoilerText text={row.detail} spoilerSafe={spoilerSafe} allowReveal />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {section.steps && section.steps.length > 0 && (
+                <ol className="list-decimal space-y-1.5 pl-5 text-[var(--text-primary)] marker:font-mono marker:font-bold marker:text-[var(--text-secondary)]">
+                  {section.steps.map((stepText) => (
+                    <li key={stepText}>
+                      <SpoilerText text={stepText} spoilerSafe={spoilerSafe} allowReveal />
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {section.note && (
+                <p className={`${calloutClass} p-2.5 font-medium text-[var(--text-primary)]`}>
+                  <SpoilerText text={section.note} spoilerSafe={spoilerSafe} allowReveal />
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </details>
+  );
+});
 
 function DossierDetail({ label, text, spoilerSafe }: {
   label: string;
@@ -376,6 +507,9 @@ export const CombatSimDossierBody = memo(function CombatSimDossierBody({
         <p className="text-[11px] text-[var(--text-muted)]">
           <SpoilerText text={bout.notes} spoilerSafe={spoilerSafe} allowReveal />
         </p>
+      )}
+      {bout.buildGuide && (
+        <StrategyGuideDrawer guide={bout.buildGuide} spoilerSafe={spoilerSafe} />
       )}
     </div>
   );

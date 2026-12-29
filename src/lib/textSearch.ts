@@ -1,3 +1,22 @@
+import type { GuideSectionGroup } from '../types/guide';
+
+export function flattenGuideGroupText(guide?: GuideSectionGroup): string {
+  if (!guide) return '';
+  const parts: string[] = [guide.label];
+  if (guide.badge) parts.push(guide.badge);
+  for (const section of guide.sections) {
+    parts.push(section.heading);
+    if (section.badge) parts.push(section.badge);
+    if (section.intro) parts.push(section.intro);
+    if (section.steps) parts.push(...section.steps);
+    if (section.rows) {
+      for (const row of section.rows) parts.push(row.label, row.detail);
+    }
+    if (section.note) parts.push(section.note);
+  }
+  return parts.join(' ');
+}
+
 /**
  * Unicode NFKD diacritic & punctuation folder so queries like "Gotterdammerung"
  * match "Götterdämmerung" and "Queens Blood" matches "Queen's Blood".

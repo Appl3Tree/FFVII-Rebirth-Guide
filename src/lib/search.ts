@@ -35,7 +35,7 @@ import {
 } from '../data/worldIntelAndJobs';
 import type { RegionalIntelItemEntry, SearchResultItem } from '../types/guide';
 import { cleanSpoilerText, safeTitle } from './spoiler';
-import { foldSearch } from './textSearch';
+import { flattenGuideGroupText, foldSearch } from './textSearch';
 
 interface FoldedSearchEntry {
   title: string;
@@ -153,6 +153,7 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         step.region,
         ...step.scopes,
         ...step.objectives,
+        flattenGuideGroupText(step.walkthroughGuide),
         step.warningBanner ?? '',
         step.hardModeTip ?? '',
       ].join(' '),
@@ -363,6 +364,7 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       QUEENS_BLOOD_SUMMARY.thorinsShopNote,
       QUEENS_BLOOD_SUMMARY.gpExchangeNote,
       QUEENS_BLOOD_SUMMARY.boosterPacksNote,
+      flattenGuideGroupText(QUEENS_BLOOD_SUMMARY.finalChallengerGuide),
       ...QUEENS_BLOOD_SUMMARY.rankMilestones.map((m) =>
         [
           m.rankTitle,
@@ -389,6 +391,7 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         mg.requiredFor100,
         mg.troveItems,
         mg.tip,
+        flattenGuideGroupText(mg.strategyGuide),
       ].join(' '),
       targetView: 'trove',
       targetAnchorId: mg.id,
@@ -434,6 +437,7 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         bout.unlockRequirement,
         bout.reward,
         bout.notes ?? '',
+        flattenGuideGroupText(bout.buildGuide),
       ].join(' '),
       targetView: 'trove',
       targetAnchorId: bout.id,

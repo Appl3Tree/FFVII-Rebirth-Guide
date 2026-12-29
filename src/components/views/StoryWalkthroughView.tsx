@@ -50,6 +50,7 @@ import {
   ProtorelicDossierBody,
   QueensBloodCardDossierBody,
   RegionalIntelDossierBody,
+  StrategyGuideDrawer,
   TreasureTroveDossierBody,
   WeaponDossierBody,
 } from './entryBodies';
@@ -91,12 +92,12 @@ function InlineDossierDrawer({
     setOpen(true);
   }, [forceOpenNonce]);
   return (
-    <details ref={detailsRef} onToggle={(event) => setOpen(event.currentTarget.open)} className="atlas-inset group">
+    <details ref={detailsRef} onToggle={(event) => setOpen(event.currentTarget.open)} className="atlas-inset group/dossier">
       <summary className="atlas-touch flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-3 py-2 font-atlas text-sm font-bold [&::-webkit-details-marker]:hidden">
         <span>{label}</span>
         <span className="flex shrink-0 items-center gap-2">
           {badge && <span className={`${badgeClass} rounded-md px-2 py-0.5 font-mono text-xs`}>{badge}</span>}
-          <ChevronDown className="h-4 w-4 text-[var(--text-secondary)] group-open:rotate-180" aria-hidden="true" />
+          <ChevronDown className="h-4 w-4 text-[var(--text-secondary)] group-open/dossier:rotate-180" aria-hidden="true" />
         </span>
       </summary>
       {open && <div className="border-t border-[var(--border-subtle)] p-3">{renderBody()}</div>}
@@ -618,6 +619,14 @@ const StepCard = memo(function StepCard({
           ))}
         </ol>
       </div>
+      {step.walkthroughGuide && (
+        <StrategyGuideDrawer
+          guide={step.walkthroughGuide}
+          spoilerSafe={spoilerSafe}
+          defaultOpen
+          headingLevel="h3"
+        />
+      )}
       {step.hardModeTip && (
         <div className="atlas-callout-gold flex items-start gap-2.5 p-3 text-sm">
           <Flame className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" aria-hidden="true" />

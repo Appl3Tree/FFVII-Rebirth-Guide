@@ -1,6 +1,7 @@
 import type {
   ArenaBoutEntry,
   CombatSimEntry,
+  GuideSectionGroup,
   ManuscriptEntry,
   MinigameThresholdEntry,
   PianoSongEntry,
@@ -34,6 +35,7 @@ export interface QueensBloodSummaryData {
   thorinsShopNote: string;
   gpExchangeNote: string;
   boosterPacksNote: string;
+  finalChallengerGuide: GuideSectionGroup;
 }
 
 export interface ProgressionCapsData {
@@ -212,7 +214,7 @@ export const TREASURE_TROVE_ITEMS: TreasureTroveEntry[] = [
     category: 'Regional Minigames',
     chapter: 'Ch. 7+',
     requirement: 'Defeat Jules at Pro level (50–51+ crunches) in Crunch-Off at the Corel Training Gym (Bodybuilders in a Bind).',
-    bottleneckNote: 'Mute voices or rely on rhythm cues; on green prompts, half-hold the trigger until the ring fills before squeezing completely.',
+    bottleneckNote: 'Set System > Options > Gameplay > Trigger Effect Function to 0 first; on green rings, half-press until the circle fills solid before pushing all the way down.',
   },
   {
     id: 'trove-19',
@@ -931,9 +933,25 @@ export const MINIGAME_THRESHOLDS: MinigameThresholdEntry[] = [
     name: 'Glide de Chocobo',
     location: 'Cosmo Canyon — Chocobo Training (Ch. 10, Bonds of Trust)',
     tiers: 'Course 1: 1,800 / 2,700 / 3,600 · Course 2: 3,600 / 5,400 / 7,200 · Course 3: 4,800 / 7,200 / 9,600',
-    requiredFor100: 'Rank III on all 3 courses (Course 3 awards Barrier Materia Earrings)',
+    requiredFor100: 'Rank III on all 3 courses (Course 3: 9,600 pts awards Barrier Materia Earrings)',
     troveItems: '#2 Soaring Chocobo Jockey',
-    tip: 'On Course 3, skip nothing early, then after clearing the moving rings turn back to ride the fan up to max height before diving straight into the final 500-point pair.',
+    tip: 'On Course 3 (9,600 pts = every ring), launch when the first two moving rings center, U-turn back to the mid-course updraft fan for ceiling altitude, and dive-boost into the closing 500-pt + 300-pt rings.',
+    strategyGuide: {
+      label: 'Course 3 (9,600 pts Rank III) Dive-Boost & Fan-Backtrack Route',
+      badge: '9,600 / 9,600 pts',
+      tone: 'ocean',
+      sections: [
+        {
+          heading: 'Exact Step-by-Step Flight Plan (Zero Missed Rings)',
+          steps: [
+            'Opening Moving Rings: wait on the launch perch and press/hold R2 the exact instant both oscillating rings align at center so Aponi threads both cleanly.',
+            'Mid-Course Sweep: ride the early updraft propellers and use gentle dive-and-ascend arcs (Left Stick Down then Up) to collect every stationary and moving ring up to the final canyon stretch.',
+            'Mandatory Fan Backtrack (Height Recovery): before committing to the final drop, bank a U-turn and fly BACK into the previous updraft fan/propeller behind you — ride it all the way to maximum ceiling height (flying straight ahead leaves you too low for the upper 500-pt rings).',
+            'Final Dive-and-Pull-Up Loop: from maximum ceiling altitude, dive (R2 / Left Stick Down) through the lower high-value rings to build airspeed, immediately pull sharply UP (Left Stick Up) before your talons touch ground to soar through both 500-point rings, then dip and pull up one last time through the final 300-point ring on the landing pad.',
+          ],
+        },
+      ],
+    },
   },
   {
     id: 'mg-chocobo-racing',
@@ -948,10 +966,90 @@ export const MINIGAME_THRESHOLDS: MinigameThresholdEntry[] = [
     id: 'mg-3d-brawler',
     name: '3D Brawler',
     location: 'Gold Saucer — Wonderment Square (Ch. 8 & Ch. 12)',
-    tiers: '7 main bouts: 1★ Pugilist · 2★ Fat Moogle · 3★ Dio · 4★ Shiva (Ch. 12) · 5★ Ifrit (Ch. 12) · 5★ Middle Manager (Can\'t Stop, Won\'t Stop) · 5★ Hidden Champion (post-Middle Manager → Ribbon)',
+    tiers: '7 main bouts: 1★ Pugilist · 2★ Fat Moogle · 3★ Dio · 4★ Shiva (Ch. 12) · 5★ Ifrit (Ch. 12) · 5★ Middle Manager (Can\'t Stop, Won\'t Stop) · 5★ Sephiroth (post-Middle Manager → Ribbon)',
     requiredFor100: 'Win all 7 main bouts (plus optional Yuffie bout in Ch. 12 for affinity)',
     troveItems: '#21–#23 & #79–#84 (all figurines + 2,000 GP Replica)',
-    tip: 'Press Pause the instant the opponent reaches the apex of a punch wind-up—you can inspect left/right and high/low posture calmly, then hold the matching stick direction as you unpause.',
+    tip: 'Press Options/Start at the apex of every wind-up to read the exact punch posture, then hold the matching stick direction as you unpause and counter whichever arm drops during blue aura.',
+    strategyGuide: {
+      label: 'Pause-Buffer Read Table + Middle Manager & Sephiroth Red Combos',
+      badge: '6 Moves · Scripted Combos',
+      tone: 'crimson',
+      sections: [
+        {
+          heading: 'Pause-Buffer Method & Single-Punch Dodge Map',
+          badge: 'Opponent Arm → Stick',
+          intro:
+            'Press Options/Start right as the opponent’s punching arm reaches the apex of its wind-up. Match their striking arm (screen-right = their Left arm = Right Stick; screen-left = their Right arm = Left Stick) and hold/flick the stick as you unpause:',
+          rows: [
+            {
+              label: 'Left Straight (their left hand high/chest)',
+              detail: 'Right Stick UP',
+            },
+            {
+              label: 'Right Straight (their right hand high/shoulder)',
+              detail: 'Left Stick UP',
+            },
+            {
+              label: 'Left Hook (their left arm wide out to right)',
+              detail: 'Right Stick RIGHT',
+            },
+            {
+              label: 'Right Hook (their right arm wide out to left)',
+              detail: 'Left Stick LEFT',
+            },
+            {
+              label: 'Left Uppercut (their left fist low by hip)',
+              detail: 'Right Stick DOWN',
+            },
+            {
+              label: 'Right Uppercut (their right fist low behind hip)',
+              detail: 'Left Stick DOWN',
+            },
+          ],
+          note: 'Blue Aura Openings: punch (L2 Left / R2 Right) toward whichever side of the opponent’s guard has the lowered arm; press L2 + R2 immediately once your Limit gauge fills.',
+        },
+        {
+          heading: 'Shinra Middle Manager (Can’t Stop, Won’t Stop) — 2 Fixed Red Combos',
+          badge: 'Single-Stick Chains',
+          intro:
+            'Pause on the 1st punch after his red aura flares to identify which 4-hit combo he is throwing. Wait until each wind-up finishes before flicking (early inputs block instead of dodging):',
+          rows: [
+            {
+              label: 'UPA Combo 1 (starts Left Uppercut — screen-right low)',
+              detail: 'R-Down → R-Up → R-Right → R-Up (all 4 inputs on Right Stick)',
+            },
+            {
+              label: 'UPA Combo 2 (starts Right Uppercut — screen-left low)',
+              detail: 'L-Down → L-Left → L-Up → L-Left (all 4 inputs on Left Stick)',
+            },
+          ],
+        },
+        {
+          heading: 'Sephiroth — 4 Scripted Red-Aura Combo Patterns',
+          badge: '1st Red = Pattern 1',
+          intro:
+            'Sephiroth’s 1st red-aura combo of every match is ALWAYS Pattern 1. Identify subsequent red combos from his 1st wind-up (and expect Pattern 4 once Cloud’s Limit bar is nearly full):',
+          rows: [
+            {
+              label: 'Pattern 1 (1st red combo / starts Left Straight)',
+              detail: 'R-Up → L-Left → R-Right → L-Up → R-Down (5 hits)',
+            },
+            {
+              label: 'Pattern 2 (starts Right Uppercut)',
+              detail: 'L-Down → R-Right → L-Up (3 hits)',
+            },
+            {
+              label: 'Pattern 3 (starts Right Hook)',
+              detail: 'L-Left → L-Left → R-Up → L-Down (4 hits)',
+            },
+            {
+              label: 'Pattern 4 (late phase / starts Left Straight)',
+              detail: 'R-Up → L-Left → R-Right → L-Up → L-Up → L-Down (6 hits — adds L-Up → L-Down finisher)',
+            },
+          ],
+        },
+      ],
+    },
   },
   {
     id: 'mg-g-bike',
@@ -987,7 +1085,24 @@ export const MINIGAME_THRESHOLDS: MinigameThresholdEntry[] = [
     tiers: 'Beginner: Amira (15–17) · Junior: Ronnie (18–20) · Intermediate: Jay (22) · Pro: Jules (49–50)',
     requiredFor100: 'Beat Jules at Pro level (50–51+ crunches → Champion Belt)',
     troveItems: '#18 Ab-Fab',
-    tip: 'Zero mistakes beats raw speed early on—build cadence smoothly and gently half-squeeze green prompts until the ring turns solid before pushing all the way.',
+    tip: 'Turn off Trigger Effect Function (set to 0) first, chant the fixed 4-button loop aloud once icons fade, and aim for a mistake-free 51+ crunches.',
+    strategyGuide: {
+      label: 'Pro Jules Winning Setup & Ring Execution (51+ Crunches)',
+      badge: 'Trigger Effect = 0',
+      tone: 'gold',
+      sections: [
+        {
+          heading: 'Step-by-Step Jules Strategy',
+          steps: [
+            'Disable Adaptive Triggers FIRST: open System > Options > Gameplay > Trigger Effect Function and set it to 0. Removing L2/R2 trigger resistance makes green half-presses far cleaner.',
+            'Lock In the Fixed 4-Button Loop: every attempt uses either R1 → L1 → L2 → R2 OR L1 → R1 → R2 → L2 and NEVER swaps mid-run. Say the 4 buttons out loud in cadence so you keep rhythm after prompts disappear.',
+            'Golden Ring (Mash): tap the highlighted button repeatedly until the ring clears (its icon reappears on screen).',
+            'Green Ring (Half-Press → Full Press): hold the trigger halfway until the circle fills solid, then smoothly push all the way down without releasing. Err on pressing too lightly (no penalty) rather than too hard (instant wipeout).',
+            'Pace Target: Jules stumbles once or twice and finishes at 49–50 crunches; a steady 51+ run with zero wipeouts wins Champion Belt and Trove #18.',
+          ],
+        },
+      ],
+    },
   },
   {
     id: 'mg-fort-condor',
@@ -1005,7 +1120,39 @@ export const MINIGAME_THRESHOLDS: MinigameThresholdEntry[] = [
     tiers: '4 Normal stages + 4 Hard Mode stages (03:00 time limit each)',
     requiredFor100: 'Clear all 4 Normal (Protorelic) + all 4 Hard Mode (+20 Party EXP required for Party Lv. 10)',
     troveItems: '#51 Gambit Technician',
-    tip: 'Global Easy difficulty applies here too; tailor bot elemental spells to match the stage boss weakness and stack Gravity/Haste gambits to melt cores.',
+    tip: 'Set global Combat Difficulty to Easy first, equip Offensive Portal Skills (Aeroga + Comet), and use the universal 3-bot Hard Mode gambit loadout below.',
+    strategyGuide: {
+      label: 'Universal 4-Stage Hard Mode Bot Loadout & Deployment Plan',
+      badge: 'Clears Stages 1–4 Hard',
+      tone: 'violet',
+      sections: [
+        {
+          heading: 'Exact Hard Mode Robot Customization & Portal Skills',
+          badge: 'Easy Combat Setting',
+          intro:
+            'Set System > Options > Gameplay > Difficulty to Easy first (speeds ATB recharge in Hard Mode). Hard Mode disables auto-equip and caps active bots at 2 of each color on field (infinite respawns), so stack offense:',
+          rows: [
+            {
+              label: 'Portal Skills',
+              detail: 'Aeroga & Comet (Offensive Loadout — drop Comet on clustered waves and <60% HP boss add spawns).',
+            },
+            {
+              label: 'T1 Robot (Blue · 750 HP / 95 Cost)',
+              detail: 'Foe (1 enemy destroyed) → Blizzaga Shot · Foe: Airborne → Gravity Shot · Foe (Self HP < 50%) → Shock · Elemental Weakness Priority → Blizzard Shot · Self: Cost -20.',
+            },
+            {
+              label: 'T2 Robot (Red · 900 HP / 135 Cost)',
+              detail: 'Foe (1 enemy destroyed) → Firaga Shot · Foe: Airborne → Missile · Elemental Weakness Priority → Fire Shot · Foe → Hyper Lariat · Self: HP +150.',
+            },
+            {
+              label: 'T3 Robot (Yellow · 1050 HP / 130 Cost)',
+              detail: 'Foe (1 enemy destroyed) → Thundaga Shot · Foe: Airborne → Gravity Shot · Elemental Weakness Priority → Thunder Shot · Foe → Lariat · Self: HP +300, Cost +15 (move this module onto whichever bot color counters the stage’s dominant wave).',
+            },
+          ],
+          note: 'Play Pattern: always wait for the enemy to deploy first, answer with the matching icon color (Blue T1 vs. blue ice icon, Red T2 vs. red fire icon, Yellow T3 vs. yellow lightning icon), and hold 1–2 bots in ATB reserve to cover sudden lane flips.',
+        },
+      ],
+    },
   },
   {
     id: 'mg-cactuar-crush',
@@ -1015,6 +1162,33 @@ export const MINIGAME_THRESHOLDS: MinigameThresholdEntry[] = [
     requiredFor100: 'Rank III on all 4 Normal + 6,000+ pts on all 4 Hard Mode (+20 Party EXP required for Party Lv. 10)',
     troveItems: '#49 1,000 Needle Pincushion, #50 10,000 Needle Pincushion',
     tip: 'With Yuffie, loop Doppelganger + Windstorm (physical) and Elemental Ninjutsu (magic). With Aerith, place Light/Dark Wards close together and Ward Shift + Sorcerous Storm.',
+    strategyGuide: {
+      label: 'Hard Mode 6,000-Pt Loadouts — Yuffie (Stages 1 & 3) & Aerith (Stages 2 & 4)',
+      badge: '6,000+ pts × 4',
+      tone: 'emerald',
+      sections: [
+        {
+          heading: 'Yuffie Hard Mode (Stages 1 & 3) — Doppelganger + Windstorm',
+          badge: 'Speed Demon Keychain',
+          steps: [
+            'Prep: set global Combat Difficulty to Easy and equip Bird of Prey / Crescent Sickle, Speed Demon Keychain (or Hermes Shoes), First Strike, Speed Up, ATB Boost, Skill Master, and Strength/Magic Up. Getting hit in Hard Mode deducts points — dodge bombs and needles.',
+            'Cast Doppelganger on your very first ATB bar (recast if the clone expires).',
+            'Pull packs together with Windstorm: with shuriken in hand, Windstorm + basic melee / Art of War shreds green physical-weak Gladiatuars; with Throw (Triangle) active, Elemental Ninjutsu + Windstorm melts orange magic-weak Magituars.',
+            'Save charged Banishment III for staggered Gigantuars and Gold Cactuars.',
+          ],
+        },
+        {
+          heading: 'Aerith Hard Mode (Stages 2 & 4) — Dual Wards, Chrono Aegis & Sorcerous Storm',
+          badge: 'Hermes Shoes',
+          steps: [
+            'Prep: equip Hermes Shoes, First Strike, Speed Up, ATB Boost, and Magic/Strength Up; map Sorcerous Storm, Chrono Aegis, Transcendence, and Ray of Judgment to shortcuts.',
+            'Drop Luminous Ward (L2) and Shadow Ward (R2) close together so you can Ward Shift instantly whenever Cacneo or Hard-Mode Gigantuars trigger Affinity Switch (match your Ward color to the Cactuar’s light/dark aura).',
+            'Keep Chrono Aegis active to block ranged needles/bombs and damage Cactuars on contact; use fast normal melee hits (or charged Tempest inside a Ward) to build ATB and shatter enemy Manaward shields.',
+            'Cast Sorcerous Storm whenever surrounded (wipes Magituar swarms), spend 1 ATB early to charge Transcendence, and unleash Lv. 2 Transcendence the instant a Gigantuar flops down after Body Slam.',
+          ],
+        },
+      ],
+    },
   },
   {
     id: 'mg-pirates-rampage',
@@ -1161,6 +1335,45 @@ export const QUEENS_BLOOD_SUMMARY: QueensBloodSummaryData = {
     'Gold Saucer GP Exchange kiosks stock 7 exclusive Queen\'s Blood cards at 150 GP each (1,050 GP total): #135 Chocobo Jockey, #136 Space Ranger, #137 Haunted Hotel, #138 Skywheel, #139 Loveless, #140 Saucer Squad, and #141 Dio.',
   boosterPacksNote:
     'Ch. 12 and Postgame item shops sell 5 late-game Booster Packs for 500 Gil each: The Turks (#128–#131 after Ch. 12 Arena), Carnival of Carnage (#072/#075/#076), Endgame Buddies (#078/#125/#133), Ancient Stewards (#080–#083), and Chthonic Sentinels (#084–#085/#126–#127). Card #142 Ultimate Party Animal is awarded for beating the Shinra Middle Manager in Can\'t Stop, Won\'t Stop, and reaching Max Rank 12 (Blood Champion) unlocks Treasure Trove #58.',
+  finalChallengerGuide: {
+    label: 'Shadowblood Queen — Winning 15-Card Self-Enfeeble Deck & Turn Plan',
+    badge: 'Rank 11 → Blood Champion',
+    tone: 'crimson',
+    sections: [
+      {
+        heading: 'Verified 15-Card Self-Enfeeble Decklist (Modify "Strength in Weakness")',
+        badge: 'Gi Nattak Finisher',
+        intro:
+          'Shadowblood Queen starts pre-placed in the Mid lane (+3 Power per other enfeebled allied & enemy card) and floods the board with enfeebling Legendaries. Counter her by scaling off her own enfeebles in Mid, then redistributing that power into Top and Bottom:',
+        rows: [
+          {
+            label: '1-Pawn Push & Enfeeble Scalers',
+            detail: '2x #057 Desert Sahagin · 2x #072 Black Bat · 2x #074 Rictus',
+          },
+          {
+            label: 'Mid Battery & Board Enfeeblers',
+            detail: '2x #058 Chimera · 2x #067 Jabberwock',
+          },
+          {
+            label: 'Replacement & High-Rank Anchors',
+            detail: '2x #076 Yin & Yang · 1x #098 Titan · 1x #103 Alexander',
+          },
+          {
+            label: 'Finisher Card',
+            detail: '1x #123 Gi Nattak (unlocked via Costa del Sol Card Carnival puzzle "Curse of the Gi" in Ch. 12)',
+          },
+        ],
+      },
+      {
+        heading: 'Exact 3-Step Match Loop',
+        steps: [
+          'Use Mid as a Scaling Battery: concede direct Mid victory and drop Chimera in Mid early — her board-wide enfeebles will pump Chimera to 14–16+ Power.',
+          'Contest Top & Bottom Lanes: push pawns across Top and Bottom with Black Bat, Desert Sahagin, Rictus, Jabberwock, and Alexander; use Yin & Yang to overwrite enfeebled allies and reclaim lost pawns.',
+          'Final-Turn Gi Nattak Transfer: on your closing turn, play Gi Nattak to destroy your 14–16+ Power Mid-lane Chimera and distribute its massive power into the adjacent Top and Bottom cards, securing 20+ points in both outer lanes.',
+        ],
+      },
+    ],
+  },
 };
 
 // ============================================================================
@@ -2891,7 +3104,43 @@ export const COMBAT_SIM_BOUTS: CombatSimEntry[] = [
     rounds: '5 Rounds',
     unlockRequirement: 'Clear Brutal Challenge #5 (The Seventh Seal) + Main Scenario.',
     reward: 'Götterdämmerung',
-    notes: '5-round superboss gauntlet (R1 Kujata+Phoenix · R2 Titan+Bahamut Arisen · R3 Alexander+Odin · R4 Gilgamesh · R5 Virtual Sephiroth). Yuffie Brumal Form ATB battery + Aerith Arcane Ward -aga spam is the premier clear strat.',
+    notes: '5-round superboss gauntlet (R1 Kujata+Phoenix · R2 Titan+Bahamut Arisen · R3 Alexander+Odin · R4 Gilgamesh · R5 Virtual Sephiroth). Don\'t forget to Assess #230 Virtual Sephiroth in Round 5!',
+    buildGuide: {
+      label: 'Brumal Form ATB Ward Loadout + Tifa/Yuffie Alternative & 5-Round Loop',
+      badge: 'Awards Götterdämmerung',
+      tone: 'crimson',
+      sections: [
+        {
+          heading: 'Party Loadout — Yuffie + Aerith + Barret (Brumal Form ATB Battery)',
+          badge: 'Infinite ATB + MP',
+          rows: [
+            {
+              label: 'Yuffie (ATB Battery)',
+              detail: 'Crescent Sickle / Cetran Armlet / Speed Demon Keychain · Materia: First Strike, Speed Up, ATB Assist, Skill Master, Healing + Magnify, Fire + Elemental (3★ on Armor), Time (+ Magic Focus), Precision Defense Focus, HP Up, MP Up, Revival. Map Brumal Form to shortcut.',
+            },
+            {
+              label: 'Aerith (Arcane Ward Nuker)',
+              detail: 'Plumose Rod / Cetran Bracer / Genji Gloves · Materia: Fire & Ice + MP Absorption (plus Lightning & Wind + MP Absorption, or Petrify + Magnify/MP Absorption/Swiftcast/Magic Focus for the AoE Quaga variant), Fire + Swiftcast, First Strike, Magic Up, 2x Luck Up, Precision Defense Focus, HP Up, MP Up, Revival, Assess (#230).',
+            },
+            {
+              label: 'Barret (Lifesaver Tank)',
+              detail: 'Battle Cry / Hades Armlet / Chocoking’s Cape · Materia: Barrier + Magnify, Empowerment + Magnify, Fire + Elemental (3★ on Armor), Prayer, Healing, Revival, Precision Defense Focus, HP Up, MP Up. (Flex Alternative: Tifa with Kaiser Knuckles / Valkyrian Bangle / Enhanced Expeditionary Medal + Subversion to Dispel Gilgamesh’s Genji Shield.)',
+            },
+          ],
+        },
+        {
+          heading: 'Exact Opening Rotation & 5-Round Boss Tactics',
+          steps: [
+            'Every Round Opening (1–5): (1) Yuffie casts Haste on herself → (2) Aerith drops ATB Ward directly on Yuffie → (3) Yuffie stands in ATB Ward and spams Brumal Form non-stop to flood Aerith & Barret with infinite ATB → (4) Barret casts Magnify+Manawall, Magnify+Faith, and Lifesaver on himself → (5) Aerith drops Arcane Ward and double-casts Genji Gloves -aga spells (or Quaga) with infinite MP sustain.',
+            'R1 (Phoenix + Kujata): Fire+Elemental armor absorbs Phoenix’s flames & Rebirth Flame. Kill Kujata first to force Phoenix’s revive, then burn Phoenix down with Blizzaga/Quaga before finishing Kujata.',
+            'R2 (Titan + Bahamut Arisen): Break Titan’s Earthen Aegis immediately with Aeroga (pressures both), eliminate Titan first, and clip Bahamut’s wings during Particle Charge.',
+            'R3 (Odin + Alexander): Burst Odin aggressively at the start with double-cast Firaga/-aga so he uses Vanish instead of Zantetsuken, demolish Alexander (Thundaga on arms → body) before Divine Judgment, then finish Odin.',
+            'R4 (Gilgamesh): Keep Manawall + Lifesaver active (Dispel Genji Shield if running Subversion) and pressure-juggle him with double-cast Firaga.',
+            'R5 (Virtual Sephiroth — ASSESS #230!): Scan Virtual Sephiroth immediately! Keep Barrier/Manawall + Lifesaver up to survive Shadowy Chains → Octaslash, chain rapid Fira or Swiftcast Firaga in Arcane Ward to stunlock-pressure him to 50% HP, absorb his Phase 2 Fire opener via Elemental+Fire armor while countering with Blizzaga, and match opposite elements if he shifts.',
+          ],
+        },
+      ],
+    },
   },
 
   // ---- LEGENDARY BOUTS (9: vr-48..vr-56 — Hard-Locked, Lv. 70) ----
@@ -2976,7 +3225,41 @@ export const COMBAT_SIM_BOUTS: CombatSimEntry[] = [
     rounds: '10 Rounds',
     unlockRequirement: 'Clear all 7 Solo Legendary Bouts + craft Corsair\'s Compass (4 Meridian Ocean Pirate Relics).',
     reward: 'Ribbon',
-    notes: 'Cloud + Zack 10-round gauntlet ending with Bahamut Arisen (R9) and Odin (R10). Wind-focused Rune Blade Cloud with Swiftcast + MP/HP Absorption + Genji Gloves melts every boss.',
+    notes: 'Cloud + Zack 10-round gauntlet ending with Bahamut Arisen (R9) and Odin (R10). Clear To Be a Hero first if you want Cloud\'s 16th Manuscript for Weapon Lv. 9 before attempting this.',
+    buildGuide: {
+      label: 'Cloud + Zack Clear Builds (Prime Wind Mage & Physical) + 10-Round Loop',
+      badge: 'Cloud + Zack · 10 Rounds',
+      tone: 'crimson',
+      sections: [
+        {
+          heading: 'Primary Build (Optinoob Prime Mode Wind Cloud) & Physical Alternative',
+          badge: 'Genji Gloves Aeroga',
+          rows: [
+            {
+              label: 'Primary — Wind/Prime Cloud',
+              detail: 'Rune Blade / Cetran Bracer / Genji Gloves · Weapon & Armor Materia: Lightning & Wind + Swiftcast, Wind + Magic Focus, Wind + HP Absorption, Wind + MP Absorption, Magic Up, First Strike, ATB Boost, Enemy Skill (Sonic Boom + Plasma Discharge), Steadfast Block, Precision Defense Focus (or Revival / HP Up).',
+            },
+            {
+              label: 'Primary Loop',
+              detail: 'Enter Prime Mode (hold Square 3-hit combo for Fury + rapid ATB & Punisher counter-parries) + Sonic Boom (Bravery/Faith) while Zack casts Faith + Haste on Cloud (and Stop on staggered foes) → spam Swiftcast Aeroga for uncapped damage + full HP/MP refund.',
+            },
+            {
+              label: 'Alternative — Physical Cloud',
+              detail: 'Sleek Saber (or Umbral Blade) / Cetran Bracer / Götterdämmerung · Weapon: HP Up, MP Up, Steadfast Block, First Strike, Skill Master, ATB Assist · Armor: Elemental + Fire & Ice (3★ — absorbs R3 Phoenix, R4 Brineborn Demon, R5 Kujata Fire/Ice), Magnify + Healing, Magic Efficiency + Reraise, Revival, Enemy Skill. Spam Sonic Boom to proc ATB Assist → SOLDIER’s Honor (Zack infinite MP + Cloud Limit Lv. up) → Focused Thrust + Infinity’s End.',
+            },
+          ],
+        },
+        {
+          heading: 'Key Round Pitfalls (Rounds 1–10)',
+          steps: [
+            'R1 Titan & R2 Hueyacoatl: Shatter Titan’s Earthen Aegis with Aeroga and avoid glowing rock traps (9,999 dmg). On R2 Hueyacoatl, hold Wind attacks until ATB is banked so Supercharged doesn’t trigger early, dodge stun-lightning, and stagger immediately during Supercharged.',
+            'R3 Phoenix, R4 Brineborn Demon & R5 Kujata: Clear Phoenix’s 3 spawned fiends first. On Brineborn Demon, hit from behind or cast Aeroga during Counterstance before Graviga fires. On R5 Kujata, strip Lightning first with Aeroga and ALWAYS clear elemental affinities BEFORE staggering so hidden stacks cannot trigger Tri-Disaster.',
+            'R6 Ironclad, R7 Alexander & R8 Mindflayer: Keep Zack’s Manawall up on Ironclad (dodge Thanatosian Blade, stagger during Sharpen). Break Alexander’s Arms + Light Pillars. On Mindflayer, pressure with SOLDIER’s Honor and hide behind Telekinesis boulders during Psychotic Break (charge Zack’s Triangle gauge safely behind the rock).',
+            'R9 Bahamut Arisen & R10 Odin: Parry Bahamut orbs with Counterfire Synergy Skill, break both Wings during Particle Charge with Aeroga / Triple Slash, and keep Manaward/Reraise up for Gigaflare. Against Odin, keep Haste + Manawall up from Zack, Prime-parry melee swings (never spam skills blindly into Sleipnir’s Furor), flee Spatial Distortion’s purple half, and unload Faith-boosted Aeroga / Limit Breaks to prevent Zantetsuken.',
+          ],
+        },
+      ],
+    },
   },
   {
     id: 'vr-56',
@@ -2988,7 +3271,42 @@ export const COMBAT_SIM_BOUTS: CombatSimEntry[] = [
     rounds: '10 Rounds',
     unlockRequirement: 'Clear all 7 Solo Legendary Bouts + craft Corsair\'s Compass (4 Meridian Ocean Pirate Relics).',
     reward: 'The Art of Swordplay Vol. XVI',
-    notes: 'Cloud + Sephiroth 10-round gauntlet ending with Bahamut Arisen (R9) and Odin (R10). Sephiroth\'s R1 Dodge/Aura and Octaslash make this noticeably more forgiving than Bonds of Friendship.',
+    notes: 'Cloud + Sephiroth 10-round gauntlet ending with Bahamut Arisen (R9) and Odin (R10). Sephiroth\'s fixed Magnify+Barrier, Reraise, Warp dodge, and Octaslash make this ideal to clear before Bonds of Friendship.',
+    buildGuide: {
+      label: 'Cloud + Sephiroth Double Helix / Octaslash Build & 10-Round Plan',
+      badge: 'Cloud + Sephiroth · 10 Rounds',
+      tone: 'crimson',
+      sections: [
+        {
+          heading: 'Cloud Equipment & Sephiroth Preset Kit',
+          badge: 'Double Helix Loop',
+          rows: [
+            {
+              label: 'Cloud Gear',
+              detail: 'Umbral Blade (or Rune Blade if reusing the vr-55 Prime Wind build) / Cetran Bracer / Götterdämmerung (or Enhanced Expeditionary Medal / Limit Booster) · Weapon Skills: Reprieve, Max HP +200, Limit Gauge Guard · Summon: Gilgamesh.',
+            },
+            {
+              label: 'Cloud Materia',
+              detail: 'Weapon: HP Up, MP Up, Strength Up, ATB Assist, Steadfast Block, Precision Defense Focus · Armor: Elemental + Fire & Ice (3★ — absorbs R3 Phoenix, R4 Sea Dragon flames, R5 Kujata Fire/Ice, and R8 King Zu fire), Magnify + Healing (or Magnify + Time for Haste), Revival, Prayer, Skill Master, First Strike.',
+            },
+            {
+              label: 'Sephiroth Preset Kit (Fixed)',
+              detail: 'Pre-equipped with Fire & Ice, Lightning & Wind, Magnify + Barrier, Magnify + Healing, Reraise, and Revival — plus Warp (Circle) → Shift Slash (Triangle), Retaliation Stance (R1 + Square parry), ranged Zanshin, and Octaslash → Octaslash Prime (press Triangle at finisher).',
+            },
+          ],
+        },
+        {
+          heading: 'Round-by-Round Execution (Rounds 1–10)',
+          steps: [
+            'Universal Double Helix Opening: spend 3 ATB bars quickly (Cloud Triple Slash → Aerial Onslaught procs ATB Assist + Sephiroth Shift Slash) to trigger Double Helix — raises Cloud’s Limit Lv. and grants Sephiroth temporary infinite MP. Immediately control Sephiroth to cast Magnify+Manawall, Reraise on both party members, and weakness -aga spells.',
+            'R1 Titan, R2 Ogre Raider & R3 Phoenix: Break Titan’s Earthen Aegis with Sephiroth Aeroga. Use Sephiroth aerial combos + Blizzaga on Ogre Raider to stay above ground AoEs. On Phoenix, have Sephiroth clear the 3 spawned adds while Cloud absorbs Fire, then spam Blizzaga.',
+            'R4 Sea Dragon, R5 Kujata & R6 Jabberwock: Cloud absorbs Sea Dragon’s flames — block physical/Hurricane hits and spam Sephiroth Thundaga + Cloud Firebolt Blade. Strip Kujata’s Lightning first with Aeroga before staggering. On Jabberwock, block/Warp out of Lithic Curse (no Esuna equipped — avoid Petrify!) and burn through Gorgon Shield with Firaga.',
+            'R7 Alexander & R8 King Zu: Shatter Alexander’s Arms + Light Pillars with Thundaga. On King Zu, immediately cripple both Wings with Thundara/Aeroga during Swan Song while Cloud absorbs its Fire breath.',
+            'R9 Bahamut Arisen & R10 Odin: Parry Bahamut with Cloud’s Counterfire, break Wings with Zanshin + Triple Slash during Particle Charge, and keep Magnify+Manawall + Reraise up for Gigaflare. On R10 Odin, pilot Sephiroth with fast Warp (Circle) dodges + Zanshin pokes, swap to Cloud Focused Thrust when Sleipnir’s Furor pressures Odin, unload Infinity’s End + Octaslash → Octaslash Prime on stagger, and cast Reraise immediately if Gjallarhorn’s Warning triggers.',
+          ],
+        },
+      ],
+    },
   },
 
   // ---- SHINRA MANOR COMBAT SIMULATOR (8: sm-01..sm-08 — Ch. 12 Lament of the Damned) ----

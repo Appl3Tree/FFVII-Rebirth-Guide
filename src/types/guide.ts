@@ -88,6 +88,27 @@ export interface ChapterMeta {
   warningNote?: string;
 }
 
+export interface GuideTableRow {
+  label: string;
+  detail: string;
+}
+
+export interface GuideSectionBlock {
+  heading: string;
+  badge?: string;
+  intro?: string;
+  steps?: string[];
+  rows?: GuideTableRow[];
+  note?: string;
+}
+
+export interface GuideSectionGroup {
+  label: string;
+  badge?: string;
+  tone?: 'emerald' | 'ocean' | 'gold' | 'crimson' | 'violet';
+  sections: GuideSectionBlock[];
+}
+
 export interface WalkthroughStep {
   id: string; // step-01..step-32
   order: number;
@@ -98,6 +119,7 @@ export interface WalkthroughStep {
   scopes: GuideScopeTag[];
   summary: string;
   objectives: string[];
+  walkthroughGuide?: GuideSectionGroup;
   warningBanner?: string;
   hardModeTip?: string;
   linkedJobIds?: string[];
@@ -280,6 +302,7 @@ export interface CombatSimEntry {
   unlockRequirement: string;
   reward: string;
   notes?: string;
+  buildGuide?: GuideSectionGroup;
 }
 
 export interface MinigameThresholdEntry {
@@ -290,6 +313,7 @@ export interface MinigameThresholdEntry {
   requiredFor100: string;
   troveItems: string;
   tip: string;
+  strategyGuide?: GuideSectionGroup;
 }
 
 export type EnemyIntelBucket =

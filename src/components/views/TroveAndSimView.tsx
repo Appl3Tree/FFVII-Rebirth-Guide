@@ -30,7 +30,7 @@ import {
 } from '../../data/troveMinigamesSim';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
-import { foldSearch, matchesFoldedTokens, tokenizeQuery } from '../../lib/textSearch';
+import { flattenGuideGroupText, foldSearch, matchesFoldedTokens, tokenizeQuery } from '../../lib/textSearch';
 import type {
   ArenaBoutEntry,
   CombatSimEntry,
@@ -51,6 +51,7 @@ import {
   ManuscriptDossierBody,
   PianoDossierBody,
   QueensBloodCardDossierBody,
+  StrategyGuideDrawer,
   TreasureTroveDossierBody,
 } from './entryBodies';
 
@@ -508,6 +509,7 @@ export function TroveAndSimView({
             cleanSpoilerText(mg.requiredFor100, spoilerSafe),
             cleanSpoilerText(mg.troveItems, spoilerSafe),
             cleanSpoilerText(mg.tip, spoilerSafe),
+            cleanSpoilerText(flattenGuideGroupText(mg.strategyGuide), spoilerSafe),
           ].join(' '),
         ),
       ),
@@ -548,7 +550,8 @@ export function TroveAndSimView({
     const title = safeTitle(bout.name, bout.spoilerSafeName, spoilerSafe);
     const venue = getBoutVenue(bout);
     const lineup = 'terminal' in bout ? `${bout.regionOrChapter} ${bout.rounds}` : bout.enemiesSummary;
-    const details = cleanSpoilerText(`${bout.tier} ${lineup} ${bout.unlockRequirement} ${bout.reward} ${bout.notes ?? ''}`, spoilerSafe);
+    const buildText = 'terminal' in bout ? flattenGuideGroupText(bout.buildGuide) : '';
+    const details = cleanSpoilerText(`${bout.tier} ${lineup} ${bout.unlockRequirement} ${bout.reward} ${bout.notes ?? ''} ${buildText}`, spoilerSafe);
     return {
       entry: bout,
       title,
@@ -1086,6 +1089,9 @@ export function TroveAndSimView({
                       />
                       <SpoilerText text={mg.tip} spoilerSafe={spoilerSafe} allowReveal />
                     </p>
+                    {mg.strategyGuide && (
+                      <StrategyGuideDrawer guide={mg.strategyGuide} spoilerSafe={spoilerSafe} />
+                    )}
                   </article>
                 ))}
               </div>
@@ -1175,6 +1181,12 @@ export function TroveAndSimView({
                 </div>
               ))}
             </div>
+
+            <StrategyGuideDrawer
+              guide={QUEENS_BLOOD_SUMMARY.finalChallengerGuide}
+              spoilerSafe={spoilerSafe}
+              headingLevel="h3"
+            />
           </section>
 
           <section aria-labelledby="qb-cards-heading" className="space-y-3">

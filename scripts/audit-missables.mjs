@@ -408,6 +408,7 @@ for (const step of STORY_WALKTHROUGH) {
     {
       summary: step.summary,
       objectives: step.objectives,
+      walkthroughGuide: step.walkthroughGuide,
       warningBanner: step.warningBanner,
       hardModeTip: step.hardModeTip,
     },
