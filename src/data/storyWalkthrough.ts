@@ -542,12 +542,12 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     region: 'Junon',
     scopes: ['main-story', 'minigames-trove'],
     summary:
-      'Take Priscilla\'s dolphin ride up to Upper Junon, sweep all five fixed chests, recruit all 10 Midgar 7th Infantry squads with a green-outline cutout photo, make a manual save before Commander Rude, and clear 100,000+ Likes.',
+      'Take Priscilla\'s dolphin ride up to Upper Junon, sweep all five fixed chests, recruit all 10 Midgar 7th Infantry squads with a green-outline cutout photo, make a manual save before the parade commander at the end of the street, and clear 100,000+ Likes.',
     objectives: [
       'Accept Priscilla\'s dolphin ride from Dolphin Cove once your Junon field sweep is complete (this temporarily locks you into Upper Junon until Chapter 5).',
       'Upper Junon fixed chests before leaving: Aerodrome Lower Maintenance Passage (Hi-Ether), Aerodrome Hangar (2,000 Gil), Larboard Passage (Survival Vest), Barracks Briefing Room (Celeris), and Larboard Garrison Storeroom (1,500 Gil).',
-      'Recruit all 10/10 Midgar 7th Infantry squads during No "I" in Team before speaking to Commander Rude for 7th, Assemble!: (1) Larboard left platform, (2) posing by the Rufus Shinra cutout on the right street — snap the GREEN-OUTLINE (100%) photo here for Trove #88 (Rufus Shinra Cutout), (3) The Full Arsenal, (4) The Glabrescent, (5) Cecilia\'s of Junon, (6) Folios/Maghnata Books 3F, (7) Barracks Assembly Room 2F, (8) Barracks Briefing Room 3F, (9) Le Sourire upstairs NE, and (10) Larboard Garrison Storeroom downstairs.',
-      'Make a MANUAL SAVE before talking to Commander Rude! Assign five units that produce three 3-star performances (e.g., Grenadiers, Grenadiers, Flametroopers, Riot Troopers, Riot Troopers) and hit 100,000+ Likes for Stealing the Show, Aerith/Tifa affinity, and Treasure Trove #7 & #8.',
+      'Recruit all 10/10 Midgar 7th Infantry squads during No "I" in Team before speaking to the parade commander at the end of the street for 7th, Assemble!: (1) Larboard left platform, (2) posing by the Rufus Shinra cutout on the right street — snap the GREEN-OUTLINE (100%) photo here for Trove #88 (Rufus Shinra Cutout), (3) The Full Arsenal, (4) The Glabrescent, (5) Cecilia\'s of Junon, (6) Folios/Maghnata Books 3F, (7) Barracks Assembly Room 2F, (8) Barracks Briefing Room 3F, (9) Le Sourire upstairs NE, and (10) Larboard Garrison Storeroom downstairs.',
+      'Make a MANUAL SAVE before talking to the parade commander at the end of the street! Assign five units that produce three 3-star performances (e.g., Grenadiers, Grenadiers, Flametroopers, Riot Troopers, Riot Troopers) and hit 100,000+ Likes for Stealing the Show, Aerith/Tifa affinity, and Treasure Trove #7 & #8.',
     ],
     walkthroughGuide: {
       label: 'Upper Junon 10-Squad Loop, Parade Rhythm Formations & Sniper Prompt',
@@ -595,13 +595,13 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       ],
     },
     warningBanner:
-      'JUNON PARADE CHECKLIST: Make a manual save before Commander Rude — recruit all 10/10 7th Infantry squads, snap the GREEN-OUTLINE (100%) photo at the posed cutout unit (#88), and score 100,000+ Likes (#7 & Stealing the Show) before leaving Upper Junon.',
+      'JUNON PARADE CHECKLIST: Make a manual save before the parade commander at the end of the street — recruit all 10/10 7th Infantry squads, snap the GREEN-OUTLINE (100%) photo at the posed cutout unit (#88), and score 100,000+ Likes (#7 & Stealing the Show) before leaving Upper Junon.',
     recoveryStatus: 'chapter-select',
     recoveryNote:
       'Upper Junon is a one-time Chapter 4 hub; missed squads, cutout photo #88, or 100k parade score require reloading your manual save or replaying Ch. 4 via Chapter Select.',
     preCutoffGate: {
       title: 'Before Reporting for the Upper Junon Parade',
-      cutoffTrigger: 'Reporting to Commander Rude starts the parade and closes the squad recruitment area',
+      cutoffTrigger: 'Reporting to the parade commander at the end of the street starts the parade and closes the squad recruitment area',
       recoveryStatus: 'chapter-select',
       recoverySummary: 'Save before reporting so you can retry the parade. Check the parade rewards at the dock before boarding.',
       trackedCheckIds: ['trove-88', 'ach-44'],
@@ -657,7 +657,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
           'Missed Ch. 2–3 purple-chest weapons fallback at The Full Arsenal (3,000 Gil each if missed)',
           'Elphadunk Bangle / Wisefox Bracelet (2,500 Gil) & Junon Materia / Accessory stock',
         ],
-        note: 'One-time Chapter 4 shopping window during squad recruitment before speaking to Commander Rude.',
+        note: 'One-time Chapter 4 shopping window during squad recruitment before speaking to the parade commander at the end of the street.',
       },
     ],
     linkedTroveIds: ['trove-07', 'trove-08', 'trove-88'],
@@ -1595,7 +1595,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
           steps: [
             'B2–B3 Opening: clear the first room and check the SE dead-end for Cloud\'s Crystal Sword; squeeze through the side gap and crawl into the right-hand room (opposite the Whispers) for Sapphire + the Grangalan spawn chain (#101 -> #102 Junior -> #103 Baby).',
             'Generator Puzzle #1 (First Flooded Hall): drop to the water, clear Amphidex, swim to the closed gate -> locate the nearby generator, follow its cable to the plug, pick up the plug with L2, and plug it into the gate terminal with Triangle.',
-            'B4 Warehouse & Coolant Control (Generator Puzzle #2): take the left hall for 3x Hazardous Material -> in Coolant Control, slip LEFT of the double stairs down the water ladder for Sage Armband -> fight Grandhorns up top, dive into the water at the broken bridge, climb the left ladder into the control room, and PULL the generator cart across toward the cargo containers — this BOTH frees the cord (plug it in with Triangle to raise the water!) AND creates the climb path up the containers to Red XIII\'s Golden Collar.',
+            'B4 Warehouse & Coolant Control (Generator Puzzle #2): take the left hall for 3x Hazardous Material -> in Coolant Control, slip LEFT of the double stairs down the water ladder for Sage Armband -> fight Grandhorns up top, dive into the water at the broken bridge, climb the left ladder into the control room, and PULL the generator cart all the way toward the cargo containers — plug the freed cord in with Triangle to restore power, then ACTIVATE THE SEPARATE CONTROL PANEL TO THE RIGHT to raise the water level! Before swimming back, climb onto the moved cart and red cargo container through the duct for Red XIII\'s Golden Collar, then drop down (respawned Grandhorns) and swim across the raised water.',
             'Missable B4 Connecting Passageway (water resets after dungeon!): cross the raised water, duck under rubble, check the right alcove for Remedy, and grab Subversion Materia at the end of the hall (slot Breach before Specimen H1024!).',
           ],
         },
