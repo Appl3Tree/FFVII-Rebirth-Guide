@@ -2583,7 +2583,7 @@ export const ENEMY_INTEL_BESTIARY: EnemyIntelEntry[] = [
     statusImmunities: 'Immune: Berserk, Slow, Stop, Silence, Sleep, Petrify, Stone, Morph',
     pressureAndStagger: 'Evade Seizing Claws or free the ally it grabbed to pressure it. Cripple its legs when it clings to the ceiling to bring it down and pressure it.',
     dropsStealMorph: 'None',
-    tacticalNotes: 'Weak to Fire; dodge Trine lightning lines and sever grabbing limbs with Firebolt Blade.',
+    tacticalNotes: 'Weak to Fire; dodge Trine lightning lines (or reflect Trine with Cloud\'s Counterfire / Sephiroth\'s Retaliation Stance) and sever grabbing limbs with Firebolt Blade.',
   },
   {
     id: 'ei-209',
@@ -2712,7 +2712,7 @@ export const ENEMY_INTEL_BESTIARY: EnemyIntelEntry[] = [
     assessTrapWarning: 'Story boss in Chapter 13—Assess before defeating the guardian.',
     damageAffinities: 'Lesser Resist: Fixed Damage · Immune: Proportional Damage',
     statusImmunities: 'Immune: Berserk, Slow, Stop, Poison, Silence, Sleep, Petrify, Stone, Morph',
-    pressureAndStagger: 'Deal enough damage as the walls close in to interrupt the charge and pressure it. Use the opposing element (Fire or Wind) to interrupt Arcane Eruption or Grand Spike. Stagger resistance: All damage types.',
+    pressureAndStagger: 'Deal enough damage as the walls close in to interrupt the charge and pressure it. Use the opposing element (Fire vs. Ice or Wind vs. Lightning) to interrupt Arcane Eruption or Crushing Grip. Stagger resistance: All damage types.',
     dropsStealMorph: 'None',
     tacticalNotes: 'Watch for falling rocks, Petrify, and Demon Rush walls; stay mobile and save Synergy/Limit bursts for stagger windows.',
   },

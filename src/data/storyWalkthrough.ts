@@ -13,10 +13,10 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'Linear flashback five years before Kalm. Gear, Gil, and Materia picked up here do not carry into Chapter 2, so focus on the ordered exploration path, equipping Assess as soon as Cloud splits off, and recording Materia Guardian before credits transition to Kalm.',
     objectives: [
       'Nibelheim pre-inn sweep (non-persistent): take the southeast route from the Crossroads and jump the fence behind the villager for Mega-Potion x1, cross northwest over the shack roof for a second Mega-Potion beside the machinery, and open Lockhart Residence 2F east room for Ether x1.',
-      'Mt. Nibel Southern Ridge pickups: backtrack from the broken bridge and climb the right outcrop for Wind Materia, go right inside Mako Measurement Facility 1F for Level Boost Materia, hop the left railing by the 2F stairs for Ether x1, and check behind the Heliport east of the bridge for Elixir x1 (you meet Kyuvildun before the facility, prior to unlocking Assess).',
+      'Mt. Nibel Southern Ridge pickups: after fighting the two Velociwings on the Trailhead path (before the broken bridge / crevice), check the storage clutter under the rusty awning for Mixed Hi-Potions x2; backtrack from the broken bridge and climb the right outcrop for Wind Materia, go right inside Mako Measurement Facility 1F for Level Boost Materia, hop the left railing by the 2F stairs for Ether x1, and check behind the Heliport east of the bridge for Elixir x1 (you meet Kyuvildun before the facility, prior to unlocking Assess).',
       'Equip Assess Materia immediately upon receiving it at "Clear the Way" after Cloud separates, then scan Insectoid Chimera (#140) -> Velociwing (#068) -> Screamer (#180); once reunited on Northern Ridge, scan Twin Brain (#056) and Zu (#060) — Synergy Skills (Counterfire / Voidshatter) unlock at the Zu fight, NOT during the earlier solo climb.',
-      'Northern Ridge flashback Materia & items: Gunnthra River Falls rest stop (HP Up), Gnipahellir Ravine right wall (Empowerment) & crooked-tree ledge after the crystal scene (Spare Change), Northern Ridge Bluff left drop past the planks (Magnify), past Zu steps (Mega-Potion) & left ledges before the east ladder (Precision Defense Focus), Appraisal Drilling Site 1F left stairs pallets (Auto-Cast) & NW crates during the 2nd gas puzzle (Comet), and both 2F Elixirs before the final rest stop.',
-      'Equip Assess before the final elevator/rest stop and Assess Materia Guardian (#208) immediately (weak to Fire; Double Helix is tutorialized as a charged Synergy Ability in its final phase). Demo players who skip the flashback still need Materia Guardian on Hard Mode or via Chapter Select.',
+      'Northern Ridge flashback Materia & items: Gunnthra River Falls rest stop (HP Up), Gnipahellir Ravine right wall (Empowerment) & crooked-tree ledge after the crystal scene (Spare Change), Northern Ridge Bluff left drop past the planks (Magnify), past Zu steps (Mega-Potion) & left ledges before the east ladder (Precision Defense Focus), Appraisal Drilling Site 1F left stairs pallets (Auto-Cast), NW crates behind the railing during the 2nd Air Purifier puzzle (Comet — clear the nearest Mako gas spot FIRST, pull the cart back to the giant door, open it, then push through for the remaining two spots), and both 2F Elixirs before the final rest stop.',
+      'Equip Assess before the final elevator/rest stop and Assess Materia Guardian (#208) immediately (weak to Fire; Double Helix is tutorialized as a charged Synergy Ability during Phase 3 Trine — or time Cloud\'s Counterfire / Sephiroth\'s Retaliation Stance to reflect Trine back for heavy damage while saving your Synergy Ability!). Demo players who skip the flashback still need Materia Guardian on Hard Mode or via Chapter Select.',
     ],
     bossQuickCards: [
       {
@@ -26,7 +26,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
         immuneResist: 'Immune: Proportional Dmg & all major statuses (Berserk, Slow, Stop, Silence, Sleep, Petrify, Stone)',
         mustStealOrAssess: 'Assess #208 on turn 1 (demo-skippers miss it until Chapter Select!)',
         staggerTrigger: 'Evade Seizing Claws or free the grabbed ally; cripple its legs when clinging to the ceiling',
-        killMoveWarning: 'Trine lightning floor lines & Seizing Claws pin (sever immediately with Firebolt Blade)',
+        killMoveWarning: 'Trine (interrupt with Double Helix, or reflect back using Cloud\'s Counterfire / Sephiroth\'s Retaliation Stance!) & Seizing Claws pin (sever with Firebolt Blade)',
       },
     ],
     hardModeTip:
@@ -62,7 +62,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'Claim Remake/INTERmission/Demo bonuses via System > DLC/Bonuses, sweep Kalm\'s persistent town chests, clear the first three Queen\'s Blood players and all four companion talks BEFORE meeting Aerith at the clock tower, then grab the Item Transmuter from Broden.',
     objectives: [
       'Sweep Kalm before heading to the clock tower: grab Ether x1 in the Inn\'s 2F southwest room, take The Rusty Arrow\'s upper back exit down the narrow side stair for Antidote x2, and loot the Headband along the south riverside walkway near the town entrance.',
-      'Speak to Tifa, Barret, Red XIII, and Aerith for top-tier affinity responses AND beat Kalm\'s three Queen\'s Blood opponents (Nene, Ned, Zehira) for New Blood BEFORE meeting Aerith at the clock tower, which temporarily closes town conversations and exploration.',
+      'Speak to all four companions for 3-star affinity responses — Barret ("First one\'s on me."), Tifa ("The place I made that promise to you."), Aerith ("Sure. Let\'s."), Red XIII ("I knew I could count on you.") — AND beat Kalm\'s three Queen\'s Blood opponents (Nene, Ned, Zehira) for New Blood BEFORE meeting Aerith at the clock tower, which temporarily closes town conversations and exploration.',
       'Receive the Item Transmuter, Sage x10, and Planet\'s Blessing x3 from Broden, then open the chest in the Air-Raid Shelter: Evacuation Passage for Laurel x3 before exiting into the Grasslands.',
     ],
     warningBanner:
@@ -117,7 +117,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     summary:
       'Follow the story route to Bill\'s Ranch to capture Piko and unlock open-world Odd Jobs, Hustle de Chocobo Rank III (00:31:00), all 30 Grasslands World Intel, 8 Chocobo Stops, 7 Caches, Prairie Moogle Rank 1, and Chadley\'s first Combat Simulator sets.',
     objectives: [
-      'Story route first: loot Cloud\'s Sleek Saber at the Abandoned Dock, then at Bill\'s Chocobo Ranch loot Aerith\'s Timeless Rod beside Chloe, climb Chloe\'s left ladder for Moogle Medal x1, and check behind the barn/fence for Aureate Pinion. Wrangle Piko, activate Bill\'s Ranch Tower, and finish the ranch practice lap to unlock Hustle de Chocobo Rank III (00:31:00, #1), Odd Jobs, and full regional Intel.',
+      'Story route first: at Oliver\'s Farm check the vending discounts (Hunter\'s Bangle 500 Gil vs. 1,500; Cushion 100 Gil), loot Cloud\'s Sleek Saber at the Abandoned Dock, then at Bill\'s Chocobo Ranch grab the vending discounts (Steal Materia 100 Gil vs. 500; Cushion 100 Gil), Aerith\'s Timeless Rod beside Chloe, Chloe\'s left ladder (Moogle Medal x1), and behind the barn/fence (Aureate Pinion). Catching Piko: stay crouched in yellow grass, sneak behind the 1st chocobo, wait for the 2nd to face away, pick up and throw a rock BEHIND Piko to turn him around, then wrangle. Finish the ranch practice lap to unlock Hustle de Chocobo Rank III (00:31:00, #1), Odd Jobs, and full Intel (early 300% Stagger tip: Tifa Chi Lv. 1 Unbridled Strength -> Omnistrike spam reaches 300% faster than Rise and Fall).',
       'Open-world Materia & Caches: grab Precision Defense Focus Materia on the NE cove island, Item Master Materia at far-west Grasslands Port, and Mistveil Reservoir\'s Chocobo cache (Beastman Armband, Hi-Potion, Ether) alongside Mako Pipe Junction, Thresher Waterwheel, Grassy Viaduct, Forgotten Treads, and Jadewind Hill (7th cache, Marshy Mire, opens after Midgardsormr). Repair all 8 Chocobo Stops and clear all 18 Grasslands Fiend Intel Combat Objectives.',
       'Lifespring unlock sequence: 2 Lifesprings unlock Excavation #1: Bygone Settlement (Armor Upgrades 1, Cushion, Windmill Gear); 4 unlock Classified Intel: Quetzalcoatl; 6 unlock Excavation #2: Pipeline Depository (Armor Upgrades 2, Basic Accessories, Camaraderie Earrings).',
       'Odd Jobs #1–#5 Gold Star tips: deliver all 3 correct flower colors (White, Yellow, Red) in Flowers from the Hill (#1); gather all 3 Rusted Plates + 5 Old Nails in Lifeline in Peril (#2); clear A Rare Card Lost (#3) and Livestock\'s Bane (#4); then finish Where the Wind Blows (#5 — requires #4, Excavation #1, and Quetzalcoatl) and pick up the dropped Cleansing Materia behind the repaired windmill!',
@@ -301,8 +301,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'Linear dungeon split into two squads. Grab the first persistent AP Up Materia BEFORE Sylph Gloves, move Assess onto Barret or Red XIII before the split, clear every mine pickup, and defeat Rude, Elena, and Mythril Golem.',
     objectives: [
       'Northern Quarry (before party split): in the first two-path room after the black-robed figures, take the right catwalk/upper route for the 1st persistent AP Up Materia FIRST, then drop past Crawler and Crystalline Crab to Northern Quarry — Storage beside the next stairs for Tifa\'s Sylph Gloves; also loot Ether x1, Iron Ore x5 behind the Archdragon, Hi-Potion x3, and lower-loop Lea Titanium x3.',
-      'First-half Assess order before the split: Crawler (#084), Crystalline Crab (#046), Ogre (#092), Archdragon (#086), Flan (#089), then Rude (#193) and Elena (#194). Move Assess to Barret or Red XIII before the party splits if you only have one orb equipped.',
-      'Barret & Red XIII route: open the purple chest at the Mine Depths — Lower Layer: Subterranean Terrace rest stop for Red XIII\'s Renegade\'s Collar, grab MP Up Materia in the SE water dead-end past the giant root, push the Eastern Quarry left minecart for Bulletproof Vest + Beast Bone x5, take the right ladder for 1,000 Gil, grab Hi-Ether by the bridge, and collect the on-path Lightning Materia after opening the gate.',
+      'Mythril Mine Assess order: Cloud\'s squad scans Crawler (#084), Crystalline Crab (#046), Ogre (#092 — parry basic club swings to pressure, but NEVER block/parry Fury or Furious Blows, which resist pressure!), Archdragon (#086), then Rude (#193) and Elena (#194); Barret & Red XIII then scan Flan (#089) right after the split. Move Assess to Barret or Red XIII before the party splits if you only have one orb equipped.',
+      'Barret & Red XIII route: open the purple chest at the Mine Depths — Lower Layer: Subterranean Terrace rest stop for Red XIII\'s Renegade\'s Collar, grab MP Up Materia in the SE water dead-end past the giant root, loot Beast Bone x5 on the left side of the preceding Eastern Quarry Crawler cavern BEFORE entering the minecart room, push the default-track minecart for Bulletproof Vest, take the right ladder for 1,000 Gil, grab Hi-Ether by the bridge, and collect the on-path Lightning Materia after opening the gate.',
       'Assess Mythril Golem (#210) with Barret/Red XIII, exploit Lightning on its head to pressure, then destroy its spawned arm/spine targets in Phase 2. After the boss, backtrack upstairs by Aerith\'s switch for Mythril Ore.',
     ],
     walkthroughGuide: {
@@ -333,7 +333,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
           heading: 'Eastern Quarry Track-Switch Cart & Boulder-Smash Gate Cart',
           badge: 'Exact Switch Order',
           steps: [
-            'So Close Yet So Far: do NOT flip the track lever first — push the minecart forward on the default track to reach the left ledge chest (Bulletproof Vest).',
+            'Before entering the minecart room, check the left side of the preceding Eastern Quarry cavern (guarded by Crawlers) for the Beast Bone x5 chest.',
+            'So Close Yet So Far: do NOT flip the track lever first — push the minecart forward on the default track to reach the tall left ledge chest (Bulletproof Vest).',
             'Pull the cart back to start, flip the center track lever, then push the cart along the alternate track to climb to the upper quarry.',
             'Two-Grand Gig: shoot down both ladders on the left; climb the right ladder first for 1,000 Gil, then climb the left ladder to the Rest Spot and 3 Crawlers.',
             'Pull the lever left of the tracks to raise the closed gate, push the cart out of the room, release it, and shoot the large boulders blocking the tracks with Barret (grab Hi-Ether right of the bridge).',
@@ -343,6 +344,16 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       ],
     },
     bossQuickCards: [
+      {
+        bestiaryId: 'ei-194',
+        bossName: 'Rude & Elena (Mythril Mine)',
+        spoilerSafeName: 'Chapter 3 Executive Operatives',
+        weakness: 'Elena: Lightning · Rude: Wind',
+        immuneResist: 'Greater Resist: Stop, Sleep · Immune: Proportional Dmg, Slow, Silence, Stone',
+        mustStealOrAssess: 'Assess BOTH #193 Rude (Steal: Mega-Potion) & #194 Elena before the party splits!',
+        staggerTrigger: 'Rush Elena first with heavy attacks/Thunder; at ~50% HP break Rude\'s Atlas Stance with Braver/Aero/Thunder to cancel Elena\'s Petite Powerhouse',
+        killMoveWarning: 'Elena\'s Stun Grenade barrages (hard to spot in the dark cave) & Rude\'s Shockwave/Spirit Geyser ledges',
+      },
       {
         bestiaryId: 'ei-210',
         bossName: 'Mythril Golem',
@@ -382,10 +393,10 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'Earn Belle the Mountain Chocobo, reach Under Junon to defeat Terror of the Deep and clear the inn night (grabbing Empress\'s Scepter), then unlock Crow\'s Nest via When Words Won\'t Do and sweep all 24 Junon World Intel, 8 Chocobo Stops, 8 Caches, Piano #1, Fort Condor, and all 5 Junon Odd Jobs before Priscilla\'s dolphin ride.',
     objectives: [
       'Early Junon & Under Junon story gate: complete Stuck in a Rut (#6, Gabe\'s Ranch — deliver all 3 Buried Driftwood for Gold Star) for Belle the Mountain Chocobo, and scoop up the free Level Boost Materia sitting in the small crater southwest of Activation Intel 2 (Buffeted Cape Tower). Watch Junon field packs: Tonadu retaliates with Assault/Swoop after taking damage (dodge it to pressure; weak to Wind), and hitting Ignilisk with Ice cools it off to lock out fire abilities.',
-      'Continue to Under Junon: Dolphin Cove (loot HP Up Materia on the dockyard path and Ether x1 by the boats), defeat and Assess Terror of the Deep (#211) on the beach, and complete the Under Junon Inn night (loot Aerith\'s Empress\'s Scepter in her room, Lightning Materia by the upstairs lounge fireplace, and complete inn companion talks).',
-      'Post-Inn Crow\'s Nest unlock: outside the inn, accept When Words Won\'t Do (#7 — keep Salmon at 80%+ HP for Gold Star; Assess Sandstorm Drakes) to open Crow\'s Nest. Inside Crow\'s Nest, collect Piano Sheet #1 (On Our Way — A-Rank 12,600+ earns HP Up Materia from Dorian), loot Warmage\'s Armband behind barrels on the north wooden balcony/platform of the piano building, check the Crow\'s Nest Vending Machine for QB Pack: Shut Up \'n\' Drive, grab Mythril Ore, Tourmaline x3, and Hi-Ether around town, and beat Queen\'s Blood Rank 3 boss Cameron.',
+      'Continue to Under Junon: Dolphin Cove (loot HP Up Materia on the dockyard path and Ether x1 by the boats), defeat and Assess Terror of the Deep (#211) on the beach, and complete the Under Junon Inn night (loot Aerith\'s Empress\'s Scepter in her room, Lightning Materia by the upstairs lounge fireplace, and pick 3-star affinity replies: Barret "Your Autograph", Aerith "You shoved a flower at me.", Red XIII "Huh. Not good.", Tifa "Only person from the village I remember is you.").',
+      'Post-Inn Crow\'s Nest unlock: outside the inn, accept When Words Won\'t Do (#7 — keep Salmon at 80%+ HP for Gold Star; Assess Sandstorm Drakes) to open Crow\'s Nest. Inside Crow\'s Nest, collect Piano Sheet #1 (On Our Way — A-Rank 12,600+ earns HP Up Materia from Dorian), loot Warmage\'s Armband behind barrels on the north wooden balcony/platform of the piano building, check the Crow\'s Nest Vending Machine for QB Pack: Shut Up \'n\' Drive, grab the 3 town chests (Mythril Ore left of the QB player in the stone building, Tourmaline x3 up the rear stone stairs to 2F, Hi-Ether NW ruined building past the drying racks), and beat Queen\'s Blood Rank 3 boss Cameron.',
       'Finish remaining Odd Jobs for Gold Star: Calling All Frogs (#8 -> Jumpfrog: Whirligig Whack Rank III 01:20:00, #3), The Hardest Sell (#9 -> Assess White Mousse), and Dreaming of Blue Skies (#10 -> feed Bovine Meat + take a Perfect photo for Gold Star & Warding Materia; Assess Mystic Dragon).',
-      'Clear Fort Condor Stages 1–4 for base regional Intel, plus optional post-chain Fort Condor Hard Mode Stages 1–4 (20 Party EXP + 4/12 Hard Protorelic Minigames + Trove #6). Dig up Excavation #3 (The Scars of War) & PLAY ARTS Sweeper (#61), repair all 8 Chocobo Stops, loot all 8 Caches (Belle required for Crows Camp & Ruined Treasury), clear all 12 Junon Fiend Intel Combat Objectives, defeat Mindflayer, and clear Phoenix + Junon VR bouts (1st Elemental Materia!). Complete all regional work before accepting Priscilla\'s dolphin prompt to Upper Junon.',
+      'Clear Fort Condor Stages 1–4 for base regional Intel, plus optional post-chain Fort Condor Hard Mode Stages 1–4 (20 Party EXP + 4/12 Hard Protorelic Minigames + Trove #6). Dig up Excavation #3 (The Scars of War) & PLAY ARTS Sweeper (#61), repair all 8 Chocobo Stops, loot all 8 Caches (Belle required for Crows Camp & Ruined Treasury), clear all 12 Junon Fiend Intel Combat Objectives, defeat Mindflayer, and clear Phoenix + Junon VR bouts (1st Elemental Materia!). Complete all regional work before accepting Priscilla\'s dolphin prompt (steer into beach balls to build launch speed; tap R2 sparingly to brake on sharp turns).',
     ],
     bossQuickCards: [
       {
@@ -538,6 +549,51 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'Recruit all 10/10 Midgar 7th Infantry squads during No "I" in Team before speaking to Commander Rude for 7th, Assemble!: (1) Larboard left platform, (2) posing by the Rufus Shinra cutout on the right street — snap the GREEN-OUTLINE (100%) photo here for Trove #88 (Rufus Shinra Cutout), (3) The Full Arsenal, (4) The Glabrescent, (5) Cecilia\'s of Junon, (6) Folios/Maghnata Books 3F, (7) Barracks Assembly Room 2F, (8) Barracks Briefing Room 3F, (9) Le Sourire upstairs NE, and (10) Larboard Garrison Storeroom downstairs.',
       'Make a MANUAL SAVE before talking to Commander Rude! Assign five units that produce three 3-star performances (e.g., Grenadiers, Grenadiers, Flametroopers, Riot Troopers, Riot Troopers) and hit 100,000+ Likes for Stealing the Show, Aerith/Tifa affinity, and Treasure Trove #7 & #8.',
     ],
+    walkthroughGuide: {
+      label: 'Upper Junon 10-Squad Loop, Parade Rhythm Formations & Sniper Prompt',
+      badge: '10/10 Squads · 3★ Parade',
+      tone: 'gold',
+      sections: [
+        {
+          heading: 'Aerodrome Approach & Ordered 10-Squad Street Loop',
+          badge: '5 Chests + Trove #88',
+          steps: [
+            'Aerodrome chests before the parade street: walk straight past the first right turn in Lower Maintenance Passage for Hi-Ether; after taking the elevator to Aerodrome Hangar, turn left past the serviced jet, squeeze past the leftmost fighter jet to the side catwalk stairs for 2,000 Gil; grab Survival Vest in the Larboard Passage changing room.',
+            'Squads 1–5 (West/Barracks side): (1) immediately left up the Larboard cannon platform; (2) cross right to the corner Barracks — top-floor Briefing Room (also loot Celeris); (3) one floor down in Barracks — Assembly Room; (4) next-door Inn upstairs past Maghnata Books to the top floor; (5) return left toward start where troops pose by the Rufus cutout — wait for the GREEN outline (100%) before snapping for Trove #88.',
+            'Squads 6–10 (East shops & Garrison): (6) The Full Arsenal weapon shop ground floor (staring at model cannon); (7) cross the street into The Glabrescent bar; (8) cross back north into Cecilia\'s of Junon item/materia shop; (9) take the SECOND staircase on the right near street end (past the guard) up to Le Sourire bar; (10) cross back north of Barracks into Larboard Garrison Storeroom downstairs (also loot 1,500 Gil).',
+          ],
+        },
+        {
+          heading: 'Parade Rhythm Legend, 3-Star Formations & Score Target',
+          badge: '100k–101k+ Likes',
+          rows: [
+            {
+              label: 'Button Symbol Legend',
+              detail: 'Red Diamond = single tap · Teal/Blue Circle = press & hold · Yellow Hexagon = rapid mash. Switch to 60fps Performance Mode if timing feels tight; pause -> Retry restarts before the parade with zero penalty.',
+            },
+            {
+              label: 'Best 3★ Formation (All 5 Special Units)',
+              detail: 'Grenadiers · Grenadiers · Flametroopers · Riot Troopers · Riot Troopers — replaces all 5 Security Officers to unlock three 3-star formations (Ramuh [rapid-tap], Shiva [hold], Bahamut [both]) plus Formation Bonus +2 from pairing matching units.',
+            },
+            {
+              label: 'Score Threshold Note',
+              detail: 'Community walkthroughs report 100,000+ to 101,000+ Likes (<6,000 downvotes) for Outstanding Achievement / Stealing the Show — aim for 101,000+ with the all-Special-Units formation to guarantee Commendation, Trove #7–#8 & Tifa/Aerith affinity.',
+            },
+            {
+              label: 'Accessibility Option',
+              detail: 'Never field 4+ Security Officers (locks two 1★ phases and caps score below threshold). To minimize rapid-tap prompts while staying eligible, field 2 Riot Troopers + 3 Security Officers (puts Ramuh at 1★ and avoids Bahamut, though it requires nearly all Great ratings).',
+            },
+          ],
+        },
+        {
+          heading: 'Post-Parade Yuffie Sniper Minigame',
+          steps: [
+            'Scale the linear scaffolding as Yuffie until the aiming sequence triggers.',
+            'Align the cursor ring over Rufus and press Confirm when the pulsing circle shrinks inside the target and flashes gold — nail 3 prompts cleanly to trigger the dock escape.',
+          ],
+        },
+      ],
+    },
     warningBanner:
       'JUNON PARADE CHECKLIST: Make a manual save before Commander Rude — recruit all 10/10 7th Infantry squads, snap the GREEN-OUTLINE (100%) photo at the posed cutout unit (#88), and score 100,000+ Likes (#7 & Stealing the Show) before leaving Upper Junon.',
     recoveryStatus: 'chapter-select',
@@ -714,10 +770,10 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     summary:
       'Collect Fortification Materia on deck, win all five Queen\'s Blood tournament bracket matches PLUS the separate Red XIII exhibition match, sweep cabin and cargo pickups, Assess all five first-time Maritime Emergency fiends, and defeat Jenova Emergent.',
     objectives: [
-      'Before registering: exit the Royal Lounge via the southern deck door for Fortification Materia, then speak to Aerith, Tifa, Barret, and Red XIII at the counter.',
-      'Win all FIVE Queen\'s Blood tournament bracket matches (selectable Rounds 1–3 -> Chadley semifinal -> Regina final), THEN play and win the separate Red XIII exhibition match for Card Royalty, Shinra-8 Tournament Trophy, Cards #095 Ifrit & #115 Terror of the Deep, Assess Materia Earrings, Red XIII affinity, and Treasure Trove #9.',
-      'After the tournament (before resting in your cabin): loot Celeris in the changing/cabin room and Antidote x2 in the sleeping quarters.',
-      'Maritime Emergency Assess order: scan Scrutineye (#181) and Experimental Varghidpolis (#182) on deck, then Necrotic Entity (#185), Daemonic Entity (#184), and Shrieker (#183) along the lower/cargo route.',
+      'Before registering: loot BOTH separate Antidote x2 chests in the Economy Floor 2nd-Class Cabins (middle southern cabin back-right corner AND northwestern cabin tucked immediately left inside the door), then exit the Royal Lounge via the southern (port) deck door for Fortification Materia (still reachable post-tournament before resting if skipped now!) and speak to Aerith, Tifa, Barret, and Red XIII.',
+      'Win all FIVE Queen\'s Blood tournament bracket matches (selectable Rounds 1–3 -> Chadley semifinal -> Regina final) AND win the separate Red XIII exhibition match immediately afterward to lock in Card Royalty, Shinra-8 Tournament Trophy, Cards #095 Ifrit & #115 Terror of the Deep, Assess Materia Earrings, Red XIII affinity, and Treasure Trove #9.',
+      'After the tournament (before resting in your cabin): grab Fortification Materia on the Royal Lounge south deck if missed earlier, open the newly unlocked NE girls\' changing cabin for Celeris, and verify both 2nd-Class Cabin Antidote x2 chests are looted before interacting with the hammock.',
+      'Maritime Emergency Assess order & cues: scan Scrutineye (#181 — auto-dodges physicals until attacking; zap with Thunder) and Experimental Varghidpolis (#182 — cannot be pressured; burst before Deafening Screech/self-destruct) on deck, then Necrotic Entity (#185 — hit with heavy abilities during spells/Subastral Fury), Daemonic Entity (#184 — weak Ice; flinches & pressures from behind), and Shrieker (#183 — Punisher-parry its spinning mace like Ch. 1 Screamer) along the lower/cargo route.',
       'Cargo Deck pickups & boss: open the purple chest in Cargo Deck 1F: 1st Freight Room for Tifa\'s Kaiser Knuckles, take the left-stairs detour in 3rd Freight Room for Mega-Potion, equip Assess at the final rest stop, and Assess Jenova Emergent (#206) immediately (break its exposed head when pressured, then shoulders and tentacles to build stagger).',
     ],
     walkthroughGuide: {
@@ -752,7 +808,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
               detail: 'Midgardsormr + Capparwire / Archdragon — especially effective against Madam M in Round 3.',
             },
           ],
-          note: 'Mulligan until you hold Cactuar + Levrikon (or Security Officer) and Crystalline Crab; drop Crystalline Crab in Mid to buff Top, then finish with Titan in far-left Mid.',
+          note: 'Key Tempo Trick — Turn-1 Pass: Because you go first by default, advancing into Column 2 often hands the AI a free pawn-flip in Column 3. Passing Turn 1 reverses turn order (and grows your hand) so YOU flip the opponent\'s contested pawns instead! Mulligan for Cactuar + Levrikon/Security Officer + Crystalline Crab/Archdragon.',
         },
         {
           heading: 'Exact Round 1–5 + Exhibition Counters',
@@ -771,18 +827,18 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
             },
             {
               label: 'R4 Semifinal — Chadley',
-              detail: 'Plays an aggressive buff deck and loves stealing pawns. Let Chadley advance first on a contested square, then immediately flip his pawn back with a forward 1-cost card.',
+              detail: 'Plays an aggressive buff deck and loves stealing pawns. Use the Turn-1 Pass tactic so Chadley advances onto contested squares first, then flip them back immediately.',
             },
             {
               label: 'R5 Final — Regina',
-              detail: 'Centers on Amphidex buff setups; aggressively push 1-cost pawns past column 3 early to deny her open buff squares.',
+              detail: 'Stacks buff cards (Crystalline Crab / Amphidex) to scale Chocobo & Moogle (+1/buff) and Ifrit (+2/buff). Destroying a single Crystalline Crab with Archdragon swings up to 9 points (+3 for you, -1 Crab / -2 buff / -1 Chocobo & Moogle / -2 Ifrit for Regina)!',
             },
             {
               label: 'R6 Exhibition — Red XIII',
-              detail: 'Pushes hard with Grasslands Wolf and Ogre, then drops Shinra Flamethrower in Mid to lock Top + Mid. Contest Mid early and pivot to Bottom if he commits Flamethrower.',
+              detail: 'Uses power-down removal alongside Grasslands Wolf, Ogre, and Shinra Flamethrower in Mid. Play cautiously even with an early lead and pivot to Bottom if he commits Flamethrower.',
             },
           ],
-          note: 'Purple Weapon Chest (Maritime Emergency): Cargo Deck 1F — 1st Freight Room holds Tifa’s Kaiser Knuckles.',
+          note: 'Maritime Emergency Night Sweep: Cargo Deck 1F — 1st Freight Room holds Tifa\'s Kaiser Knuckles (SE steps); 3rd Freight Room left-stairs walkway holds Mega-Potion.',
         },
       ],
     },
@@ -801,21 +857,21 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
         {
           id: 'step-09:mat-32',
           catalogId: 'mat-32',
-          label: 'Fortification Materia — Royal Lounge south deck door before registering',
+          label: 'Fortification Materia — Royal Lounge south (port) deck door (before registering OR post-tournament before resting)',
           category: 'gear',
           recoveryStatus: 'chapter-select',
         },
         {
           id: 'step-09:acc-84',
           catalogId: 'acc-84',
-          label: 'Assess Materia Earrings — beat the separate Red XIII exhibition match after Round 5!',
+          label: 'Assess Materia Earrings — win all 5 tournament rounds AND the separate Red XIII exhibition match!',
           category: 'gear',
           recoveryStatus: 'chapter-select',
         },
         {
           id: 'step-09:itm-28',
           catalogId: 'itm-28',
-          label: 'Celeris & Antidote ×2 — cabin & sleeping quarters chests before resting',
+          label: 'Celeris (NE changing cabin) & BOTH Antidote ×2 chests (2nd-Class Cabins S-mid & NW door) before resting',
           category: 'chest',
           recoveryStatus: 'chapter-select',
         },
@@ -877,6 +933,76 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'Beach battle: choose your partner pair for affinity (Aerith & Barret OR Tifa & Red XIII), clear Shrieker / Necrotic Entity / Daemonic Entity, then Assess Grasptropod (#200 — weak to Lightning; wait out Breakneck Spin for Overheat).',
       'When Evening Comes (talk to everyone before Barret): Tifa ("Lot\'s happened since then."), Aerith ("They\'re just thoughts"), Red XIII ("Don\'t sweat it."), Barret ("You tried. That\'s all that matters."). Next morning outside Johnny\'s Inn, recruit Yuffie with the exact chain (any wrong reply on prompts 1–3 ends the talk early!): "Beat it." -> "Kinda." -> "Hardly." -> "...You can come with."',
     ],
+    walkthroughGuide: {
+      label: 'Costa del Sol Minigame Solutions — Card Carnival R1–3, Cactuar Caper, Wheelies & Run Wild',
+      badge: '4 Minigame Guides',
+      tone: 'ocean',
+      sections: [
+        {
+          heading: 'Card Carnival — Costa del Amor Rounds 1–3 Exact Grid Solutions',
+          badge: 'A=Bot · B=Mid · C=Top',
+          intro:
+            'Grid notation uses chess rows from bottom to top (A = Bottom Row, B = Middle Row, C = Top Row) and columns 1–5 from left to right.',
+          rows: [
+            {
+              label: 'Round 1 (3 Cards)',
+              detail: '1. Fleetwing -> Bottom Row Col 3 (A3) · 2. Zu -> Top-Left (C1) · 3. Quetzalcoatl -> Mid Row Col 2 (B2).',
+            },
+            {
+              label: 'Round 2 (3 Cards)',
+              detail: '1. Fat Chocobo -> Bottom-Left (A1) · 2. Posh Chocobo -> Bottom Row Col 3 (A3) · 3. Chocobo & Moogle -> Bottom Row Col 2 (A2) (ignore Magic Pot trap; Posh Chocobo adds +3 bonus for 17 pts!).',
+            },
+            {
+              label: 'Round 3 (5 Plays)',
+              detail: '1. Moogle Trio -> Mid-Left (B1) · 2. Fleetwing -> Mid Row Col 2 (B2) · 3. Moogle Mage -> Bottom Row Col 2 (A2) · 4. Moogle Bard -> Top-Left (C1) · 5. Grasslands Wolf -> Bottom-Left (A1).',
+            },
+          ],
+        },
+        {
+          heading: 'Cactuar Caper — All 4 Exact Pink-Maraca Photo Locations',
+          badge: 'Green % Zoom',
+          intro:
+            'Press D-Pad Up for the camera and D-Pad Left for the clue map; tweak zoom until the percentage highlights green. Only photograph the PINK maraca-playing Cactuar (others are imposters — look for the Shinra Middle Manager standing nearby!).',
+          steps: [
+            '1. Card Carnival Pier (LEFT Pier): painted on the wave-breaking dolos rocks in the water in front of the LEFT wooden dock (the clue map misleadingly marks the right-side pier!).',
+            '2. Beach Hut Sign: painted on the signboard directly above the changing hut leading down to the beach.',
+            '3. Run Wild Cliff: painted high on the rockface directly above the Run Wild soccer course.',
+            '4. Port Fire Hydrant: tiny stamp painted on the red fire hydrant along the walkway leading back toward the Shinra-8 ship.',
+          ],
+        },
+        {
+          heading: 'Wheelie Rendezvous — Exact 6-Wheelie & Depot Loop',
+          badge: '2 Blue · 2 Red · 2 Yellow',
+          rows: [
+            {
+              label: '2 Blue Wheelies -> Beach Hut Depot',
+              detail: '1 outside The Royal Coast entrance + 1 outside Costa del Sol Resort entrance -> park both right of the beach changing hut first.',
+            },
+            {
+              label: '2 Red Wheelies -> South Entrance Depot',
+              detail: '1 outside The Royal Coast entrance + 1 outside Costa del Sol Resort entrance -> ride both back to Jenny\'s starting station.',
+            },
+            {
+              label: '2 Yellow Wheelies -> Costa del Amor Plaza',
+              detail: '1 outside the Run Wild stall + 1 up the slope left of Costa del Sol Resort / weapon store -> park both south of the dancers near the path to Johnny\'s Inn.',
+            },
+          ],
+        },
+        {
+          heading: 'Pirate\'s Rampage & Run Wild Execution Tricks',
+          rows: [
+            {
+              label: 'Pirate\'s Rampage (15,000+)',
+              detail: 'Hold fire on Purple Bombs until they flip Gold for 2× points (especially the Wave 4 ring!); press X to disable controller trigger haptics for effortless rapid fire with zero miss penalty; spam Wave 3 dog cages and Wave 4 Fat Chocobos.',
+            },
+            {
+              label: 'Run Wild (Solo 1st -> Silver Collar)',
+              detail: 'R2 = run/dash (control speed for shots), X = lob out of corners, Square = rocket shot. A 2nd ball spawns at 2:00 and trailing AI gangs up on the leader — once ahead in the final 30s, play pure goal defense! A 1st-place tie only gives Rank II.',
+            },
+          ],
+        },
+      ],
+    },
     warningBanner:
       'AFFINITY DOUBLE CHECK: Match Cloud\'s beachwear row with BOTH Tifa & Aerith simultaneously, finish all 4 evening beach dialogues, and pick "Beat it." -> "Kinda." -> "Hardly." -> "...You can come with." for Yuffie (wrong early answers end the dialogue!).',
     recoveryStatus: 'playthrough-lock-in',
@@ -1020,11 +1146,47 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     summary:
       'Ascend Mt. Corel and navigate the Coal Mines in exact weapon order (Wizard\'s Rod -> Twin Viper -> Barrage Blaster), set the minecart lever, defeat Custom Valkyrie and Gigatrice, sweep North Corel\'s pickups & Piano #3, and finish Odd Job #14 for Amethyst Collar.',
     objectives: [
-      'Mt. Corel (Cloud, Aerith, Red XIII): left of Ascent Rest Stop grab Aerith\'s Wizard\'s Rod + Enervation Materia on the ledge above water; First Trail pavilion base (Ruby); Second Trail clearing SE tunnel (MP Up Materia) & west tiny cave (3x Gold Dust); 350m Fourth Trail cross river north (Mythril Ore). Assess Heatseeker (#111) & Bagnadrana (#114), then Custom Valkyrie (#201 — Lightning/Wind; pressure during Cooling Protocol).',
+      'Mt. Corel (Cloud, Aerith, Red XIII): left of Ascent Rest Stop grab Aerith\'s Wizard\'s Rod + Enervation Materia on the ledge above water; First Trail pavilion base (Ruby); Second Trail clearing SE tunnel (MP Up Materia) & west tiny cave (3x Gold Dust); 350m Fourth Trail cross river north (Mythril Ore). Assess Heatseeker (#111) & Bagnadrana (#114 — rear deflects attacks, strike frontally!), then Custom Valkyrie (#201 — Lightning/Wind; pressure during Cooling Protocol).',
       'Corel Mines — Yuffie, Barret & Tifa: check left around the Reactor Gate building for 1,700 Gil. In Preparation Plant 1F–2F, grab Grappling Hook -> Yuffie\'s Twin Viper beside the generator -> 2F Hi-Ether, NW wall Emerald, south hidden grapple 5x Zinc Ore, and zipline landing 3x Exquisite Beast Hide. In Railway Control Tower 1F–3F, Assess Cockatrice (#116), climb/grapple for Illusionist\'s Armband, loot Barret\'s Barrage Blaster on the 1F outdoor ledge below the raised bridge, 3x Exquisite Beast Spine by the tunnel generator, and 3F Empowerment Materia -> Assess Bomb (#057) & Gigatrice (#212 — imbue cyclones with Fire).',
       'Coal Minecart Lever & Safety Bit: LEAVE the switch LEFT (default high route) for Barret affinity, or pull RIGHT (safe route) for Yuffie affinity. Before using the phone, detour up the left track zipline shack for Safety Bit.',
       'North Corel (after Dr. Sheiran\'s clinic): grab Revival Materia on the upper lookout stairs NE of Weapons Vendor and Elixir on the clinic roof via the south shed. Upstairs in the bar collect Piano Sheet #3 (Barret\'s Theme — A-Rank 9,300+ -> Warding Materia; also claim Dorian\'s MP Up for Tifa\'s Theme!), buy Uncanny Terrors, and beat QB players Biff & Rolf. Accept Odd Job #14 (Of Robed Men and Ransoms) in North Corel -> inside Old South Corel Mine loot Red XIII\'s Amethyst Collar (right of entrance) & Binding Materia (Central Colliery NW platform) and Assess Dark Claw (#118).',
     ],
+    walkthroughGuide: {
+      label: 'Corel Coal Mines Grapple-Wheel Puzzles, Hidden 2F Grapple & Minecart Shooter',
+      badge: '2 Weapons · 2 Wheels',
+      tone: 'emerald',
+      sections: [
+        {
+          heading: 'Preparation Plant 1F–2F — Hidden South Grapple (5x Zinc Ore)',
+          badge: 'Twin Viper',
+          steps: [
+            'Inside the Preparation Plant, pick up the Grappling Hook, open the purple chest beside the generator for Yuffie\'s Twin Viper, flip the generator, and ride up to 2F.',
+            'On 2F, throw Yuffie\'s shuriken (Triangle) to drop the ladder for Hi-Ether, exit NW to climb the structure for Emerald, then return to the south side past the broken elevator.',
+            'Swing south across the grapple point onto the rock outcropping -> TURN AROUND and look slightly right -> throw shuriken at the overhead target to expose the hidden grapple point -> swing across for 5x Zinc Ore, then grapple back aiming slightly right onto the climbable wall to power the elevator.',
+            'At 180m open air, climb the side platform to angle your shuriken past the fence for a crate avalanche; ride the zipline down and climb the ladder directly behind the landing for 3x Exquisite Beast Hide.',
+          ],
+          note: 'Corel Mines Enemy Warning: Sandhog Pie casts proportional Gravity attacks (Ice/guard pressures briefly); Bagnadrana deflects rear hits.',
+        },
+        {
+          heading: 'Railway Control Tower Loop & Spinning-Wheel Grapple #1',
+          badge: 'Barrage Blaster',
+          steps: [
+            'Past the Rest Stop and Cockatrice, face back toward the Rest Stop, climb the wall, and shuriken the rope to drop the ladder; climb it and swing through the grapple points angling RIGHT around the bend for Illusionist\'s Armband -> zipline back.',
+            'Slide down the pole near that ladder, beat 2 Cockatrices, and step outside below the raised bridge for Barret\'s Barrage Blaster (purple chest).',
+            'Backtrack to the indoor dead-end, shuriken the ceiling grapple, and swing around the rock onto Circular Wheel #1: SWING FORWARD to rotate the wheel, then CANCEL BACKWARD MOMENTUM on the backswing so it doesn\'t spin back -> repeat until you reach the ledge for 3x Exquisite Beast Spine and the conveyor switch.',
+          ],
+        },
+        {
+          heading: '3F Rail Grapple, Spinning-Wheel #2 & Coal Minecart Controls',
+          badge: 'Safety Bit + Shooter',
+          steps: [
+            'Ride the other conveyor to 3F, climb the junk pile for Empowerment Materia, and shuriken the giant green wall button outside to lower a rising grapple point.',
+            'Swing through the hanging supply crates onto the rail-mounted grapple, pump forward to ride the rail, and latch onto Circular Wheel #2 — use the same forward-swing / backswing-cancel rhythm until Yuffie kicks the green switch with her foot, lowering the final grapple up to the Bomb and elevator.',
+            'Minecart Switch & Rail-Shooter: LEAVE the track switch LEFT (default high route = Barret affinity) or pull RIGHT (safe route = Yuffie affinity); detour up the left track zipline shed for Safety Bit before ringing the phone. During the minecart ride, HOLD Square (Barret gun) and tap Triangle (Yuffie shuriken) to pop bonus Turbo Ether / X-Potion boxes.',
+          ],
+        },
+      ],
+    },
     bossQuickCards: [
       {
         bestiaryId: 'ei-201',
@@ -1089,7 +1251,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     objectives: [
       'Off the gondola, enter the round Cast Break Room straight ahead for Healing Materia, then beat Dio in the welcome 3D Brawler tutorial for Red XIII affinity. Rest at Ghost Square Haunted Hotel to trigger your Chapter 8 Date tour: Tifa, Aerith, or Yuffie accompanies Cloud if leading affinity; if Barret or Red XIII leads (or scores are low), Cloud tours solo (with Red XIII joining Battle Square).',
       'During Paint the Town Red, grab Steadfast Block Materia (Park Central 2F Golden Way Bridge right of the Speed Square stairs) and Lv. 3 HP Up Materia (Event Square Golden Theatre floor near the stage).',
-      'Clear Standard tiers for Treasure Trove: G-Bike Standard (30,000+, #19), 3D Brawler Standard 3 (#21), Galactic Saviors Standard (35,000+, #24), Queen\'s Blood Easy (#30), and Musclehead Colosseum Easy 2-Person bouts (#33 — The Zoomies & Devil-May-Care Desperados for Yuffie Vol. III are Lv. 28; Lv. 39–40 bouts Exemplary Exterminators & Ghoulish Delights for Red XIII Vol. IV plus 6-Person Colosseum can wait until you return with a full leveled party).',
+      'Clear Standard tiers for Treasure Trove: G-Bike Standard (30,000+, #19), 3D Brawler Standard 3 (#21 — dodge INTO the incoming punch: Left Stick Left / Right Stick Right, plus Up for straights & Down for uppercuts on tougher bouts; Dio\'s special combo follows a fixed order), Galactic Saviors Standard (35,000+, #24 — lock-on before firing Triangle Proton Bombs at the first/last ship in each squad), Queen\'s Blood Easy (#30 — Behind Enemy Lines reverses the board, making backward-pawn cards like Flan & Crawler top-tier), and Musclehead Colosseum Easy 2-Person bouts (#33 — The Zoomies & Devil-May-Care Desperados for Yuffie Vol. III are Lv. 28; Lv. 39–40 bouts & 6-Person Colosseum can wait until you return with a full leveled party).',
       'Spend GP on the 6 initial 100 GP Manuscripts, 7x 150 GP Cards (#135–#141), and 15 base 30 GP Trove figurines (#69–#81, #86, #87). Speak to the Chocobo Square receptionist, and hold off returning to Skywheel Square until ready — returning there locks you into the Battle Square sequence and Dustbowl descent.',
     ],
     warningBanner:
@@ -1198,39 +1360,75 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'Corel Desert -> Scrapyard: loot Barret\'s Vulcan Cannon immediately right of the path before the Scrapyard pit. Assess solo Barret boss Dyne (#198 — Fire; use scrap cover vs. Repentance) and Anuran Suppressor (#202 — Lightning; interrupt Palmer\'s "Neener, Neener"), then perform cleanly during the Buggy Escape rail-shooter for Barret affinity.',
     ],
     walkthroughGuide: {
-      label: 'Corel Prison Weapon Chests & Story Chocobo Race Route',
-      badge: '3 Weapons · Race vs. Joe',
+      label: 'Corel Prison Puzzles — Swindling Seminar, Desert Rush 42k+, Chocobo Race & Buggy Escape',
+      badge: '3 Weapons · 42k Route',
       tone: 'gold',
       sections: [
         {
-          heading: 'Dustbowl & Scrapyard Weapon Checkpoints',
+          heading: 'Dustbowl Checkpoints & Dead Silent Noise Gimmick',
           rows: [
             {
               label: 'Cloud’s Umbral Blade',
               detail: 'Purple chest right at the bottom of Solemnitude Manor 1F stairs while following Garth down.',
             },
             {
+              label: 'Dead Silent Shop (Sole Elixir)',
+              detail: 'Stepping on floor trash inside the Dustbowl weapon shop makes the owner refuse service! Walk carefully around the junk to buy the game\'s ONLY Gil-sold Elixir (3,000 Gil, Limit 1).',
+            },
+            {
               label: 'Tifa’s Dragon Claws',
               detail: 'Reward for Rank III (42,000+ pts) in Desert Rush Standard inside Corel Prison.',
             },
             {
-              label: 'Barret’s Vulcan Cannon',
-              detail: 'Purple chest immediately right of the dirt path just before dropping into the Scrapyard boss pit.',
-            },
-            {
-              label: 'Post-Race Gus’s Office',
-              detail: 'Immediately after winning the race, walk back into Solemnitude Manor 2F (guards are gone) to grab Lv. 2 Steal Materia before entering Corel Desert.',
+              label: 'Post-Race Gus’s Office & Scrapyard',
+              detail: 'Right after beating Joe, walk back up to Solemnitude Manor 2F (guards gone) for Lv. 2 Steal Materia, then loot Barret\'s Vulcan Cannon immediately right of the dirt path before the Scrapyard boss pit.',
             },
           ],
         },
         {
-          heading: 'Story Chocobo Race vs. Joe — Exact Execution',
-          badge: 'Start Dash + Drift Boost',
+          heading: 'Swindling Seminar — Truths vs. Lies Quick-Reference (500 Gil to Guess)',
+          badge: '1 Random Truth-Teller',
+          intro:
+            'Which swindler tells the truth is randomized per playthrough (4 lie, 1 tells the truth). Compare each NPC\'s line against the verified ground truths below:',
+          rows: [
+            {
+              label: '1. Thirsty Usain',
+              detail: 'TRUTH: Bail Jumper\'s specialty drink is Sunshine AND drinks are watered down. · LIE: Cosmo Canyons / not watered down.',
+            },
+            {
+              label: '2. Knucklehead Toya',
+              detail: 'TRUTH: Weapon shop sells Elixirs and demands silence. · LIE: Sells Potions / shop is ridiculously loud.',
+            },
+            {
+              label: '3. Sloppy Shawn',
+              detail: 'TRUTH: Gus\'s autobiography is in stock (on sale). · LIE: Out of stock / written by Garth.',
+            },
+            {
+              label: '4. Squinty Rachel',
+              detail: 'TRUTH: Graffiti at Gus\'s place features Stamp the dog. · LIE: Features a Del Sol Cactuar.',
+            },
+            {
+              label: '5. Blowhard Georgie',
+              detail: 'TRUTH: Rare Beast Battleground monster is Test 0. · LIE: Calls it Bug 0 or Type 0.',
+            },
+          ],
+        },
+        {
+          heading: 'Desert Rush Standard — 42,000+ Box Route (Dragon Claws)',
+          badge: 'Prime Mode + Braver',
           steps: [
-            'Gear Prep (Optional Edge): collect all 6 Sylkis Greens (3 extra beyond the 3 needed to enter) to buy the Gi Chocobo Gear from Esther’s Tack Shop. Equip any gear with Recovery Dash so off-road shortcuts accelerate instead of slowing Piko.',
-            'Start Dash: press R2 the instant the countdown ticks to 2 for a launch burst off the starting line.',
-            'Drifting Corners: hold R2 + tilt Left Stick into sharp turns until talon sparks escalate from low to high color, then release R2 for a turbo exit boost.',
-            'Balloons & Shortcuts: scoop Blue Speed Balloons (up to 10 stacks), trigger Yellow Dash Balloons with R1 (holds 2 charges — spend often), and save Red Ability Balloons (L1 Speed Burst) to recover from hazards or surge past Joe on the final straight while cutting inside corners.',
+            'Opening Burst: run right, enter Punisher Mode to pop the first lightning box, drop down the ramp, activate Prime Mode + Hold Square (Berserk) and dump Braver into the three 1,500-pt boxes -> smash the left gearbox, grab the left time box, and Braver the next lightning box.',
+            'Lower Loop: sweep the 200s and small room (Operator Mode on 50s, Braver on the 1,500-pt & next gearbox) -> ride the Red Elevator up (lightning + time box) -> ride the left Blue Elevator down -> clear the gearbox, turn right to smash 2 gearboxes guarding the 2nd Red Elevator, pass right for twin 1,500s + left shock box -> clear the 3 gearboxes and loop back for container-alley 50s + two more 1,500s.',
+            'Upper Elevators & Finish: climb the ramp, turn around for the stray 1,500-pt box, smash 3 gearboxes, ride Red Elevator (stand LEFT to grab a mid-ride time box) -> sweep the far 50s/time boxes past the Blue Elevator -> break the left 3 gearboxes to clear the top floor -> take the Blue Elevator chain back down (right-side elevator returns near start) to finish 42,000+ with ~20–30s spare.',
+          ],
+        },
+        {
+          heading: 'Story Chocobo Race vs. Joe & Buggy Escape Lane-Dodge Rule',
+          badge: 'Start Dash + [3]->[1]',
+          steps: [
+            'Chocobo Race Prep: collect all 6 Sylkis Greens (3 extra) to buy Gi Chocobo Gear from Esther (equip any Recovery Dash gear so off-road cuts accelerate Piko).',
+            'Start Dash & Drifting: tap R2 the instant the countdown hits 2; hold R2 + tilt Left Stick into sharp turns until talon sparks peak, then release for turbo boost. Scoop Blue Speed Balloons (up to 10), trigger Yellow Dash Balloons (R1, holds 2), and save Red Ability Balloons (L1) for hazards or the final straight.',
+            'Buggy Escape Rail-Shooter (Barret Affinity): Hold Square to fire, R1 to reload, Triangle for Overcharge, Right Stick to switch among 3 lanes. When staggered red grenade lanes appear (e.g., [3][1][2]), hold on the LAST lane [3] and shift into [1] the instant [1] detonates; focus Palmer\'s Eradication Laser in Phase 3 to interrupt it.',
           ],
         },
       ],
@@ -1243,8 +1441,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
         weakness: 'Fire',
         immuneResist: 'Immune: Proportional Dmg, Slow, Silence, Petrify, Stone',
         mustStealOrAssess: 'Assess #198 — equip Assess on solo Barret before dropping into the Scrapyard!',
-        staggerTrigger: 'P1–P2: Fire & burst damage · P3: cripple his Scrap Arm or Whips (raw damage stops pressuring)',
-        killMoveWarning: 'Repentance gunfire & tentacle sweeps (use scrap metal piles for cover!)',
+        staggerTrigger: 'P1–P2: Fire & burst · P3: keep 1 ATB stocked (avoid Focused Shot!) and use Maximum Fury to pop scrap tendrils (Undying Rage / Phantom Ray / Hidden Barb) & pressure him',
+        killMoveWarning: 'Repentance laser (hide behind fresh scrap piles) & Hidden Barb ground spikes (Chakra tip: queue two Chakras at critical HP to snapshot the low-HP heal twice!)',
       },
       {
         bestiaryId: 'ei-202',
@@ -1386,6 +1584,33 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'Gongaga Reactor Part 1 (Cloud, Barret, Red XIII, Cait Sith): B2 Freight Corridor dead-end -> Cloud\'s Crystal Sword; B3 Control Room -> Grangalan (let it spawn Junior & Baby!) + Sapphire; B4 Warehouse -> 3x Hazardous Material; B4 Coolant Control -> water ladder Sage Armband, raise water with cart/containers for Red XIII\'s Golden Collar; B4 Connecting Passageway (MISSABLE — water resets and locks!) -> Remedy & Subversion Materia (equip Breach!); Reactor Core -> Assess Amalgam (#186 — must be burning when killed or it revives!) -> Specimen H1024 (#203 — Ice; Breach Barrier/Manaward).',
       'Gongaga Reactor Part 2 (Tifa, Aerith, Yuffie — ALL 5 CHESTS MISSABLE once the grappling gun is returned to Cissnei!): 1F Loading Bay outside grapple -> 10x Exquisite Beast Hide; B1 Output Regulation flooded room center grapple, TURN AROUND to side beam -> Tifa\'s Tiger Fangs; B2 Output Regulation drop -> Hi-Ether; 1F Gate Generator -> 3x Hazardous Material & Sapphire -> rooftops -> Assess Crimson Mare Mk. II (#204 — Lightning on Sabers/Makocannons; loses Lightning weakness on Gauntlets).',
     ],
+    walkthroughGuide: {
+      label: 'Gongaga Reactor Puzzles — Cloud\'s Generator Cords & Tifa\'s 5 Missable Grapple Chests',
+      badge: '3 Weapons · Missable Subversion',
+      tone: 'emerald',
+      sections: [
+        {
+          heading: 'Cloud\'s Route — Both Generator-Plug & Water-Level Puzzles',
+          badge: 'Crystal Sword + Golden Collar',
+          steps: [
+            'B2–B3 Opening: clear the first room and check the SE dead-end for Cloud\'s Crystal Sword; squeeze through the side gap and crawl into the right-hand room (opposite the Whispers) for Sapphire + the Grangalan spawn chain (#101 -> #102 Junior -> #103 Baby).',
+            'Generator Puzzle #1 (First Flooded Hall): drop to the water, clear Amphidex, swim to the closed gate -> locate the nearby generator, follow its cable to the plug, pick up the plug with L2, and plug it into the gate terminal with Triangle.',
+            'B4 Warehouse & Coolant Control (Generator Puzzle #2): take the left hall for 3x Hazardous Material -> in Coolant Control, slip LEFT of the double stairs down the water ladder for Sage Armband -> fight Grandhorns up top, dive into the water at the broken bridge, climb the left ladder into the control room, and PULL the generator cart across toward the cargo containers — this BOTH frees the cord (plug it in with Triangle to raise the water!) AND creates the climb path up the containers to Red XIII\'s Golden Collar.',
+            'Missable B4 Connecting Passageway (water resets after dungeon!): cross the raised water, duck under rubble, check the right alcove for Remedy, and grab Subversion Materia at the end of the hall (slot Breach before Specimen H1024!).',
+          ],
+        },
+        {
+          heading: 'Tifa\'s Route — Flooded Room & Gate Generator Grapple Sequence (All 5 Chests Missable!)',
+          badge: 'Tiger Fangs · 5/5 Chests',
+          steps: [
+            '1F Loading Bay: clear Shinra troops outside, grapple over the locked gate, slide down the ladder, and grapple across to the opposite platform for 10x Exquisite Beast Hide.',
+            'B1–B2 Output Regulation: swim through the now-flooded corridor, climb onto the far platform, and grapple UP twice through the ruins -> TURN AROUND (look NE) and grapple to the side beam for Tifa\'s Tiger Fangs -> drop down, grapple above the 2 Chimera Mimics into the adjacent chamber, and drop for Hi-Ether.',
+            '1F Gate Generator (DO NOT push the cart before looting!): grapple upward to the Gate Generator room -> first loot 3x Hazardous Material behind/below the unreachable plug, then look RIGHT of the gate and drop down the slight ledge (ignore the grapple point first) for Sapphire.',
+            'Now grapple up and around the room to the movable generator cart, push it forward as far as it goes, slide down the center pole/rope, plug the cord into the gate terminal, and ascend to the rooftops for Crimson Mare Mk. II.',
+          ],
+        },
+      ],
+    },
     warningBanner:
       'GONGAGA REACTOR MISSABLES & SPAWN-CHAIN ASSESS TRAP: Let Grangalan (#101) spawn Grangalan Junior (#102) and Baby Grangalan (#103) in B3 Control Room, loot Remedy & Subversion Materia in Cloud\'s B4 Connecting Passageway (water-level lock!), and grab ALL 5 chests on Tifa\'s route including Tiger Fangs before finishing the reactor (Cissnei takes back the grappling gun!).',
     recoveryStatus: 'chapter-select',
@@ -1435,8 +1660,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
         weakness: 'Ice',
         immuneResist: 'Immune: Fire, Lightning, Proportional Dmg, Slow, Poison, Stone',
         mustStealOrAssess: 'Assess #203 in the Reactor Core',
-        staggerTrigger: 'Breach Barrier/Manaward and burst with Blizzara right after Mako Ingestion',
-        killMoveWarning: 'Empowered toxic burst after Mako Ingestion (interrupt before it finishes charging)',
+        staggerTrigger: 'Use Subversion (Breach) to strip Barrier/Manaward after Mako Ingestion and burst with Blizzara/Synergy to cancel its Memento Mori countdown',
+        killMoveWarning: 'Memento Mori (lethal if Mako Ingestion countdown finishes!) · P2 (<50% HP) Mako Overdose poisons & furies everyone — including the boss, letting you burst it down!',
       },
       {
         bestiaryId: 'ei-204',
@@ -1613,7 +1838,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'On the way into town, stop at Kamaria\'s Ranch for Bonds of Trust. Catch Aponi to reach the gliding routes, and score 3,600 or more on Glide de Chocobo Course 1 for Yuffie\'s Crescent Sickle. You can sweep the stops and caches now or return after the Cave of the Gi.',
       'Cosmo Canyon Town & Observatory: inside Syldra Inn (Water Grotto), collect Piano Sheet #5 (Two Legs? Nothin\' To It — A-Rank 17,400+ -> Disempowerment Materia), beat QB player Robin (#051), and check the open patio bar table for Chakra Materia. Buy Chimerical Creatures & Stranger Than Fiction at Wind Grotto and beat Bernard (#061) & Ka\'dina (#066). After the Planetology Review, clear the Observatory Treasury ("Parting Gift"): 5x Moogle Medals, 5,000 Gil, Cosmotite Ore, X-Potion, and Cait Sith\'s Crystal Megaphone.',
       'River of Lights Festival (OCCURS BEFORE Cave of the Gi!): speak to Barret ("No, we fight."), Tifa ("You did good."), Red XIII ("I\'ll lend an ear."), and Yuffie ("Pretty much.") FIRST — approaching Aerith ("Encourage her.") immediately ends the festival!',
-      'Cave of the Gi (Red XIII & Barret): Chamber of Deception -> Hi-Ether, Revival Earrings, Mist Mega-Potion, Celestial Bangle, Timeworn Talisman. Chamber of Folly / Hall of Diversion (ALL 6 OPTIONAL RELICS MISSABLE AFTER DUNGEON!) -> deliver Exquisite Beast Spine, Crimsonite Crystal, Gi Warrior\'s Charm, Lv. 3 Healing Materia (right wall mid-platform), Baobab Wood, and Red XIII\'s Mystic Collar (right wall front platform) plus the Ruby Gi Statue. Walk of Insolence -> 5x Exquisite Beast Hide, Cosmotite Ore, NE climb Phoenix Down & Lv. 2 Fortification Materia.',
+      'Cave of the Gi (Red XIII & Barret): Chamber of Deception -> Hi-Ether, Revival Earrings, Mist Mega-Potion, Celestial Bangle, Timeworn Talisman. Chamber of Folly / Hall of Diversion (ALL 6 OPTIONAL RELICS MISSABLE ONCE YOU LEAVE THE DUNGEON!) -> deliver Exquisite Beast Spine (reported as x99 in GameFAQs #81141; unquantified in other guides), Crimsonite Crystal, Gi Warrior\'s Charm, Lv. 3 Healing Materia (right wall mid-platform), Baobab Wood, and Red XIII\'s Mystic Collar (right wall front platform) plus the Ruby Gi Statue. Walk of Insolence -> 5x Exquisite Beast Hide, Cosmotite Ore, NE climb Phoenix Down & Lv. 2 Fortification Materia.',
       'Chamber of Sacrifice -> 2x Giga-Potion, Ether; Gate of Anger lower platform -> Barret\'s Calamitous Bazooka; Gate of Rancor -> 3x Gold Needle; Gate of Grief NE tall climb -> Lv. 2 Empowerment Materia, 5x Oregano, 2,600 Gil. Assess Gi Specter (#153), Gi Nattak (#213), and Soul Flame (#214 — destroy Soul Flames before statue possession; save Limits for Doom).',
       'Village of the Gi (Outcasts\' Shore — cannot revisit without Chapter Select): immediately left of the Rest Stop open the purple chest for Aerith\'s Ceremonial Staff, clear the 3 Gi Specter waves, and exit back to Cosmo Canyon ("Uninvited Guests") to unlock Odd Jobs #21–#23.',
     ],
@@ -1635,25 +1860,26 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
           heading: 'Chamber of Folly / Hall of Diversion — All 6 Missable Relics + Ruby Gi Statue',
           badge: 'Hold L2 to Carry',
           intro:
-            'Hold L2 as Red XIII to carry each artifact in his mouth and drop it in the glowing circle beside Bugenhagen. Deliver all 6 optional relics BEFORE exiting the chamber.',
+            'Hold L2 as Red XIII to carry each artifact in his mouth and drop it in the glowing circle beside Bugenhagen. (Note: delivering the Ruby Gi Statue spawns a Gi Lancer, not an instant room lockout — only leaving the dungeon permanently locks unclaimed relics, so deliver all 6 before moving on.)',
           steps: [
-            'Left of statue (ground, 1st artifact) → Exquisite Beast Spine.',
-            'Left of statue (ground, 2nd artifact) → Crimsonite Crystal.',
-            'Right of statue (ground) → Gi Warrior’s Charm.',
-            'Climb the right-side wall to the mid-platform → Lv. 3 Healing Materia.',
-            'Climb the left-side wall to the mid-platform → Baobab Wood.',
-            'Climb the right-side wall all the way to the front lower ledge near the Ruby statue → Red XIII’s Mystic Collar (purple weapon relic).',
-            'Deliver the glowing Ruby Gi Statue on the upper front ledge last: this spawns a Gi Lancer — hit it with Fire or Cure/Potion (undead damage) to pressure it, then pick up the Ruby Gi Statue off the floor to advance.',
+            'Left of statue (ground, 1st bone artifact) → Exquisite Beast Spine (reported as ×99 in GameFAQs #81141; unquantified in other guides).',
+            'Left of statue (ground, 2nd rock artifact) → Crimsonite Crystal.',
+            'Right of statue (ground, ominous arrow) → Gi Warrior’s Charm.',
+            'Climb the right-side wall to the mid-platform (faded orb) → Lv. 3 Healing Materia.',
+            'Climb the left-side wall to the mid-platform (wood) → Baobab Wood.',
+            'Climb the right-side wall all the way to the front lower ledge near the Ruby statue (Watcher\'s Glaive) → Red XIII’s Mystic Collar (purple weapon relic).',
+            'Deliver the glowing Ruby Gi Statue on the upper front ledge last: defeat the spawned Gi Lancer with Fire, back-strikes, or Cure/Potion (undead damage), then pick up the Ruby Gi Statue off the floor to advance.',
           ],
         },
         {
-          heading: 'Walk of Insolence Altars, Chain Gates & Remaining Dungeon Weapons',
-          badge: '3 More Weapons',
+          heading: 'Walk of Insolence Altars, Exact 3-Gate Chain Sequence & Weapons',
+          badge: '3 Gates · 3 More Weapons',
           steps: [
             'Cosmo Observatory Treasury (before entering cave): open the purple chest for Cait Sith’s Crystal Megaphone.',
-            'Walk of Insolence Altars: place Ruby Gi Statue in the far-left altar; take the right stairs + wall-run for Phoenix Down, Lv. 2 Fortification Materia (water pool), and the Emerald Statue (beat Gi Lancer on return); grab the Amber Statue beside its altar (stairs behind it hold Cosmotite Ore).',
-            'Gate of Anger (First Gate): BEFORE pulling the chain, turn around and drop to the lower enemy platform for Barret’s Calamitous Bazooka (purple chest), then pull the chain back all the way.',
-            'Gate of Rancor & Gate of Grief (Gates 2–3): pull the bridge chain, then hook the 2nd gate chain on the right post. At Gate 3, climb the immediate right wall first for Lv. 2 Empowerment Materia, pull the lower bridge chain → climb right for upper bridge chain (2,600 Gil across) → carry the loose floor hook from left of the gate to the right pillar to latch the final chain.',
+            'Walk of Insolence Altars: loot 5× Exquisite Beast Hide left of the hall -> place Ruby Gi Statue on the Ruby Altar, grab Cosmotite Ore up the SE dead-end stairs, place the nearby Amber Statue, then wall-run NE (solo Red XIII) -> turn right for Phoenix Down & Lv. 2 Fortification Materia -> collect Emerald Gi Statue (beat Gi Lancer on return).',
+            'Gate 1 — Gate of Anger: climb down left of the stairs for Ether -> BEFORE pulling Gate 1\'s chain, drop south to the lower enemy platform for Barret’s Calamitous Bazooka (purple chest), then pull the right chain back all the way until it auto-latches.',
+            'Gate 2 — Gate of Rancor: pull the gap bridge chain, loot 3× Gold Needle right of the climbable wall, then pull Gate 2\'s chain and hook it onto the nearby Y-shaped post (defeat Gi Sorcerer first beyond the gate so it cannot cast Arise!).',
+            'Gate 3 — Gate of Grief: climb the tall NE wall twice (solo Red vs. 4 Two-Faces) for Lv. 2 Empowerment Materia -> drop back down, pull the bridge pulley, and immediately scurry up the wall for 5× Oregano -> at the final gate, pull Chain #1 (bridge 1) -> climb right wall for Chain #2 (bridge 2) -> climb opposite left wall for 2,600 Gil -> carry the loose Y-shaped hook stick from the left corner into the right-side pedestal slot, then pull Gate 3\'s chain onto it.',
             'Village of the Gi — Outcasts’ Shore (cannot revisit without Chapter Select): immediately left of the Rest Stop open the purple chest for Aerith’s Ceremonial Staff.',
           ],
         },
@@ -1680,7 +1906,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
         {
           id: 'step-19:itm-93',
           catalogId: 'itm-93',
-          label: 'Hall of Diversion Relic 1/6: Exquisite Beast Spine (left of statue, ground #1)',
+          label: 'Hall of Diversion Relic 1/6: Exquisite Beast Spine (left of statue, ground #1 — reported ×99 in GameFAQs #81141)',
           category: 'relic',
           recoveryStatus: 'chapter-select',
         },
@@ -1747,11 +1973,11 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
         bestiaryId: 'ei-213',
         bossName: 'Gi Nattak',
         spoilerSafeName: 'Chapter 10 Cavern Boss',
-        weakness: 'Healing / Raise (Undead)',
+        weakness: 'Healing / Cure (Undead)',
         immuneResist: 'Immune: Proportional Dmg, Fixed Dmg, Slow, Petrify, Stone',
         mustStealOrAssess: 'Assess BOTH #213 Gi Nattak AND #214 Soul Flame (notorious Assess trap!) on Barret/Red XIII',
-        staggerTrigger: 'Destroy Soul Flames before statue possession; staggering clears Gi\'s Curse debuffs',
-        killMoveWarning: 'Doom countdown timer (save Limit Breaks & Synergy Abilities to finish him before 0!)',
+        staggerTrigger: 'Destroy Soul Flames (Maximum Fury / Magnify Blizzara) before statue possession inflicts un-cleansable curses (Ruby: Halve HP · Amethyst: Halve MP · Emerald: Deplete ATB · Amber: Shrink Arena) — only Stagger clears them!',
+        killMoveWarning: 'Doom countdown at 25%–15% HP (HP-gated AND bypasses Safety Bit / instant-death immunity — save Summon & Limit Breaks to kill before 0!)',
       },
     ],
     inlineShops: [
@@ -1914,7 +2140,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     summary:
       'Complete Nibelheim, Mt. Nibel, Shinra Manor, and Roche BEFORE finishing Nibel open world (Protorelics #1–#4 and Odd Job #25 / Piano #6 unlock only after Roche!). Grab ATK<->MATK Materia, Hades Armlet, safe code 36-10-59-97, and manual-save before Cait Sith\'s conveyor.',
     objectives: [
-      'From the airstrip, you can detour to the Chocobo Sage\'s Manor on the southeast coast. Catch Selena, accept Esoteric Secrets of the Elders, and collect the Level Boost Materia and Elixir upstairs. Use Selena for the island stops and caches. Collect 45 total Chocograss for Gjallarhorn and all 50 for Cleansing Materia Earrings; Zoom de Chocobo awards the Chocobo Armband.',
+      'From the airstrip, you can detour to the Chocobo Sage\'s Manor on the southeast coast. Catch Selena, accept Esoteric Secrets of the Elders, and collect the Level Boost Materia and Elixir upstairs. Use Selena for the island stops and caches (avoid reading Nibel Lifespring Region Intel logs until after entering Nibelheim if you want zero chapter-twist spoilers). Collect 45 total Chocograss for Gjallarhorn and all 50 for Cleansing Materia Earrings; Zoom de Chocobo awards the Chocobo Armband.',
       'Nibelheim ("A Village Changed"): buy Prehistoric Beasts at the General Store, beat QB players Turner (Town Hall, #068) & Dale (Tifa\'s House 2F, #071), open Nidhogg Hotel 2F Zack flashback room for Mist Mega-Potion, and hit all 5 final party affinity talks: Aerith ("Sounds like something I\'d do."), Tifa ("Have I helped you get through it all?"), Yuffie ("Yup."), Red XIII ("This isn\'t my hometown."), Barret ("Hell yeah you\'re right. Screw them.").',
       'Mt. Nibel (Cloud, Tifa, Yuffie): Garm Pass -> Tifa\'s Crystal Gloves; Gunnthra River Falls foot -> Elixir; Gnipahellir Ravine left path -> HP<->MP Materia; Northern Ridge (Screamer #180) -> right ledges Emerald, Sapphire & hidden climb Fortification Materia Earrings, middle platform Cloud\'s Igneous Saber, left wall Mythril Ore, drop left X-Potion, summit SE Warding Materia, NE path Dragon (#069 — Ice; pressures after Roar); Distribution Plant Pipe Maze (A2 -> Lv.4 Cosmotite Ore -> E1 -> C2/D2 -> Lv.2 2x Screamer & Hi-Ether -> F1 -> Lv.1); Reactor Passage Giga-Potion -> Diabolic Variant (#021 — Ice; break glowing Right Arm).',
       'Shinra Manor — Mako Research Facility (Cait Sith, Aerith & Barret; enemies: Black Bat #163, Bahba Velamyu #162, Rictus #187, Adjudicator #189): Section W SE cell switch -> Cait Sith\'s Golden Megaphone, Freight Corridor vent -> Revival Earrings; Section N Gen 1 -> Giga-Potion, Gen 3 E corner -> Barrier Materia; Section E Ventilation Control -> 1F 1,700 Gil -> flip Blue -> 2F Dry Ether -> 3F Adjudicator -> BEFORE flipping switch, take 3rd Blue vent to 4F for ATK<->MATK Materia -> drop to 3F, flip Red -> Materials Storage 1F (2x Adjudicator) for best-in-slot Hades Armlet -> weight elevator -> solo Cait Yin & Yang (#188 — Fire; Elemental+Lightning on armor nullifies Yang).',
@@ -1922,37 +2148,37 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'Shinra Manor Basement -> Nibelheim Gate: at Vincent\'s coffin pick "Sephiroth" -> Assess Galian Beast (#199 — Fire + Deprotect/Deshell; Cait Sith locked) -> heal at the outside Rest Stop -> solo Cloud duel vs. Roche (#191 — Punisher-parry normal combos, dodge named unblockables) to unlock post-Roche Nibel cleanup.',
     ],
     walkthroughGuide: {
-      label: 'Shinra Manor Cait Sith Box-Throwing Room Solutions & Safe Code',
-      badge: 'Golden Megaphone · Trove #68',
+      label: 'Mt. Nibel Ridge/Pipe-Maze Route & Shinra Manor Cait Sith Solutions',
+      badge: '3 Weapons · Pipe Maze · Safe 36-10-59-97',
       tone: 'crimson',
       sections: [
         {
-          heading: 'Section W — Cell Switches, Golden Megaphone & Jammed Elevator Pipe',
-          badge: 'Rooms 1–2',
+          heading: 'Mt. Nibel Northern Ridge Cliff-Drop Order & Distribution Plant Pipe Maze',
+          badge: 'Igneous Saber · A2->E1->C2->F1',
           steps: [
-            'Hold R2 to roll through the cell vent and defeat Bahba Velamyu. Press D-Pad Up to summon the Moogle, step onto the glowing blue floor pad to drop a crate, grab it with L2, and hold R1 + Left Stick to throw it at the wall switch right of Barret & Aerith’s cell.',
-            'BEFORE leaving Section W: spawn a second crate and throw it at the southern barred cell door switch to open the room holding Cait Sith’s Golden Megaphone (purple chest). Down the hall after the next fight, roll through the side vent for Revival Earrings.',
-            'Jammed Elevator Pipe (Debris Disturbance): call the elevator at the terminal; drop a crate, step onto the slightly raised right platform facing the broken pipe directly, and pull Left Stick straight down the center of the aim semicircle for maximum power to smash the pipe (you can also smash the background crates for Gravity Materia).',
+            'Foot to Ravine: loot Tifa\'s Crystal Gloves past Gunnthra Bridge, climb down Gunnthra River Falls cliff for Elixir, and grab HP<->MP Materia beside the Gnipahellir Ravine Mako spring.',
+            '160m–300m Screamer Cliffs (minimal-backtrack order): hop the shaded FAR-RIGHT ledges to the yellow ladder base for Emerald -> climb ladder + right platform for Sapphire -> scale the hidden climbing wall right beside Sapphire and drop onto the left wooden walkway for Fortification Materia Earrings -> loop the upper wall back down to the center structure for Cloud\'s Igneous Saber -> climb the opposite LEFT wall to the rusted-fence ramp for Mythril Ore -> climb the right wall past the wooden boards, climb two yellow handholds, and drop LEFT into the shadows for X-Potion -> summit SE ridge for Warding Materia -> NE path Dragon (#069 — back off during Roar, then strike to pressure).',
+            'Mako Distribution Plant Pipe Maze (Lv. 5 -> Lv. 1): slide down middle pipe A2 -> Lv. 4 Cosmotite Ore -> pipe E1 to Lv. 3 (crates) -> take the RIGHT pipe of either pair (C2 or D2; C1/D1 skip Lv. 2!) -> Lv. 2 defeat 2 Screamers for Hi-Ether -> pipe F1 to Lv. 1.',
+            'Lv. 1 Locked Gate & Reactor Passage: pull the wheeled Mako Scrubber left of the gate against the broken fence section to vault over and flip the power switch (unlocks the Lv. 5 return elevator if anything was missed); grab Giga-Potion past the Twin Brains before Diabolic Variant.',
           ],
         },
         {
-          heading: 'Section N — Cushioned Cart Valve & Rotating Mako Wheel',
-          badge: 'Rooms 3–4',
+          heading: 'Shinra Manor Sections W & N — Golden Megaphone, Pipe & Mako Wheel',
+          badge: 'Rooms 1–4',
           steps: [
-            'Generator Valve (Cushioned Cart): roll through the vent by Aerith & Barret, defeat the fiends, grab Giga-Potion from the left side room, then pull the wheeled crate cart onto the center of the silver floor plate where the tire tracks end.',
-            'Climb the right stairs and step on the blinking floor pad so the dropped crate lands safely on the cart without shattering; carry it back and throw it at the red-flashing valve switch above the middle generator.',
-            'Rotating Mako Wheel: immediately pick up Barrier Materia beside the Mako Accelerant crates in the next room. Pick up a Mako Accelerant crate with the Moogle, aim at the rotating cylinder track, and throw just as the slot ahead of the large lit red saucer passes your aim — land 2 crates in the red saucer to open the gate.',
+            'Section W Cells: roll through the vent (R2), summon Moogle (D-Pad Up), drop a crate on the blue pad, grab (L2), and hold R1 + Left Stick to hit the switch freeing Barret & Aerith. BEFORE leaving, throw a second crate at the SE cell switch for Cait Sith\'s Golden Megaphone, then roll through the Freight Corridor west vent for Revival Earrings.',
+            'Jammed Elevator Pipe (Debris Disturbance): call the elevator, step onto the raised right platform facing the pipe head-on, and pull Left Stick straight down the bottom-center of the semicircle for max range to smash the pipe (note: background crates hold an Orb of Gravity consumable — NOT Gravity Materia, which comes from Chadley Corel 15 DP).',
+            'Section N Cushioned Cart & Mako Wheel: loot Giga-Potion in the Generator 1 side room, pull the wheeled dolly along the floor tire tracks onto the silver plate to cushion a dropped crate, and throw it at the red-flashing middle valve. In Generator 3, grab Barrier Materia in the NE corner, then throw 2 teal Mako Accelerant crates into the rotating red-lit funnel.',
           ],
         },
         {
-          heading: 'Section E — Blue/Red Vents, Weight Elevator, Conveyor & Section S Safe',
-          badge: 'Code 36-10-59-97',
+          heading: 'Section E Vents, Conveyor (#68) & Section S Safe (36-10-59-97)',
+          badge: 'Hades Armlet · Trove #68',
           steps: [
-            'Ventilation Control: grab 1,700 Gil, inspect the console, and throw a crate at the central switch to flip it Blue → 2F Dry Ether → 3F Adjudicator (swap Cait’s magic attacks and Moogle’s physical attacks when it adapts).',
-            'BEFORE flipping Red: roll through the 3rd Blue vent on 3F to the dead-end 4F platform for ATK<->MATK Materia, then return to 3F and throw a crate down at the center switch to flip it Red.',
-            'Roll through the 3F Red vent and turn immediately left on 1F Materials Storage for the best-in-slot Hades Armlet. Clear the 2 Adjudicators, drop 3 metal crates onto the Weight-Sensitive Elevator to lower it, step aboard, and break the crates to ascend to solo Cait Sith vs. Yin & Yang.',
-            'MANUAL SAVE BEFORE BOARDING THE CONVEYOR ELEVATOR: aim exactly 2 indicator lights ahead (to the right) of each moving supply box below the conveyor and smash 10+ crates before the timer expires for Treasure Trove #68 (Stuffed Fat Moogle). Reload if short.',
-            'Section S Safe Door: pull the left cart away from the ladder for Giga-Potion, then enter code 36-10-59-97 on the keypad to unlock Forgotten Specimen.',
+            'Ventilation Control: loot 1,700 Gil, throw a crate to flip the central switch Blue -> 2F Dry Ether -> 3F Adjudicator -> BEFORE flipping Red, take the 3rd Blue vent on 3F up to 4F for ATK<->MATK Materia -> leap down to 3F and throw a crate down at the 1F switch to flip it Red.',
+            'Red Vent & Weight Elevator: roll through the 3F Red vent and turn left on 1F Materials Storage for best-in-slot Hades Armlet. Clear 2 Adjudicators, place 3 crates on the Weight-Sensitive Elevator to lower it, step aboard, and smash all 3 crates to ascend to solo Cait Sith vs. Yin & Yang.',
+            'MANUAL SAVE BEFORE THE CONVEYOR ELEVATOR: stand top-right against the railing, aim ~2 indicator lights ahead (right) of moving boxes, and break 10+ supply crates for Treasure Trove #68 (Stuffed Fat Moogle). Reload if short.',
+            'Section S Safe Door: pull the furthest-right handcart (closest to the ladder/vault door when facing the SE wall) away from the obstructed ladder to climb up for Giga-Potion, pull the remaining carts along the SE wall to reveal 36-10-59-97, dial it in with Right Stick -> Forgotten Specimen (also grab Turbo Ether in B1 Underground Cavern when control returns to Cloud).',
           ],
         },
       ],
@@ -2000,6 +2226,34 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     },
     bossQuickCards: [
       {
+        bestiaryId: 'ei-021',
+        bossName: 'Diabolic Variant',
+        weakness: 'Ice',
+        immuneResist: 'Immune: Proportional Dmg, Slow, Poison, Silence, Sleep, Petrify, Stone',
+        mustStealOrAssess: 'Assess #021 inside Nibelheim Reactor (Cloud, Tifa & Yuffie)',
+        staggerTrigger: 'Cripple its glowing Right Arm tentacles with Ice Ninjutsu / Blizzara to pressure (only the real body has glowing blue-tipped tentacles; clones do not!)',
+        killMoveWarning: 'Enshadow room-wide poison mist at ~75% HP + clone split & Illusory Dive slam',
+      },
+      {
+        bestiaryId: 'ei-188',
+        bossName: 'Yin & Yang',
+        weakness: 'Fire',
+        immuneResist: 'Lesser Resist: Physical · Immune: Proportional Dmg, Stone',
+        mustStealOrAssess: 'Assess #188 during solo Cait Sith segment (or Ch. 12 Shinra Manor Sim)',
+        staggerTrigger: 'Slot Elemental+Lightning in Cait\'s armor to nullify/absorb Yang\'s Thundaga! Defeat Yin (magic-weak) or Yang (physical-weak) to permanently pressure the enraged survivor (dismount Moogle to dodge)',
+        killMoveWarning: 'Survivor berserk spam: Yin spams Despondent Strike; Yang charges suicidal Yang Takes Aim explosion',
+      },
+      {
+        bestiaryId: 'ei-205',
+        bossName: 'Forgotten Specimen',
+        spoilerSafeName: 'Chapter 11 Facility Boss',
+        weakness: 'Adaptive (Red = Physical · Blue = Magic)',
+        immuneResist: 'Adapts to resist dominant damage type · Immune: Proportional Dmg, Berserk, Slow, Stone',
+        mustStealOrAssess: 'Assess #205 before clearing the Mako Research Facility',
+        staggerTrigger: 'P1: alternate Barret/Cait physical & Aerith magic rapidly to trigger Cellular Degradation pressure · P2 (<50% HP): Magic dispels Shield (clawed arm), Physical dispels Reflect (tentacle arm)',
+        killMoveWarning: 'Mako Ooze + leaping Mako Geyser pool detonation & Barbaric Mangling grab',
+      },
+      {
         bestiaryId: 'ei-199',
         bossName: 'Galian Beast',
         spoilerSafeName: 'Chapter 11 Manor Transformation Boss',
@@ -2007,7 +2261,17 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
         immuneResist: 'Greater Resist: Fixed Dmg · Immune: most statuses (Susceptible: Deprotect, Deshell, Debrave, Defaith!)',
         mustStealOrAssess: 'Assess #199 (equip Assess on Cloud\'s team before entering the coffin room)',
         staggerTrigger: 'Make it flinch during Inner Turmoil or Chaotic Consumption with Fire & burst skills',
-        killMoveWarning: 'Fast leaping fire claws & shockwaves (perfect-block combos and punish with Firaga)',
+        killMoveWarning: 'Fast leaping fire claws & Chaos Glaives below 60% HP (perfect-block and punish with Firaga)',
+      },
+      {
+        bestiaryId: 'ei-191',
+        bossName: 'Roche (Nibelheim)',
+        spoilerSafeName: 'Chapter 11 Rival Duelist',
+        weakness: 'None in Ch. 11 (counter-punish)',
+        immuneResist: 'Lesser Resist: Stop · Immune: Proportional Dmg, Slow, Poison, Silence, Sleep, Stone',
+        mustStealOrAssess: 'Assess #191 if missed in Ch. 4 · Steal: Elixir',
+        staggerTrigger: 'Counter/evade Exhaust Sword & heavy finishers to pressure; P2 (<50% HP) is permanently pressured (HP-gated at ~15% for final phase transition)',
+        killMoveWarning: 'Unblockable named sword waves & leaping crashes — dodge red-triangle attacks, Punisher-counter melee strings',
       },
     ],
     inlineShops: [
@@ -2156,7 +2420,7 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'Complete 9 worldwide Odd Jobs open now (#26–#28 & #30–#35 — plus Gold Saucer\'s #29 is available pre-rest, while #36 and Cactuar Crush #3–#4 wait until after Hightailing It): Hustle and Grind (#26), Tides of War and Worry (#27 -> Dolphin Show #5), Beneath Still Waters (#28), Trouble in Paradise (#30), Sand and Circuses (#31 -> 11/11 Beast Battleground & #48), Escape from Writer\'s Block (#32), Woodland Vigil (#33), Victim of Circumstance (#34 -> 2nd persistent Magnify Materia!), and Lament of the Damned (#35 -> 4 Preliminary Trials -> Dranabarga -> 4 Evaluations -> #52/#53 & Aerith\'s Plumose Rod in Hojo\'s Secret Lab).',
       'Clear regional Ch. 12 minigame tiers: Jumpfrog Ribbiting Rollers (#4), Pirate\'s Rampage Ghost Ship (#11), Card Carnival Advanced/Collector\'s/Skill Drills (#13–#15, plus Costa del Sol\'s Carnival of Carnage pack & players Dokaccha, Riana, Maahir), Run Wild Time Trial (#17), and Desert Rush Challenging (#45).',
       'Climb Queen\'s Blood to Rank 12: beat Ghost Square boss Lidrehl (#097 Ramuh), Shinra Manor Secret Challenger (#144 Emerald Witch), and Gongaga Ruins Shadowblood Queen (#145) for Blood Champion (#58), then finish all 6 Region Intel Lv. 2 bouts at Chadley for MAI\'s Participation Award (#54).',
-      'Pre-rest Gold Saucer note: you may freely enter and leave Gold Saucer before resting at Ghost Square — complete any desired date-affecting Odd Jobs plus optional Yuffie 3D Brawler and Red XIII Queen\'s Blood affinity matches before selecting "Prepare for Tomorrow" in Step 23.',
+      'Pre-rest Gold Saucer efficiency note: you may freely enter and leave Gold Saucer before resting at Ghost Square — complete any desired date-affecting Odd Jobs plus optional Yuffie 3D Brawler and Red XIII Queen\'s Blood affinity matches before selecting "Prepare for Tomorrow", BUT hold off grinding Expert Gold Saucer minigame high scores until Odd Job #36 (Can\'t Stop, Won\'t Stop) is active in Step 25 so you don\'t have to set UPA\'s target scores twice!',
     ],
     hardModeTip:
       'Seven Hard Mode Worldwide Odd Job Manuscripts live here: Hustle & Grind (Barret Vol. XIII), Beneath Still Waters (Aerith Vol. XIII), Trouble in Paradise (Yuffie Vol. XIII), Sand & Circuses (Tifa Vol. XIV), Woodland Vigil (Aerith Vol. XIV), Victim of Circumstance (Yuffie Vol. XI), and Lament of the Damned (Barret Vol. XIV).',
@@ -2262,8 +2526,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     summary:
       'Finish any desired date-affecting content and optional Yuffie/Red matches, select "Prepare for Tomorrow" at Ghost Square Haunted Hotel to lock your Chapter 12 Date partner, S-Rank Loveless, and ride the Skywheel.',
     objectives: [
-      'Before speaking to the Ghost Square Haunted Hotel concierge, finish any affinity Odd Jobs or optional Yuffie 3D Brawler and Red XIII Queen\'s Blood matches that help your date plan. Then select "Prepare for Tomorrow" to lock your Chapter 12 companion for this run.',
-      'After resting and meeting your date, make a manual save before entering Event Square Theater so you can retry Loveless. A single S-Rank across Acts 1–3 awards Critically Acclaimed, all four base plaques (#37 Cloud, #40 Barret, #42 Red XIII, #43 Cait Sith), AND the Rosa plaque for your current heroine among #38 (Tifa), #39 (Aerith), or #41 (Yuffie).',
+      'Before speaking to the Ghost Square Haunted Hotel concierge, finish any affinity Odd Jobs or optional Yuffie 3D Brawler and Red XIII Queen\'s Blood matches that help your date plan (reported Ultimania tie-breaker: if two companions are tied on exact hidden points, the last companion to win a battle alongside Cloud breaks the tie — run one quick fight with your desired partner + Cait Sith). Then select "Prepare for Tomorrow" to lock your Chapter 12 companion for this run.',
+      'After resting and meeting your date, make a manual save before entering Event Square Theater so you can retry Loveless. Inter-act choices: picking the rightmost / Rosa options plays the serious canon script, whereas choosing "enemy weakness" before Act II plays a comedic scene that weakens the Act II opponent (Act III difficulty is unchanged). A single S-Rank across Acts 1–3 awards Critically Acclaimed, all four base plaques (#37 Cloud, #40 Barret, #42 Red XIII, #43 Cait Sith), AND the Rosa plaque for your current heroine among #38 (Tifa), #39 (Aerith), or #41 (Yuffie).',
       'Continue to Skywheel Square for your Standard or Intimate (~75%–80%+ affinity) gondola conclusion. Postgame Extra Settings separately picks all 6 Date Companions (5 affinity allies + Cait Sith) and Intimate vs. Standard conclusions, though you must set it BEFORE replaying Chapter 12 from its start through Loveless and the gondola.',
     ],
     warningBanner:
@@ -2322,9 +2586,9 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     summary:
       'Survive all six Battle Square story waves — including easy-to-miss Corneo Lackey, Cacneo, and Donberry scans — defeat Abzu, Elena & Rude, and Rufus & Darkstar, loot Yuffie\'s Crystalline Cross in the utilidor, and finish Hightailing It to unlock final Ch. 12 cleanup.',
     objectives: [
-      'Equip Assess before the Battle Square story gauntlet and scan every preliminary wave in order: (1) 11x Corneo Lackey (#022, Fire), (2) 3x Cacneo (#176 — easy to miss!), (3) Donberry (#051 — easy to miss!) + 2x Tonberries, then (4) Don Corneo & Abzu (#215, Fire — optional Normal Steal: Turbo Ether for a free full MP refill!).',
-      'Use the mid-gauntlet rest window before Wave 5 (Elena & Rude — scan if missed in Ch. 3), then face Rufus (#196) and Darkstar (#197, joins mid-fight): Assess BOTH, and punish Rufus\'s Reload or post-attack window with Braver / Focused Thrust to pressure and stagger instantly.',
-      'Follow Cait Sith through the Park 1F Utilidor and open the purple chest for Yuffie\'s Crystalline Cross.',
+      'Equip Assess AND Safety Bit / Karmic Cowl (for Wave 3 instant-death protection!) before the Battle Square story gauntlet, and scan every preliminary wave in order: (1) 11x Corneo Lackey (#022, Fire), (2) 3x Cacneo (#176 — easy to miss!), (3) Donberry (#051 — easy to miss!) + 2x Tonberries, then (4) Don Corneo & Abzu (#215, Fire — optional Normal Steal: Turbo Ether for a free full MP refill!).',
+      'Use the mid-gauntlet rest window before Wave 5 (Elena & Rude — Cloud, Tifa & Aerith; conserve Cloud\'s MP on Hard Mode because solo Rufus & Darkstar follows immediately with no break!), then face Rufus (#196) and Darkstar (#197, joins mid-fight): Assess BOTH, and punish Rufus\'s Reload or post-attack window with Braver / Focused Thrust to pressure and stagger instantly.',
+      'Hightailing It chase spots: spot Cait Sith hiding (1) inside the lobby Souvenir Shop, then (2) sitting on a bench atop the giant Moogle plush in the main plaza, then chase him backstage through Park 1F Utilidor and open the purple chest for Yuffie\'s Crystalline Cross.',
       'Complete Hightailing It — this exact story beat unlocks Cactuar Crush Protorelics #3–#4, Odd Job #36 (Can\'t Stop, Won\'t Stop), and post-quest 3D Brawler: Sephiroth.',
     ],
     bossQuickCards: [
@@ -2337,6 +2601,16 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
         mustStealOrAssess: 'Assess #215 · Steal: Turbo Ether (great free full-MP refill on Normal!)',
         staggerTrigger: 'Ignite with Fire, or dodge Ferocious Charge so it crashes into the arena wall & stuns',
         killMoveWarning: 'Upheaval slam shockwave (dodge to arena edge; near-instakill on Hard Mode!)',
+      },
+      {
+        bestiaryId: 'ei-193',
+        bossName: 'Elena & Rude (Gold Saucer)',
+        spoilerSafeName: 'Chapter 12 Arena Operatives',
+        weakness: 'Elena: Lightning · Rude: Wind',
+        immuneResist: 'Greater Resist: Stop, Sleep · Immune: Proportional Dmg, Slow, Silence, Stone',
+        mustStealOrAssess: 'Assess #193/#194 if missed in Ch. 3 · Steal: Mega-Potion (Rude); conserve Cloud\'s MP for solo duel next!',
+        staggerTrigger: 'Rude carries a Phoenix Down to revive Elena (~20% HP); at ~50% HP interrupt Turk\'s Two-Step + Turk\'s Vengeance with ATB/Synergy bursts to pressure both',
+        killMoveWarning: 'Turk\'s Two-Step + Turk\'s Vengeance arena-wide shockwave/grenade combo if left uninterrupted',
       },
       {
         bestiaryId: 'ei-196',
@@ -2588,15 +2862,15 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
           rows: [
             {
               label: '1. Rubystar Chamber',
-              detail: 'Shift gravity UP → beat the Ancient Dragon, climb the vines to the RIGHT for Cloud’s Slipstream Saber (purple chest), then climb back and go LEFT.',
+              detail: 'Shift gravity UP -> exit into Corridor of Trepidation for the easily missed MAX 5-star Chakra Materia (quick route: immediately drop off the RIGHT ledge twice past the two crystals & turn around; OR take the left path past 2 Ancient Dragons and climb the SW rubble behind you) -> head east to the vines and climb STRAIGHT UP to the top ledge for Cloud\'s Slipstream Saber (purple chest) before traversing left.',
             },
             {
               label: '2. Jadestar Chamber',
-              detail: 'Shift gravity DOWN → SW corner chest for Hi-Ether → fight down the stairs past two Ancient Dragons; BEFORE heading east, look southwest and climb the rubble & left-hand wall to the upper ledge for the easily missed 5-star Chakra Materia, then take the left side platform before the next stairs for X-Potion.',
+              detail: 'Shift gravity DOWN (back to floor) -> loot SW corner outside for Hi-Ether -> head north then west; instead of going north up the stairs, detour SOUTH into the broken ruin area for X-Potion.',
             },
             {
               label: '3. Azurestar Chamber',
-              detail: 'Shift gravity UP first for the corner chest (Whistlewind Scarf) → shift RIGHT to climb the wall left & up → clear Shinra troops, push the moveable box to the SE corner under the vines → grab west Giga-Potion before jumping down the waterfall (north side of landing platform holds Mythril Ore).',
+              detail: 'Shift gravity UP first for Whistlewind Scarf inside the chamber -> shift SIDEWAYS to climb the vines up -> clear the 2-C SOLDIER squad, roll the caged ball to the SE corner under the hanging vines to climb onto the aqueduct -> climb NW BEHIND the jumping Shinra troopers for Giga-Potion BEFORE leaping down the waterfall (swim north around the landing pool for Mythril Ore).',
             },
             {
               label: '4. Amberstar Chamber',
@@ -2645,8 +2919,8 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
         weakness: 'Ice',
         immuneResist: 'Immune: Fire (Stagger immune: Fire), Proportional Dmg & all major statuses',
         mustStealOrAssess: 'Assess #216 on arrival past the Gravity Labyrinth',
-        staggerTrigger: 'Topple a melted stone pillar onto it; P2 cripple both Wings while airborne',
-        killMoveWarning: 'HARD MODE TRAP: Always casts full-arena Crimson Breath III regardless of Chest HP (Elemental+Fire does NOT block floor burn — survive with Magnify+Manaward & Reraise!)',
+        staggerTrigger: 'Topple a melted stone pillar onto it; P2 cripple both Wings while airborne (Easy/Normal/Dynamic: breaking Chest downgrades Crimson Breath III -> II -> I)',
+        killMoveWarning: 'HARD MODE TRAP: Always casts full-arena Crimson Breath III regardless of Chest HP (breaking Chest triggers it sooner & Elemental+Fire does NOT block floor burn — use Magnify+Manaward & Reraise!)',
       },
     ],
     hardModeTip:
@@ -2690,25 +2964,24 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
           heading: 'Cloud’s Hall of Life Sections (Alternates with Aerith)',
           badge: 'Járngreipr + Battle Cry',
           steps: [
-            'Divergent Paths: immediately after hopping the short wall past the first soldiers, look left for Tifa’s Járngreipr (purple chest). Grab Cosmotite Ore along the west open platform before the winds.',
-            'Lifestorm: wait for the 1st Lifestream wind to pause → run past the 2nd wind moving left → push the moveable block in front of the 3rd wind to shield your path (2x Giga-Potions east side after collapsing bridge).',
-            'A Way Across & Crossing the Rapids (after Aerith’s 5-vessel hub): push the first block off the NE ledge into the Lifestream to bridge across. Before climbing the stairs, enter the nearby building for Barret’s Battle Cry (purple chest), then push the 2nd block off the upper ledge.',
-            'The Looming Monument: drop off the south ledge first for Circlet → return to the pillar base, grab it with L2, and spin until Ironclad spawns → wait for Sharpen (pressures Ironclad) and spam Focused abilities to stagger it so it knocks the tower block down → push the fallen block off the ledge to bridge across (left chest Revival Earrings, right ledge Mist Giga-Potion → Reno & Rude).',
+            'Divergent Paths: past the first Type G Slug-Ray room, check the west wall left of the north stairs for Tifa’s Járngreipr (purple chest), descend the vines, and detour west past Blight Frogs/Bees for Cosmotite Ore.',
+            'Lifestorm & Astral Remnant Detour: wait for the 1st Lifestream wind to pause -> angle west toward the 2nd wind\'s origin -> push the caged sphere north into the permanent 3rd wind to shield your path. Defeat the Archdragon/Bees ahead, head west to the vines, and detour WEST past 2 Ancient Dragons to the platform edge for Astral Remnant BEFORE entering the round Shinra room -> sprint across the collapsing east bridge for 2x Giga-Potions.',
+            'A Way Across & Crossing the Rapids (after Aerith’s 5-vessel hub): roll the caged sphere off the NE ledge into the Lifestream to bridge across. Up the stairs, enter the north tower structure FIRST for Barret’s Battle Cry (purple chest), then continue east.',
+            'The Looming Monument: drop off the south ledge for Circlet -> spin the wheel under the monument (L2) to spawn Ironclad -> wait for Sharpen (self-pressures) and spam Focused abilities to STAGGER it so it topples the monument block (WARNING: if you kill Ironclad without staggering it, you must spin the wheel and redo the entire fight!) -> push the fallen block to bridge across (left chest Revival Earrings, right ledge Mist Giga-Potion -> Reno & Rude).',
           ],
         },
         {
-          heading: 'Aerith’s Hall of Life — Exact 5-Vessel Order & Interference',
+          heading: 'Aerith’s Hall of Life — Exact 5-Vessel Order & Safe Haven 4-Room Map',
           badge: 'Gambanteinn + Brísingamen',
           intro:
-            'Break blue crystals / clear fiends and hold Triangle to absorb Lifestream energy; stand on the red floor mark, aim up, and rotate Left Stick to fill vessels.',
+            'Hold Triangle between motes to absorb Lifestream energy in an AoE (15%+ grants Faith, 30%+ Regen, 60%+ Manawall); stand on red platforms, aim with Right Stick, and rotate Left Stick to fill vessels.',
           steps: [
-            'Initial 2 Central Vessels: fill both → east structure corner for Hi-Ether → descend the other repaired stairs for Aerith’s Gambanteinn (purple chest).',
-            '5-Vessel Hub — #1 East: fill East vessel → loop behind the water structure for Elixir and break crystals.',
-            '5-Vessel Hub — #2 South (2nd clockwise from East): SW room Sapphire, SE room (Kelzmelzer) Steadfast Block Materia.',
-            '5-Vessel Hub — #3 West: clear Blight Frogs & crystals for energy.',
-            '5-Vessel Hub — #4 Southeast: climb the repaired tower stairs for Cetran Armband (2/4).',
-            '5-Vessel Hub — #5 Final: fill the last remaining vessel to advance (switches back to Cloud).',
-            'Practice Made Perfect / Interference: right room Subversion Materia → channel far vessel → clear Right side (Hecteyes + Floating Death; hit Hecteyes with an element it is not absorbing via Yuffie Ninjutsu) → jump gap to Left side and turn immediately left for Red XIII’s Brísingamen (purple chest) → far west room Cetran Armlet (3/4) → north path 2x Hecteyes → re-channel central vessel → loop left for Astral Remnant → Tseng & Elena.',
+            'Altar of Mercy (Initial 2 Vessels): gather motes from the 2 southern chambers (Panthera Protector), fill both vessels -> east building for Hi-Ether -> western stairs bottom-left for Aerith’s Gambanteinn (purple chest).',
+            'Order\'s Altar Setup Trick: smash 2 crystals + 3 motes on the central platform, step onto the center mark to start channeling, then press Circle to CANCEL — 2 vessels already hold pre-stored energy you can Pray (Triangle) to harvest immediately!',
+            'Vessel #1 — South (Safe Haven, 4 Clockwise Rooms): starting top-left (NW) and going clockwise -> Room 1: Floating Death (physical hits eye; switch to magic on Mana Shield) · Room 2 (NE): large Lifestream motes · Room 3 (SE): 3-star Steadfast Block Materia (2 Cthonilizards + Kelzmelzer) · Room 4 (SW): Sapphire chest + crystal behind it (plus 4 hallway crystals).',
+            'Vessel #2 — Southeast (Joy\'s Ascent): spawns the 5th North vessel (save for last!) -> clear 2 Ancient Dragons & climb the repaired stairs to reach the earlier upper chest holding Cetran Armband (2/4).',
+            'Vessel #3 — East (Virtuous Font) & Vessel #4 — West: fill East -> loot Elixir behind the water pool + side motes/crystals; return and fill West -> clear 4 Blight Frogs (Sorcerous Storm) + 5 crystals -> return and channel Vessel #5 — North to advance.',
+            'Practice Made Perfect / Interference (Part 2): right room 2-star Subversion Materia -> channel far vessel -> clear Right side (Hecteyes + Floating Death) -> jump gap to Left side and turn immediately left for Red XIII’s Brísingamen (purple chest) -> far west room Cetran Armlet (3/4) -> north 2x Hecteyes -> re-channel central vessel -> loop left for Astral Remnant -> Tseng & Elena.',
           ],
         },
         {
@@ -2746,14 +3019,34 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
     },
     bossQuickCards: [
       {
+        bestiaryId: 'ei-192',
+        bossName: 'Reno & Rude',
+        spoilerSafeName: 'Chapter 13 Executive Operatives A & B',
+        weakness: 'Reno: Fire (Greater Resist: Lightning) · Rude: Wind',
+        immuneResist: 'Greater Resist: Stop, Sleep · Immune: Proportional Dmg, Slow, Silence, Stone',
+        mustStealOrAssess: 'Assess #192 Reno (Steal: Fortitude Ring) & #193 Rude (Steal: Mega-Potion)',
+        staggerTrigger: 'Focus Reno first: dodge his Counterattack or hit with Firaga/Braver to pressure; break their 6-hit Stakeout tandem with a Synergy Ability or Limit Break',
+        killMoveWarning: 'Destroy mobile EM Mines before Pyramid Spark cutscene detonation!',
+      },
+      {
+        bestiaryId: 'ei-195',
+        bossName: 'Tseng & Elena',
+        spoilerSafeName: 'Chapter 13 Executive Commander & Operative C',
+        weakness: 'Tseng: Ice · Elena: Lightning',
+        immuneResist: 'Greater Resist: Stop, Sleep · Immune: Proportional Dmg, Slow, Silence, Stone',
+        mustStealOrAssess: 'Assess #195 Tseng immediately (Aerith, Yuffie & Red XIII)',
+        staggerTrigger: 'Block/evade Tseng\'s Combo Finisher, then burst during his Asuran Shockwave charge to pressure; interrupt Sync Stance & Turks\' Special countdown with Synergy/Limit (Tseng carries Phoenix Down for Elena!)',
+        killMoveWarning: 'Turks\' Special unavoidable cutscene blast when countdown hits 0 & Asuran Shockwave',
+      },
+      {
         bestiaryId: 'ei-217',
         bossName: 'Demon Gate',
         spoilerSafeName: 'Chapter 13 Ancient Dungeon Guardian',
-        weakness: 'Opposing element (Fire ↔ Wind) on spells',
-        immuneResist: 'High Stagger resistance (all damage types) · Immune: Proportional Dmg & all major statuses',
-        mustStealOrAssess: 'Assess #217 before clearing the dungeon climax',
-        staggerTrigger: 'Burst while the walls close in (Encroach) to interrupt & pressure; opposing element interrupts Arcane Eruption / Grand Spike',
-        killMoveWarning: 'Demon Rush crushing walls & Petrify boulders (bring Warding+Petrify or Gold Needles!)',
+        weakness: 'Opposing element (Fire ↔ Ice · Lightning ↔ Wind) during hand charges',
+        immuneResist: 'High Stagger resistance (all damage types) · Lesser Resist: Fixed Dmg · Immune: Proportional Dmg & all major statuses',
+        mustStealOrAssess: 'Assess #217 before clearing the dungeon climax (re-check Assess during Arcane Eruption to read active element)',
+        staggerTrigger: 'Burst during Encroach to interrupt & pressure; strike with the opposing element (Fire vs. Ice, Wind vs. Lightning) to cancel Arcane Eruption / Crushing Grip',
+        killMoveWarning: 'P2 spawns a 2nd Demon Gate at 50% HP or 10m wall travel! Final Throes HP-gates at ~5% until max crush, enabling lethal Demonic Smash; guard/cure Petrifeye',
       },
     ],
     hardModeTip:
@@ -2794,16 +3087,95 @@ export const STORY_WALKTHROUGH: WalkthroughStep[] = [
       'Hold Square when the game offers the equipment-change prompt in the cutscene immediately preceding the next final-boss sequence if you need to rebalance Materia between phases.',
       'Clear Chapter 14 to unlock Confluence of Worlds, Chapter Select, Hard Mode, Play Log, System > Extra Settings, 2x EXP / 3x AP, and postgame simulator/colosseum bouts.',
     ],
+    walkthroughGuide: {
+      label: 'Chapter 14 Finale — Affinity Party-Selection Formula, Universal Loadouts & All 4 Multi-Phase Bosses',
+      badge: '6 Assess Scans · 10 Phases',
+      tone: 'crimson',
+      sections: [
+        {
+          heading: 'Planet\'s Sanctuary Prep — Exact Affinity Party-Selection Table',
+          badge: 'Gear All 7 Heroes!',
+          intro:
+            'Every party member fights across the four back-to-back finale bosses, and dynamic teams are chosen by your hidden Affinity ranking with Cloud (1st–4th excluding Aerith & Cait Sith; ties break by who most recently won a battle with Cloud, then left-to-right party order). Give EVERYONE 6-slot weapons/armor, Healing/Prayer or Chakra, Revival, HP Up, and 2–4 elements (Fire&Ice / Lightning&Wind) — and put Assess on Cloud + Cait Sith (or Rank #1) to catch all 5 boss entries!',
+          rows: [
+            {
+              label: 'Jenova Lifeclinger P1–P2',
+              detail: 'Cloud + #1 Highest Affinity + #4 Lowest Affinity (excl. Aerith/Cait Sith; Contaminant Expulsion leaves solo Cloud from ~80%->75% HP, then P2 restores reserves to 35%).',
+            },
+            {
+              label: 'Jenova Lifeclinger P3 (3 Fixed Duos)',
+              detail: 'Wave 1: Tifa + Cait Sith -> Wave 2: Barret + Red XIII -> Wave 3: Cloud + Yuffie (each duo breaks one wing/head part on a tiny platform).',
+            },
+            {
+              label: 'Jenova Lifeclinger P4',
+              detail: 'Cloud + Cait Sith + #3 Affinity.',
+            },
+            {
+              label: 'Sephiroth (#228)',
+              detail: 'Cloud + Zack (SOLDIER\'s Honor Synergy Ability unlocked).',
+            },
+            {
+              label: 'Sephiroth Reborn P1 -> P2 -> P3 -> P4',
+              detail: 'P1: Solo Cloud -> P2 (vs. Bahamut Arisen Whisper #223): #1 Affinity + #2 Affinity + Cait Sith -> P3: Solo Zack (Church) -> P4: #2 + #3 + #4 Affinity.',
+            },
+            {
+              label: 'Final Climax (#229)',
+              detail: 'Cloud + Aerith (separate Enemy Intel #229 — Assess again!).',
+            },
+          ],
+        },
+        {
+          heading: 'Jenova Lifeclinger (#207) — Phases 1–4 Execution',
+          badge: 'Save Limits for P3!',
+          steps: [
+            'Phase 1 (100%–75% HP): everyone except Cloud starts with a full Limit gauge — SAVE Limits for Phase 3! When Jenova teleports behind mounds of flesh, she gains physical-immune Shield; shatter the Flesh Barrier within 1m (before Lachrymal Exhale) using magic, Cloud\'s Blade Burst, or Red\'s Stardust Ray to pressure her.',
+            'Phase 2 (75%–35% HP): dodge Dreams of Timespace Stop-cogs on the floor, cast Resist/Cleansing against Pestilence, and dump Braver/ATB during Prismatic Compression to cancel unguardable Obliterate.',
+            'Phase 3 (3 Duos — Wings & Head): GUARD IMMEDIATELY AS EACH DUO STARTS! Jenova opens every duo with a guardable Obliterate on a tiny platform — spend the Limits of allies who won\'t return in P4 to clear each part fast.',
+            'Phase 4 (After Parts Break): takes 9,999 entry damage; when pressured she casts Sanguinary Flames (grants Shield + fire pools) — finish with magic / Blade Burst.',
+          ],
+        },
+        {
+          heading: 'Sephiroth (#228), Sephiroth Reborn (#227) & Final Climax (#229)',
+          badge: 'Flower Ring + 40s Race',
+          steps: [
+            'Sephiroth (#228, Cloud + Zack): Punisher-parry sword strings, charge Zack\'s Unique Ability (Lv. 1–3) for Chain Slash / Meteor Shot / High Braver, and interrupt his 8s Octaslash stance with ATB bursts or SOLDIER\'s Honor.',
+            'Sephiroth Reborn P1 (Solo Cloud): stand BEHIND his lower Body to dodge frontal Maelstrom/Whisper Vortex, break Body, climb past the golden waist orb to slash his head -> P2 (#1 + #2 + Cait Sith): ASSESS #223 Bahamut Arisen Whisper immediately! Keep HP >3,500 for early Gigaflare; Bahamut\'s HP doesn\'t end P2 — destroying BOTH of Sephiroth\'s Wings does (dropping Bahamut to 1% HP triggers Blessing of Calamity, exposing both wings together longest!).',
+            'Sephiroth Reborn P3 (Solo Zack): step into the glowing church FLOWER RING barrier to block Swarm/Lacryma Deus AND trap Wail into a targetable orb — destroy the trapped Wail to blast Sephiroth for heavy damage! (Cloud & Zack can still trigger their Synergy Ability across worlds!) -> P4 (#2 + #3 + #4): break both physical-immune Altered Affinity Wings with opposing magic (Red/Fire <-> Ice, White-Blue/Ice <-> Fire, Purple/Lightning <-> Wind, Green/Wind <-> Lightning) to expose the Core; cleanse Poison BEFORE breaking Core so Heartless Angel (1 HP) doesn\'t tick-kill poisoned allies!',
+            'Final Duel (#229, Cloud + Aerith): ASSESS #229! Break One Wing (Whisper Cannon) or Masamune (Whisper Whirlwind) with magic, heal Heartless Angel immediately, and use Firework Blade / United Refocus. At <=20% HP he triggers The End Is Nigh + spinning Tempus Finis beams (self-pressured, ~40s timer while draining his own stagger bar) — dodge the beams and SPAM Cloud\'s Focused Thrust to stagger and kill him before guaranteed-wipe Octaslash Prime!',
+          ],
+        },
+      ],
+    },
     bossQuickCards: [
       {
-        bestiaryId: 'ei-227',
-        bossName: 'Sephiroth Finale Gauntlet',
-        spoilerSafeName: 'Chapter 14 Multi-Party Finale Bosses',
-        weakness: 'Colored Wings: opposing element (Fire ↔ Ice, Lightning ↔ Wind)',
+        bestiaryId: 'ei-207',
+        bossName: 'Jenova Lifeclinger',
+        spoilerSafeName: 'Chapter 14 Finale Boss (Phase 1)',
+        weakness: 'None (Magic / Blade Burst breaks Shield Barrier)',
+        immuneResist: 'Lesser Resist: Ice, Wind · Greater Resist: Stop · Immune: Proportional Dmg, Slow, Poison, Stone',
+        mustStealOrAssess: 'Assess #207 on P1 entry (save non-Cloud starting Limit Breaks for P3!)',
+        staggerTrigger: 'P1/P4: shatter physical-immune Flesh Barrier / Sanguinary Flames Shield with magic or Blade Burst · P2: burst during Prismatic Compression · P3: guard opening Obliterate on all 3 duos!',
+        killMoveWarning: 'P2 unguardable Obliterate & Stop-cogs; P3 instant opening Obliterate on tiny platforms',
+      },
+      {
+        bestiaryId: 'ei-228',
+        bossName: 'Sephiroth (Duo Duel)',
+        spoilerSafeName: 'Chapter 14 Mid-Gauntlet Duel',
+        weakness: 'None (Punisher-parry & SOLDIER\'s Honor)',
         immuneResist: 'Immune: Proportional Dmg & All Detrimental Statuses',
-        mustStealOrAssess: 'ASSESS ALL 5 (#207 Jenova Lifeclinger, #223 Bahamut Arisen Whisper, #227, #228, #229 Forgotten Capital)!',
-        staggerTrigger: 'Break colored Wings, Masamune, or One Wing with magic; parry sword rushes in Prime/Punisher Mode',
-        killMoveWarning: 'Heartless Angel (drops HP to 1 — instant Magnify Curaga/Prayer!) & The End Is Nigh DPS check (save Limits!)',
+        mustStealOrAssess: 'Assess #228 (distinct from #227 & #229!)',
+        staggerTrigger: 'Punisher-counter sword flurries; burst during his 8s Octaslash stance with Zack Lv. 3 Charge / SOLDIER\'s Honor to dissipate aura & pressure',
+        killMoveWarning: 'Charged Octaslash -> Octaslash Prime combo & Skewer bind',
+      },
+      {
+        bestiaryId: 'ei-227',
+        bossName: 'Sephiroth Reborn & Final Climax',
+        spoilerSafeName: 'Chapter 14 Multi-Party & Final Sanctuary Bosses',
+        weakness: 'P4 Colored Wings: Fire ↔ Ice, Lightning ↔ Wind (Physical immune)',
+        immuneResist: 'Immune: Proportional Dmg & All Detrimental Statuses',
+        mustStealOrAssess: 'ASSESS ALL 3: #227 Reborn (P1), #223 Bahamut Arisen Whisper (P2 trap!), AND #229 Final Climax!',
+        staggerTrigger: 'P2: drop Bahamut to 1% HP for Blessing of Calamity double-wing window · P3: trap Wail inside Zack\'s church flower ring & smash it · Final (#229 <=20% HP): spam Focused Thrust during 40s Tempus Finis!',
+        killMoveWarning: 'Heartless Angel (1 HP — cleanse Poison first in P4!) & 40s Tempus Finis -> guaranteed-death Octaslash Prime!',
       },
     ],
     hardModeTip:
