@@ -202,7 +202,7 @@ export const WeaponDossierBody = memo(function WeaponDossierBody({
   showCharacter?: boolean;
   showReplayNotes?: boolean;
 }) {
-  const atbLabel = details.atb === 'all' ? 'All ATB' : details.atb ? `${details.atb} ATB` : undefined;
+  const atbLabel = details.atb === 'all' ? 'All ATB' : `${details.atb} ATB`;
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-1.5">
@@ -210,7 +210,7 @@ export const WeaponDossierBody = memo(function WeaponDossierBody({
           <span className="atlas-badge-violet rounded-md px-2 py-0.5 font-semibold">{weapon.character}</span>
         )}
         <span className="atlas-badge-gold rounded-md px-2 py-0.5 font-semibold">
-          {weapon.ability}{atbLabel ? ` (${atbLabel})` : ''}
+          {weapon.ability} ({atbLabel})
         </span>
         <span className="atlas-badge-ocean rounded-md px-2 py-0.5 font-mono">{weapon.chapter}</span>
         {showReplayNotes && (

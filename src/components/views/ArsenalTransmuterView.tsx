@@ -549,6 +549,11 @@ export function ArsenalTransmuterView({
 
         <div className="atlas-card space-y-3 p-4">
           <h2 className="font-atlas text-lg font-bold">{info.heading}</h2>
+          {activeTab === 'weapons' && (
+            <p className="text-sm text-[var(--text-secondary)]">
+              Fixed costs are 1–2 ATB. Some abilities spend all available charges. Check the in-game ability tooltip after an update.
+            </p>
+          )}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto] lg:items-end">
             <label className="space-y-1 text-sm font-semibold">
               <span>Search {info.label.toLowerCase()}</span>

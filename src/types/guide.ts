@@ -454,7 +454,7 @@ export interface WeaponDetails {
   magicAttack: number;
   abilityEffect: string;
   proficiency: string;
-  atb?: 1 | 2 | 'all';
+  atb: 1 | 2 | 'all';
 }
 
 export interface WeaponEntry {

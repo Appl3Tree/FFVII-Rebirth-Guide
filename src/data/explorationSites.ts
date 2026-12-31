@@ -593,8 +593,8 @@ export const EXPLORATION_SITES: readonly ExplorationSite[] = [
     [
       'cache-38',
       'Ancient Baths',
-      ['Archway chest', 'Elixir'],
-      'Requires Aponi the Sky Chocobo (Bonds of Trust). Western basin above Bahamut Arisen Sanctuary α and southeast of Crimson Earth Tower; leap off Gliding Range No. 4 (11m) to the east and turn left immediately to land at the stone stairs leading through the cave tunnel. Check left inside the ground-floor stone archway (disputed item) and climb the stairs to the ruin roof opposite the stairwell for Elixir.',
+      ['Celeris (stone archway chest)', 'Elixir'],
+      'Requires Aponi the Sky Chocobo (Bonds of Trust). Western basin above Bahamut Arisen Sanctuary α and southeast of Crimson Earth Tower; leap off Gliding Range No. 4 (11m) to the east and turn left immediately to land at the stone stairs leading through the cave tunnel. Take Celeris from the chest around the left corner just past the stone archway. Climb to the roof for Elixir, opposite the stairs.',
     ],
     [
       'cache-39',
