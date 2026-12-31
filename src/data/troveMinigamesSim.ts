@@ -117,7 +117,7 @@ export const TREASURE_TROVE_ITEMS: TreasureTroveEntry[] = [
     name: 'Pride of the Condor Cavalry',
     category: 'Protorelic & Combat Sim',
     chapter: 'Ch. 4+',
-    requirement: 'Clear all 4 Hard Mode stages of Fort Condor in the Junon region (unlocked after finishing all 4 Junon Protorelic stages).',
+    requirement: 'Clear all 4 extra Hard stages of Fort Condor in the Junon region (unlocked right after finishing all 4 Junon Protorelic stages).',
   },
   {
     id: 'trove-07',
@@ -125,7 +125,7 @@ export const TREASURE_TROVE_ITEMS: TreasureTroveEntry[] = [
     name: 'Award for Outstanding Performance',
     category: 'Loveless & Story',
     chapter: 'Ch. 4',
-    requirement: 'Score 100,000+ upvotes during the Junon Inauguration Parade using three 3-star 7th Infantry formations.',
+    requirement: 'Aim for at least 101,000 Likes during the Junon Inauguration Parade using three 3-star 7th Infantry routines.',
   },
   {
     id: 'trove-08',
@@ -475,7 +475,7 @@ export const TREASURE_TROVE_ITEMS: TreasureTroveEntry[] = [
     name: '10,000 Needle Pincushion',
     category: 'Protorelic & Combat Sim',
     chapter: 'Ch. 12',
-    requirement: 'Score 6,000+ points (Rank III) on all 4 Hard Mode Cactuar Crush stages (2 Yuffie + 2 Aerith).',
+    requirement: 'Score 6,000+ points (Rank III) on all 4 extra Hard stages of Cactuar Crush (2 Yuffie + 2 Aerith).',
     bottleneckNote: 'Aerith Hard stages demand instant Ward Shift transitions between Light and Dark Wards plus Sorcerous Storm on grouped Cactuars and Chrono Aegis for safety.',
   },
   {
@@ -484,7 +484,7 @@ export const TREASURE_TROVE_ITEMS: TreasureTroveEntry[] = [
     name: 'Gambit Technician',
     category: 'Protorelic & Combat Sim',
     chapter: 'Ch. 10',
-    requirement: 'Clear all 4 Hard Mode stages of Gears and Gambits in Cosmo Canyon (Easy combat difficulty lowers enemy HP here too).',
+    requirement: 'Clear all 4 extra Hard stages of Gears and Gambits in Cosmo Canyon (Easy combat difficulty lowers enemy HP here too).',
   },
   {
     id: 'trove-52',
@@ -625,7 +625,7 @@ export const TREASURE_TROVE_ITEMS: TreasureTroveEntry[] = [
     category: 'Loveless & Story',
     chapter: 'Ch. 11',
     requirement: 'Destroy 10 or more supply crates on the Shinra Manor conveyor belt as Cait Sith during "Board the Elevator".',
-    bottleneckNote: 'Aim roughly two indicator lights ahead of each moving crate. If missed, replaying Chapter 11 via Chapter Select is required.',
+    bottleneckNote: 'Aim roughly two indicator lights ahead of each moving crate. If you miss it, load your earlier save or replay Chapter 11 after finishing the story.',
   },
   {
     id: 'trove-69',
@@ -874,7 +874,7 @@ export const PIANO_SONGS: PianoSongEntry[] = [
     sRankScore: 20500,
     requiredForTrophy: true,
     reward: '2★ Disempowerment Materia',
-    notes: '205 notes (02:01). B-Rank: 14,400. Hardest mandatory song for Piano Virtuoso and Trove #56 (verified reward: 2★ Disempowerment Materia).',
+    notes: '205 notes (02:01). B-Rank: 14,400. Hardest required song for Piano Virtuoso and Trove #56 (awards 2★ Disempowerment Materia).',
   },
   {
     id: 'piano-06',
@@ -1095,7 +1095,7 @@ export const MINIGAME_THRESHOLDS: MinigameThresholdEntry[] = [
           heading: 'Step-by-Step Jules Strategy',
           steps: [
             'Disable Adaptive Triggers FIRST: open System > Options > Gameplay > Trigger Effect Function and set it to 0. Removing L2/R2 trigger resistance makes green half-presses far cleaner.',
-            'Lock In the Fixed 4-Button Loop: every attempt uses either R1 → L1 → L2 → R2 OR L1 → R1 → R2 → L2 and NEVER swaps mid-run. Say the 4 buttons out loud in cadence so you keep rhythm after prompts disappear.',
+            'Lock In the Fixed 4-Button Loop: every attempt uses either R1 → L1 → L2 → R2 OR L1 → R1 → R2 → L2 and never swaps mid-run. Say the 4 buttons out loud in a steady beat so you keep rhythm after the prompts fade.',
             'Golden Ring (Mash): tap the highlighted button repeatedly until the ring clears (its icon reappears on screen).',
             'Green Ring (Half-Press → Full Press): hold the trigger halfway until the circle fills solid, then smoothly push all the way down without releasing. Err on pressing too lightly (no penalty) rather than too hard (instant wipeout).',
             'Pace Target: Jules stumbles once or twice and finishes at 49–50 crunches; a steady 51+ run with zero wipeouts wins Champion Belt and Trove #18.',
@@ -1330,7 +1330,7 @@ export const QUEENS_BLOOD_SUMMARY: QueensBloodSummaryData = {
   goldSaucerNote:
     'Wonderment Square offers Easy (Ch. 8), Advanced (Ch. 12), and 3 Survival Challenges (Boot Camp, Extreme, Nightmare — Trove #30–#32). Key tip: Bronze rank (simply surviving/winning) is completely sufficient on all Survival stages—Gold is never needed for cards, Treasure Trove, or Platinum.',
   thorinsShopNote:
-    'Unlocked in the Grasslands via Side Quest A Rare Card Lost (Ch. 2). Stocks regional Summon Legendaries as you progress (#107 Chocobo & Moogle, #108 Fat Chocobo, #098 Titan, #101 Phoenix, #103 Alexander, #099 Kujata, #105 Bahamut Arisen, #100 Odin, #106 Gilgamesh) plus fallback copies of #095 Ifrit and #115 Terror of the Deep if missed on the Shinra-8.',
+    'Complete A Rare Card Lost in the Grasslands in Chapter 2 to open Thorin’s shop. More Legendary summon cards appear as you progress (#107 Chocobo & Moogle, #108 Fat Chocobo, #098 Titan, #101 Phoenix, #103 Alexander, #099 Kujata, #105 Bahamut Arisen, #100 Odin, #106 Gilgamesh). If you miss #095 Ifrit or #115 Terror of the Deep on the Shinra-8, buy them here.',
   gpExchangeNote:
     'Gold Saucer GP Exchange kiosks stock 7 exclusive Queen\'s Blood cards at 150 GP each (1,050 GP total): #135 Chocobo Jockey, #136 Space Ranger, #137 Haunted Hotel, #138 Skywheel, #139 Loveless, #140 Saucer Squad, and #141 Dio.',
   boosterPacksNote:
@@ -1341,7 +1341,7 @@ export const QUEENS_BLOOD_SUMMARY: QueensBloodSummaryData = {
     tone: 'crimson',
     sections: [
       {
-        heading: 'Verified 15-Card Self-Enfeeble Decklist (Modify "Strength in Weakness")',
+        heading: '15-Card Self-Enfeeble Decklist (Modify "Strength in Weakness")',
         badge: 'Gi Nattak Finisher',
         intro:
           'Shadowblood Queen starts pre-placed in the Mid lane (+3 Power per other enfeebled allied & enemy card) and floods the board with enfeebling Legendaries. Counter her by scaling off her own enfeebles in Mid, then redistributing that power into Top and Bottom:',
@@ -2558,7 +2558,7 @@ export const PROGRESSION_CAPS: ProgressionCapsData = {
     { level: 9, cumulativeSp: 440 },
   ],
   weaponLevelMythNote:
-    'Weapon Level 9 (at 440 SP) is the verified Rebirth maximum—ignore older Remake-era guides claiming Weapon Level 6 is the cap.',
+    'Weapon Level 9 (at 440 SP) is the maximum in Rebirth, up from Weapon Level 6 in Remake.',
   maxPartyLevel: 10,
   maxPartyExp: 3125,
   partyExpBreakdown: [
@@ -3232,7 +3232,7 @@ export const COMBAT_SIM_BOUTS: CombatSimEntry[] = [
       tone: 'crimson',
       sections: [
         {
-          heading: 'Primary Build (Optinoob Prime Mode Wind Cloud) & Physical Alternative',
+          heading: 'Primary Build (Prime Mode Wind Cloud) & Physical Alternative',
           badge: 'Genji Gloves Aeroga',
           rows: [
             {
@@ -4424,7 +4424,7 @@ export const QUEENS_BLOOD_CARDS: QueensBloodCardEntry[] = [
     rarity: 'Legendary',
     chapter: 'Ch. 5',
     sourceType: 'Shop / Quest',
-    acquisition: 'Shinra-8 — Win the Chapter 5 Queen\'s Blood Tournament (including Red XIII\'s exhibition match); fallback copy sold at Thorin\'s Card Shop in Grasslands if skipped.',
+    acquisition: 'Win the Chapter 5 Queen\'s Blood tournament aboard the Shinra-8, including Red XIII\'s exhibition match. If you skip the tournament, buy this card at Thorin\'s Card Shop in the Grasslands.',
   },
   {
     id: 'qb-096',
@@ -4605,7 +4605,7 @@ export const QUEENS_BLOOD_CARDS: QueensBloodCardEntry[] = [
     rarity: 'Legendary',
     chapter: 'Ch. 5',
     sourceType: 'Shop / Quest',
-    acquisition: 'Shinra-8 — Win the Chapter 5 Queen\'s Blood Tournament (including Red XIII\'s exhibition match); fallback copy sold at Thorin\'s Card Shop in Grasslands if skipped.',
+    acquisition: 'Win the Chapter 5 Queen\'s Blood tournament aboard the Shinra-8, including Red XIII\'s exhibition match. If you skip the tournament, buy this card at Thorin\'s Card Shop in the Grasslands.',
   },
   {
     id: 'qb-116',
@@ -4668,7 +4668,7 @@ export const QUEENS_BLOOD_CARDS: QueensBloodCardEntry[] = [
     rarity: 'Legendary',
     chapter: 'Ch. 12',
     sourceType: 'Gold Saucer',
-    acquisition: 'Corel (Gold Saucer — Wonderment Square) — Win Advanced Gimmick Battlefield: Outflanked (180 GP; sometimes mislabeled as Vertical Integration in older guides).',
+    acquisition: 'Corel (Gold Saucer — Wonderment Square) — Win Advanced Gimmick Battlefield: Outflanked (180 GP).',
   },
   {
     id: 'qb-123',

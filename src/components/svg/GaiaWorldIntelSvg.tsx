@@ -170,7 +170,7 @@ export const GaiaWorldIntelSvg = memo(function GaiaWorldIntelSvg() {
           Gaia World Intel Regional Schematic — 6 Open-World Regions to Meridian Ocean
         </title>
         <desc id={descId}>
-          Verified World Intel counts across all 6 open-world regions (Grasslands 30 with Titan,
+          World Intel counts across all 6 open-world regions (Grasslands 30 with Titan,
           Junon 24 with Phoenix, Corel 30 with Alexander and 2 Moogles, Gongaga 28 with Kujata,
           Cosmo Canyon 30 with Bahamut Arisen, and Nibel 23 with Odin) converging into Meridian
           Ocean (4 Secret Island Trials and 4 Pirate Grottos), totaling 169 World Intel, 48

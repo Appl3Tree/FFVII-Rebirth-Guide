@@ -725,7 +725,7 @@ export const PROTORELICS: ProtorelicEntry[] = [
     stepNumber: 4,
     name: 'Fort Condor IV: Interdimensional Warlock',
     unlockChapter: 'Ch. 4',
-    mechanic: 'Fort Condor Stage 4 finale; unlocks 4 Hard Mode stages (20 Party EXP + Treasure Trove #6).',
+    mechanic: 'Fort Condor Stage 4 finale; unlocks 4 extra Hard stages of Fort Condor (20 Party EXP + Treasure Trove #6).',
     reward: 'Junon Protorelic, Fort Condor Commander trophy, 5 Party EXP',
   },
   // Corel (9..12)
@@ -765,7 +765,7 @@ export const PROTORELICS: ProtorelicEntry[] = [
     unlockChapter: 'Ch. 12',
     mechanic: 'Aerith Reactor 4 (Rank III = 4,000 pts; Hard = 6,000) + Kid G boss duel.',
     reward: 'Corel Protorelic, Cactuar Crusher trophy, Treasure Trove #49/#50 path, 5 Party EXP',
-    notes: 'Assess Gigantuar (#177), Gargantuar (#178), and Kid G (#179). Clear all 4 Hard Mode trials for 20 Party EXP + #50.',
+    notes: 'Assess Gigantuar (#177), Gargantuar (#178), and Kid G (#179). Clear all 4 extra Hard stages of Cactuar Crush for 20 Party EXP + #50.',
   },
   // Gongaga (13..16)
   {
@@ -813,7 +813,7 @@ export const PROTORELICS: ProtorelicEntry[] = [
     unlockChapter: 'Ch. 10',
     mechanic: 'Program elemental mini-bots to exploit lane shields and destroy the core.',
     reward: '5 Party EXP, Cosmo Protorelic progress 1/4',
-    notes: 'Easy combat difficulty also lowers pressure in Gears and Gambits Hard Mode.',
+    notes: 'Easy combat difficulty also lowers enemy pressure in the extra Hard stages of Gears and Gambits.',
   },
   {
     id: 'proto-18',
@@ -839,7 +839,7 @@ export const PROTORELICS: ProtorelicEntry[] = [
     stepNumber: 4,
     name: 'Gears and Gambits IV: Temple Ruins',
     unlockChapter: 'Ch. 10',
-    mechanic: 'Stage 4 finale; unlocks 4 Hard Mode stages (20 Party EXP + Treasure Trove #51).',
+    mechanic: 'Stage 4 finale; unlocks 4 extra Hard stages of Gears and Gambits (20 Party EXP + Treasure Trove #51).',
     reward: 'Cosmo Canyon Protorelic, The Gambit Paid Off trophy, 5 Party EXP',
   },
   // Nibel (21..24)
@@ -922,8 +922,9 @@ export const PROTORELICS: ProtorelicEntry[] = [
     spoilerSafeName: 'Meridian Central Sanctum (Secret Ocean Superboss)',
     unlockChapter: 'Ch. 13',
     mechanic: 'Lv. 70 superboss duel (in-game Phenomenon #1, unlocks after the 3 Shrines). Assess #225 Gilgamesh!',
-    reward: 'Gilgamesh Summon Materia, Genji Gloves/Earrings/Ring Transmuter Chips, Brutal & Legendary VR unlock, Bladesman of Legend trophy, 5 Party EXP',
-    notes: 'Fire magic pressures his shields; perfect-guard Genji Blade flurries and break his stances.',
+    reward: 'Gilgamesh Summon Materia, Transmuter Chips for Genji Gloves, Genji Earrings, and Genji Ring, Bladesman of Legend trophy, 5 Party EXP',
+    notes: 'Use Fire magic against his shields. Time your guard during Genji Blade flurries and interrupt his stances.',
+    replayNotes: 'This win unlocks Chadley’s Brutal Challenges and Legendary Bouts once you have cleared the story.',
   },
 ];
 
@@ -1068,7 +1069,7 @@ export const CLASSIFIED_INTEL: ClassifiedIntelEntry[] = [
     normalDrop: 'Quetzalcoatl Talon (Windmill Gear quest material)',
     hardModeManuscript: 'The Art of Swordplay Vol. VIII (Cloud) + Sinister Quetzalcoatl Talon (Hard-only Genji Gloves material)',
     tactics:
-      'Weak to Ice. Link Elemental + Lightning on armor for Hard Mode, interrupt aerial charges with Blizzara/Blizzaga, and pressure with Focused Thrust.',
+      'Weak to Ice. Interrupt aerial charges with Blizzara or Blizzaga and use Focused Thrust to build stagger.',
   },
   {
     id: 'cls-02',
@@ -1129,7 +1130,7 @@ export const AFFINITY_PILLARS: AffinityPillarEntry[] = [
     oddJobCount: 7,
     ch6BeachwearMatch: 'Cloud Ocean Chocobo <-> Tifa Majestic Glamour, OR Cloud Wild Surf <-> Tifa Shining Spirit.',
     keyStoryBoosts: 'Ch. 4 Junon Parade (100,000+ Likes), Ch. 6 Beachwear match & helping Tifa + Red XIII on the beach, Ch. 12 Loveless performance.',
-    dialogueWarning: 'Check Ch. 10 River of Lights order — speak to Tifa BEFORE Aerith. Highest choices are retained permanently across Chapter Select.',
+    dialogueWarning: 'During the Chapter 10 River of Lights festival, speak to Tifa before Aerith. Replaying a chapter keeps your best result for each conversation.',
     synergyMoves: 'Trigger all 6 Cloud-linked Synergy moves once (including actually landing Cloud\'s Counterfire counter against an incoming projectile!).',
   },
   {
@@ -1172,7 +1173,7 @@ export const AFFINITY_PILLARS: AffinityPillarEntry[] = [
 
 export const DATE_AND_LOVELESS_RULES: DateAndLovelessRules = {
   overview:
-    'Press L1 in towns to inspect the smiley gauge (up to 50%); exact 0%–100% companion breakdowns unlock in the Postgame Play Log (press R1). Negative changes are never saved across Chapter Select — your highest score per event always persists.',
+    'Press L1 in town to see each companion’s relationship icon. It shows up to 50%. If you replay a scene later, the game keeps your best result for that event.',
   chapter8Date: {
     trigger: 'After resting at the Ghost Square Haunted Hotel during your first Gold Saucer visit in Chapter 8.',
     eligiblePartners: 'Highest affinity among Tifa, Aerith, or Yuffie tours the Gold Saucer with Cloud.',
@@ -1184,9 +1185,9 @@ export const DATE_AND_LOVELESS_RULES: DateAndLovelessRules = {
       'Permanently locked for that run when resting at Ghost Square Hotel ("Prepare for Tomorrow"). Finish optional Ch. 12 Yuffie 3D Brawler & Red XIII Queen\'s Blood matches first.',
     eligiblePartners: 'Tifa, Aerith, Yuffie, Barret, or Red XIII (highest score wins on first playthrough).',
     lowAffinityFallback:
-      'If all 5 main companions sit below the ~44% threshold, Cloud gets the fallback trio outing with Cait Sith, Cid, and Vincent (Standard conclusion only).',
+      'If all five companions are below about 44% affinity, Cloud goes with Cait Sith, Cid, and Vincent instead. This group only has a Standard ending.',
     intimateThreshold:
-      'Reaching roughly 75%–80%+ relationship level unlocks each main companion\'s Intimate Skywheel Conclusion automatically (or toggleable in Postgame Extra Settings).',
+      'Reaching roughly 75%–80%+ relationship level unlocks each main companion\'s Intimate Skywheel Conclusion automatically.',
     chapter14Impact:
       'Your Chapter 12 companion/affinity rankings slightly alter one dream-sequence dialogue line and influence party team assignments during the Chapter 14 multi-phase final bosses.',
   },
@@ -1210,6 +1211,7 @@ export const DATE_AND_LOVELESS_RULES: DateAndLovelessRules = {
       'Material Auto-Collection (auto-loots nearby open-world crafting nodes)',
       'Skip Zack\'s Story (skips playable interlude segments on repeat Chapter Select runs)',
       'Tactical Mode Slowdown customization & Remove Cloud from Party',
+      'Check the Play Log and press R1 to see exact relationship scores from 0% to 100%.',
     ],
   },
 };
@@ -2318,54 +2320,60 @@ export const CH12_DATE_COMPANIONS: DateCompanionEntry[] = [
     companion: 'Tifa Lockhart',
     chapter: 'Ch. 12',
     requirements:
-      'Highest affinity among main companions before resting at Ghost Square Haunted Hotel (Standard >= 44%; Intimate Conclusion at ~75%–80%+), or select directly via Postgame Extra Settings.',
+      'Highest affinity among main companions before resting at Ghost Square Haunted Hotel (Standard >= 44%; Intimate Conclusion at ~75%–80%+).',
     lovelessRole:
       'Plays Rosa opposite Cloud\'s Alphreid in Loveless; S-Rank awards Treasure Trove #38 (Best Actress: Tifa).',
+    replayNotes: 'After finishing the story, you can pick Tifa directly in System > Extra Settings before starting Chapter 12.',
   },
   {
     id: 'date-02',
     companion: 'Aerith Gainsborough',
     chapter: 'Ch. 12',
     requirements:
-      'Highest affinity among main companions before resting at Ghost Square Haunted Hotel (Standard >= 44%; Intimate Conclusion at ~75%–80%+), or select directly via Postgame Extra Settings.',
+      'Highest affinity among main companions before resting at Ghost Square Haunted Hotel (Standard >= 44%; Intimate Conclusion at ~75%–80%+).',
     lovelessRole:
       'Plays Rosa opposite Cloud\'s Alphreid in Loveless; S-Rank awards Treasure Trove #39 (Best Actress: Aerith).',
+    replayNotes: 'After finishing the story, you can pick Aerith directly in System > Extra Settings before starting Chapter 12.',
   },
   {
     id: 'date-03',
     companion: 'Yuffie Kisaragi',
     chapter: 'Ch. 12',
     requirements:
-      'Highest affinity among main companions before resting at Ghost Square Haunted Hotel (Standard >= 44%; Intimate Conclusion at ~75%–80%+), or select directly via Postgame Extra Settings.',
+      'Highest affinity among main companions before resting at Ghost Square Haunted Hotel (Standard >= 44%; Intimate Conclusion at ~75%–80%+).',
     lovelessRole:
       'Plays Rosa opposite Cloud\'s Alphreid in Loveless; S-Rank awards Treasure Trove #41 (Best Actress: Yuffie).',
+    replayNotes: 'After finishing the story, you can pick Yuffie directly in System > Extra Settings before starting Chapter 12.',
   },
   {
     id: 'date-04',
     companion: 'Barret Wallace',
     chapter: 'Ch. 12',
     requirements:
-      'Highest affinity among main companions before resting at Ghost Square Haunted Hotel (Standard >= 44%; Intimate Conclusion at ~75%–80%+), or select directly via Postgame Extra Settings.',
+      'Highest affinity among main companions before resting at Ghost Square Haunted Hotel (Standard >= 44%; Intimate Conclusion at ~75%–80%+).',
     lovelessRole:
       'Plays Varvados in Loveless while Aerith steps in as Rosa (S-Rank awards Aerith\'s Rosa plaque #39 if not yet earned).',
+    replayNotes: 'After finishing the story, you can pick Barret directly in System > Extra Settings before starting Chapter 12.',
   },
   {
     id: 'date-05',
     companion: 'Red XIII',
     chapter: 'Ch. 12',
     requirements:
-      'Highest affinity among main companions before resting at Ghost Square Haunted Hotel (Standard >= 44%; Intimate Conclusion at ~75%–80%+), or select directly via Postgame Extra Settings.',
+      'Highest affinity among main companions before resting at Ghost Square Haunted Hotel (Standard >= 44%; Intimate Conclusion at ~75%–80%+).',
     lovelessRole:
       'Plays Garm in Loveless while Aerith steps in as Rosa (S-Rank awards Aerith\'s Rosa plaque #39 if not yet earned).',
+    replayNotes: 'After finishing the story, you can pick Red XIII directly in System > Extra Settings before starting Chapter 12.',
   },
   {
     id: 'date-06',
-    companion: 'Cait Sith, Cid & Vincent Fallback Trio',
-    spoilerSafeName: 'Fallback Boys\' Night Trio',
+    companion: 'Cait Sith, Cid & Vincent',
+    spoilerSafeName: 'Boys\' Night Out',
     chapter: 'Ch. 12',
     requirements:
-      'Standard Conclusion only. Triggers automatically if all five main companions sit below ~44% affinity at Ghost Square Hotel, or selectable anytime via Postgame Extra Settings.',
+      'Standard Conclusion only. Triggers automatically if all five main companions sit below ~44% affinity at Ghost Square Hotel.',
     lovelessRole:
       'Cait Sith narrates Loveless while Aerith plays Rosa (S-Rank awards Aerith\'s Rosa plaque #39 if not yet earned).',
+    replayNotes: 'After finishing the story, you can pick this group anytime in System > Extra Settings before starting Chapter 12.',
   },
 ];

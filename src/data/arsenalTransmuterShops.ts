@@ -32,7 +32,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Firebolt Blade',
     chapter: 'Ch. 2',
     acquisition: 'Purple weapon chest at the Abandoned Dock in the Grasslands.',
-    vendorFallbackNote: 'Missed purple-chest weapons later stock at weapon vendors (3,000 Gil at Kalm and later towns) or can be looted free via Chapter Select.',
+    vendorFallbackNote: 'Missed purple-chest weapons later stock at weapon vendors (3,000 Gil at Kalm and later towns).',
   },
   {
     id: 'wpn-03',
@@ -41,7 +41,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Disorder',
     chapter: 'Ch. 4',
     acquisition: 'Purple weapon chest beside the rest point and vending machine after the Junon Parade.',
-    vendorFallbackNote: 'If missed in Upper Junon, appears at regional weapon vendors starting at Costa del Sol, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Upper Junon, appears at regional weapon vendors starting at Costa del Sol.',
   },
   {
     id: 'wpn-04',
@@ -50,7 +50,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Prime Mode',
     chapter: 'Ch. 8',
     acquisition: 'Purple weapon chest inside the Corel Prison / Dustbowl area.',
-    vendorFallbackNote: 'If missed in the Dustbowl, stocks at regional weapon vendors from Gongaga onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in the Dustbowl, stocks at regional weapon vendors from Gongaga onward.',
   },
   {
     id: 'wpn-05',
@@ -59,7 +59,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Infinity\'s End',
     chapter: 'Ch. 9',
     acquisition: 'Purple weapon chest in the Gongaga Reactor Freight Corridor.',
-    vendorFallbackNote: 'If missed inside Gongaga Reactor, stocks at regional weapon vendors from Cosmo Canyon onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed inside Gongaga Reactor, stocks at regional weapon vendors from Cosmo Canyon onward.',
   },
   {
     id: 'wpn-06',
@@ -68,7 +68,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Blade Burst',
     chapter: 'Ch. 11',
     acquisition: 'Purple weapon chest on a metal platform reached by dropping down during the Mt. Nibel Northern Ridge climb.',
-    vendorFallbackNote: 'If missed on Mt. Nibel, stocks at weapon vendors in postgame, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed on Mt. Nibel, stocks at weapon vendors after finishing the story.',
   },
   {
     id: 'wpn-07',
@@ -77,7 +77,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Counterstance',
     chapter: 'Ch. 13',
     acquisition: 'Purple weapon chest on the Labyrinth Ceiling after the first gravity shift in the Chapter 13 ancient ruins.',
-    vendorFallbackNote: 'If missed in Chapter 13, stocks at weapon vendors in postgame, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Chapter 13, stocks at weapon vendors after finishing the story.',
   },
 
   // Barret (wpn-08..14)
@@ -97,7 +97,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Bonus Round',
     chapter: 'Ch. 2',
     acquisition: 'Purple weapon chest on an island inside the Grasslands swamp.',
-    vendorFallbackNote: 'If missed in the swamp, stocks at regional weapon vendors from Under Junon onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in the swamp, stocks at regional weapon vendors from Under Junon onward.',
   },
   {
     id: 'wpn-10',
@@ -106,7 +106,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Lifesaver',
     chapter: 'Ch. 7',
     acquisition: 'Purple weapon chest on the cliff-side path at Mt. Corel Railway Control Tower 1F.',
-    vendorFallbackNote: 'If missed on Mt. Corel, stocks at regional weapon vendors from Corel Prison onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed on Mt. Corel, stocks at regional weapon vendors from Corel Prison onward.',
   },
   {
     id: 'wpn-11',
@@ -115,7 +115,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Charging Uppercut',
     chapter: 'Ch. 8',
     acquisition: 'Purple weapon chest along the main story path through the Corel Prison Scrapyard.',
-    vendorFallbackNote: 'If missed in the Scrapyard, stocks at regional weapon vendors from Gongaga onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in the Scrapyard, stocks at regional weapon vendors from Gongaga onward.',
   },
   {
     id: 'wpn-12',
@@ -124,7 +124,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Point Blank',
     chapter: 'Ch. 9',
     acquisition: 'Completion reward from the Gongaga Odd Job: The Pursuit of Perfection (Izo).',
-    vendorFallbackNote: 'Quest reward exclusive (not sold at weapon vendors); always obtainable in open world or via Chapter Select.',
+    vendorFallbackNote: 'Quest reward exclusive (not sold at weapon vendors); always obtainable in the open world.',
   },
   {
     id: 'wpn-13',
@@ -133,7 +133,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Smackdown',
     chapter: 'Ch. 10',
     acquisition: 'Purple weapon chest on the lower platform at Cave of the Gi: Gate of Anger.',
-    vendorFallbackNote: 'If missed in Cave of the Gi, stocks at regional weapon vendors from Nibelheim onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Cave of the Gi, stocks at regional weapon vendors from Nibelheim onward.',
   },
   {
     id: 'wpn-14',
@@ -142,7 +142,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Turbulent Spirit',
     chapter: 'Ch. 13',
     acquisition: 'Purple weapon chest inside a building along the Corridor of Catastrophe in Chapter 13.',
-    vendorFallbackNote: 'If missed in Chapter 13, stocks at weapon vendors in postgame, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Chapter 13, stocks at weapon vendors after finishing the story.',
   },
 
   // Tifa (wpn-15..21)
@@ -162,7 +162,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Reverse Gale',
     chapter: 'Ch. 3',
     acquisition: 'Purple weapon chest in Mythril Mine: Mythril Quarry — 1st Tier (Northern Quarry — Storage), right after dropping down from the AP Up Materia catwalk.',
-    vendorFallbackNote: 'If missed in Mythril Mine, stocks at regional weapon vendors from Under Junon onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Mythril Mine, stocks at regional weapon vendors from Under Junon onward.',
   },
   {
     id: 'wpn-17',
@@ -171,7 +171,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Overpower',
     chapter: 'Ch. 5',
     acquisition: 'Purple weapon chest inside the Shinra-8 1st Freight Room.',
-    vendorFallbackNote: 'If missed aboard the Shinra-8, stocks at regional weapon vendors from Costa del Sol onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed aboard the Shinra-8, stocks at regional weapon vendors from Costa del Sol onward.',
   },
   {
     id: 'wpn-18',
@@ -180,7 +180,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Starshower',
     chapter: 'Ch. 8',
     acquisition: 'Score 42,000+ points (Rank III) in Desert Rush (Standard) at the Dustbowl.',
-    vendorFallbackNote: 'Minigame reward exclusive (not sold at weapon vendors); replayable anytime in open world or via Chapter Select.',
+    vendorFallbackNote: 'Minigame reward exclusive (not sold at weapon vendors); replayable anytime in the open world.',
   },
   {
     id: 'wpn-19',
@@ -189,7 +189,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Chi Trap',
     chapter: 'Ch. 9',
     acquisition: 'Purple weapon chest via the flooded-room grapple detour inside Gongaga Reactor.',
-    vendorFallbackNote: 'If missed inside Gongaga Reactor, stocks at regional weapon vendors from Cosmo Canyon onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed inside Gongaga Reactor, stocks at regional weapon vendors from Cosmo Canyon onward.',
   },
   {
     id: 'wpn-20',
@@ -198,7 +198,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Unfettered Fury',
     chapter: 'Ch. 11',
     acquisition: 'Purple weapon chest along the Mt. Nibel Garm Pass path leading toward the reactor.',
-    vendorFallbackNote: 'If missed on Mt. Nibel, stocks at weapon vendors in postgame, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed on Mt. Nibel, stocks at weapon vendors after finishing the story.',
   },
   {
     id: 'wpn-21',
@@ -207,7 +207,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'True Strike',
     chapter: 'Ch. 13',
     acquisition: 'Purple weapon chest inside the Corridor of Currents in the Chapter 13 ancient ruins.',
-    vendorFallbackNote: 'If missed in Chapter 13, stocks at weapon vendors in postgame, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Chapter 13, stocks at weapon vendors after finishing the story.',
   },
 
   // Aerith (wpn-22..28)
@@ -227,7 +227,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Chrono Aegis',
     chapter: 'Ch. 2',
     acquisition: 'Purple weapon chest beside Chloe at Bill\'s Chocobo Ranch in the Grasslands.',
-    vendorFallbackNote: 'If missed at Bill\'s Ranch, stocks at regional weapon vendors from Under Junon onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed at Bill\'s Ranch, stocks at regional weapon vendors from Under Junon onward.',
   },
   {
     id: 'wpn-24',
@@ -236,7 +236,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Radiant Ward',
     chapter: 'Ch. 4',
     acquisition: 'Purple weapon chest inside Aerith\'s room at the Under Junon Inn.',
-    vendorFallbackNote: 'If missed in Under Junon, stocks at regional weapon vendors from Costa del Sol onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Under Junon, stocks at regional weapon vendors from Costa del Sol onward.',
   },
   {
     id: 'wpn-25',
@@ -245,7 +245,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Lustrous Shield',
     chapter: 'Ch. 7',
     acquisition: 'Purple weapon chest beside the rest stop along the Mt. Corel ascent.',
-    vendorFallbackNote: 'If missed on Mt. Corel, stocks at regional weapon vendors from Corel Prison onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed on Mt. Corel, stocks at regional weapon vendors from Corel Prison onward.',
   },
   {
     id: 'wpn-26',
@@ -254,7 +254,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'ATB Ward',
     chapter: 'Ch. 10',
     acquisition: 'Purple weapon chest beside the rest stop at Village of the Gi: Outcasts\' Shore.',
-    vendorFallbackNote: 'If missed in Cave of the Gi, stocks at regional weapon vendors from Nibelheim onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Cave of the Gi, stocks at regional weapon vendors from Nibelheim onward.',
   },
   {
     id: 'wpn-27',
@@ -263,7 +263,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Ray of Judgment',
     chapter: 'Ch. 12',
     acquisition: 'Purple chest in the Shinra Manor secret lab after completing Odd Job: Lament of the Damned and all 8 Shinra Manor Combat Simulator trials.',
-    vendorFallbackNote: 'Quest/Simulator reward exclusive (not sold at weapon vendors); always accessible in Chapter 12/13 open world or Chapter Select.',
+    vendorFallbackNote: 'Quest/Simulator reward exclusive (not sold at weapon vendors); always accessible in the Chapter 12/13 open world.',
   },
   {
     id: 'wpn-28',
@@ -272,7 +272,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Noble Sacrifice',
     chapter: 'Ch. 13',
     acquisition: 'Purple weapon chest at Order\'s Altar in the Chapter 13 ancient ruins.',
-    vendorFallbackNote: 'If missed in Chapter 13, stocks at weapon vendors in postgame, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Chapter 13, stocks at weapon vendors after finishing the story.',
   },
 
   // Red XIII (wpn-29..35)
@@ -292,7 +292,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Crescent Claw',
     chapter: 'Ch. 3',
     acquisition: 'Purple weapon chest at Mythril Mine: Subterranean Terrace immediately after the party split.',
-    vendorFallbackNote: 'If missed in Mythril Mine, stocks at regional weapon vendors from Under Junon onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Mythril Mine, stocks at regional weapon vendors from Under Junon onward.',
   },
   {
     id: 'wpn-31',
@@ -301,7 +301,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Chilling Roar',
     chapter: 'Ch. 6',
     acquisition: 'Win Run Wild (Free-for-All) in Costa del Sol.',
-    vendorFallbackNote: 'Minigame reward exclusive (not sold at weapon vendors); replayable anytime in Costa del Sol or via Chapter Select.',
+    vendorFallbackNote: 'Minigame reward exclusive (not sold at weapon vendors); replayable anytime in Costa del Sol.',
   },
   {
     id: 'wpn-32',
@@ -310,7 +310,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Supernal Fervor',
     chapter: 'Ch. 7',
     acquisition: 'Purple weapon chest inside Old South Corel Mine during Odd Job: Of Robed Men and Ransoms.',
-    vendorFallbackNote: 'If missed in Old South Corel Mine, stocks at regional weapon vendors from Corel Prison onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Old South Corel Mine, stocks at regional weapon vendors from Corel Prison onward.',
   },
   {
     id: 'wpn-33',
@@ -319,7 +319,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Watcher\'s Respite',
     chapter: 'Ch. 9',
     acquisition: 'Purple weapon chest on the Gongaga Reactor coolant-control puzzle detour.',
-    vendorFallbackNote: 'If missed in Gongaga Reactor, stocks at regional weapon vendors from Cosmo Canyon onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Gongaga Reactor, stocks at regional weapon vendors from Cosmo Canyon onward.',
   },
   {
     id: 'wpn-34',
@@ -328,7 +328,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Watcher\'s Spirit',
     chapter: 'Ch. 10',
     acquisition: 'Relic pickup (Watcher\'s Glaive, right wall) appraised by Bugenhagen in Cave of the Gi: Chamber of Folly — Hall of Diversion.',
-    vendorFallbackNote: 'If missed in Cave of the Gi, stocks at regional weapon vendors from Nibelheim onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Cave of the Gi, stocks at regional weapon vendors from Nibelheim onward.',
   },
   {
     id: 'wpn-35',
@@ -337,7 +337,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Reaper Touch',
     chapter: 'Ch. 13',
     acquisition: 'Purple weapon chest in the left side room of Salvation\'s Altar in Chapter 13.',
-    vendorFallbackNote: 'If missed in Chapter 13, stocks at weapon vendors in postgame, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Chapter 13, stocks at weapon vendors after finishing the story.',
   },
 
   // Yuffie (wpn-36..42)
@@ -366,7 +366,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Windstorm',
     chapter: 'Ch. 7',
     acquisition: 'Purple weapon chest at Mt. Corel Preparation Plant 1F.',
-    vendorFallbackNote: 'If missed on Mt. Corel, stocks at regional weapon vendors from Corel Prison onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed on Mt. Corel, stocks at regional weapon vendors from Corel Prison onward.',
   },
   {
     id: 'wpn-39',
@@ -375,7 +375,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Doppelgänger',
     chapter: 'Ch. 9',
     acquisition: 'Purple weapon chest inside Cissnei\'s House (Gongaga Village rest spot, Felicia Commons).',
-    vendorFallbackNote: 'If missed in Gongaga Village, stocks at regional weapon vendors from Cosmo Canyon onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Gongaga Village, stocks at regional weapon vendors from Cosmo Canyon onward.',
   },
   {
     id: 'wpn-40',
@@ -384,7 +384,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Shooting Star',
     chapter: 'Ch. 10',
     acquisition: 'Score 3,600+ points (Rank III) on Glide de Chocobo Course 1 during Odd Job: Bonds of Trust in Cosmo Canyon.',
-    vendorFallbackNote: 'Minigame reward exclusive (not sold at weapon vendors); replayable anytime in Cosmo Canyon or via Chapter Select.',
+    vendorFallbackNote: 'Minigame reward exclusive (not sold at weapon vendors); replayable anytime in Cosmo Canyon.',
   },
   {
     id: 'wpn-41',
@@ -393,7 +393,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Banishment',
     chapter: 'Ch. 12',
     acquisition: 'Purple weapon chest in the Gold Saucer utilidor corridor during the Chapter 12 pursuit.',
-    vendorFallbackNote: 'If missed in the Gold Saucer utilidor, stocks at weapon vendors in postgame, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in the Gold Saucer utilidor, stocks at weapon vendors after finishing the story.',
   },
   {
     id: 'wpn-42',
@@ -402,7 +402,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Purification',
     chapter: 'Ch. 13',
     acquisition: 'Purple weapon chest inside the Shrine of Ambition in the Chapter 13 ancient ruins.',
-    vendorFallbackNote: 'If missed in Chapter 13, stocks at weapon vendors in postgame, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Chapter 13, stocks at weapon vendors after finishing the story.',
   },
 
   // Cait Sith (wpn-43..49)
@@ -431,7 +431,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Moogle Kaboom',
     chapter: 'Ch. 9',
     acquisition: 'Purple weapon chest inside the Gongaga river cave beneath the south bridge.',
-    vendorFallbackNote: 'If missed in Gongaga, stocks at regional weapon vendors from Cosmo Canyon onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Gongaga, stocks at regional weapon vendors from Cosmo Canyon onward.',
   },
   {
     id: 'wpn-46',
@@ -440,7 +440,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Moogle Mine',
     chapter: 'Ch. 9',
     acquisition: 'Purple weapon chest behind the Gongaga Airstrip phone booth.',
-    vendorFallbackNote: 'If missed at Gongaga Airstrip, stocks at regional weapon vendors from Nibelheim onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed at Gongaga Airstrip, stocks at regional weapon vendors from Nibelheim onward.',
   },
   {
     id: 'wpn-47',
@@ -449,7 +449,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Moogle Magic',
     chapter: 'Ch. 10',
     acquisition: 'Purple weapon chest inside the Cosmo Canyon Observatory storeroom.',
-    vendorFallbackNote: 'If missed in Cosmo Canyon, stocks at regional weapon vendors from Nibelheim onward, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in Cosmo Canyon, stocks at regional weapon vendors from Nibelheim onward.',
   },
   {
     id: 'wpn-48',
@@ -458,7 +458,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Moogle Knuckle',
     chapter: 'Ch. 11',
     acquisition: 'Purple weapon chest inside the optional box-throwing room of the Mako Research Facility (Shinra Manor).',
-    vendorFallbackNote: 'If missed in the Mako Research Facility, stocks at weapon vendors in postgame, or loot free via Chapter Select.',
+    vendorFallbackNote: 'If missed in the Mako Research Facility, stocks at weapon vendors after finishing the story.',
   },
   {
     id: 'wpn-49',
@@ -467,7 +467,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Lady Luck',
     chapter: 'Ch. 11+',
     acquisition: 'Turn in 45 Chocograss to the Chocograss Collector at the Chocobo Sage\'s Manor in Nibel.',
-    vendorFallbackNote: 'Chocograss milestone exclusive (not sold at weapon vendors); collect 45/50 floating tufts using Selena\'s Chocojet in Chapter 11+ or Chapter Select.',
+    vendorFallbackNote: 'Chocograss milestone exclusive (not sold at weapon vendors); collect 45/50 floating tufts using Selena\'s Chocojet in Chapter 11 onward.',
   },
 ];
 
@@ -966,28 +966,32 @@ export const ACCESSORIES: AccessoryEntry[] = [
     name: 'Genji Gloves',
     category: 'Genji / Endgame',
     effect: 'Breaks the 9,999 damage limit.',
-    acquisition: 'Craft at Item Transmuter Lv. 16. Defeat Gilgamesh for the recipe, then collect the required Hard Mode Classified Intel drops after finishing the story.',
+    acquisition: 'Craft at Item Transmuter Lv. 16 after defeating Gilgamesh for the recipe and collecting the extra Classified Intel drops unlocked after finishing the story.',
+    replayNotes: 'Requires Hard Mode Classified Intel drops (Sinister Quetzalcoatl Talon and Slimy Malboro Tendril).',
   },
   {
     id: 'acc-02',
     name: 'Genji Earrings',
     category: 'Genji / Endgame',
     effect: 'Increases damage dealt by 15%, but also increases damage taken by 15%.',
-    acquisition: 'Craft at Item Transmuter Lv. 16. Defeat Gilgamesh for the recipe, then collect the required Hard Mode Classified Intel drops after finishing the story.',
+    acquisition: 'Craft at Item Transmuter Lv. 16 after defeating Gilgamesh for the recipe and collecting the extra Classified Intel drops unlocked after finishing the story.',
+    replayNotes: 'Requires Hard Mode Classified Intel drops (Vile Mindflayer Crown and Heavy Jabberwock Horn).',
   },
   {
     id: 'acc-03',
     name: 'Genji Ring',
     category: 'Genji / Endgame',
     effect: 'Reduces damage taken by 15%, but also reduces damage dealt by 15%.',
-    acquisition: 'Craft at Item Transmuter Lv. 16. Defeat Gilgamesh for the recipe, then collect the required Hard Mode Classified Intel drops after finishing the story.',
+    acquisition: 'Craft at Item Transmuter Lv. 16 after defeating Gilgamesh for the recipe and collecting the extra Classified Intel drops unlocked after finishing the story.',
+    replayNotes: 'Requires Hard Mode Classified Intel drops (Tonberry King’s Wretched Robe and Argent King Zu Feather).',
   },
   {
     id: 'acc-04',
     name: 'Ribbon',
     category: 'Genji / Endgame',
     effect: 'Prevents detrimental status effects. Makes it harder to be interrupted while casting magic.',
-    acquisition: 'Defeat Sephiroth in 3D Brawler after Can\'t Stop, Won\'t Stop, or clear Legendary Bout: Bonds of Friendship in the Combat Simulator.',
+    acquisition: 'Defeat Sephiroth in 3D Brawler after Can\'t Stop, Won\'t Stop.',
+    replayNotes: 'A second Ribbon is awarded for clearing Legendary Bout: Bonds of Friendship in Chadley’s Combat Simulator.',
   },
   {
     id: 'acc-05',
@@ -1678,18 +1682,19 @@ export const MATERIA: MateriaEntry[] = [
     name: 'Elemental',
     color: 'Support (Blue)',
     copyLimit: '3 persistent copies',
-    acquisition: '1) Junon Battle Intel: Conqueror of the Skies; 2) Gongaga Battle Intel: Distant Tremors; 3) Post-Gilgamesh Brutal Challenge #2: Requiem for the Scorned.',
+    acquisition: '1) Junon Battle Intel: Conqueror of the Skies; 2) Gongaga Battle Intel: Distant Tremors; 3) One final copy from a late optional combat challenge.',
     effect: 'In weapon: adds linked elemental damage (+8%/15%/23%). In armor: halves, negates, or absorbs linked elemental damage at ★1/★2/★3.',
-    notes: 'Exactly 3 copies exist—essential for Hard Mode Red Dragon and Brutal/Legendary VR.',
+    replayNotes: 'Third copy reward: Post-Gilgamesh Brutal Challenge #2: Requiem for the Scorned. Essential for Hard Mode Red Dragon and Brutal/Legendary VR.',
   },
   {
     id: 'mat-03',
     name: 'Magnify',
     color: 'Support (Blue)',
     copyLimit: '3 persistent copies (Ch. 1 orb does NOT carry over)',
-    acquisition: '1) Equipped on Cait Sith when he joins in Ch. 9; 2) Ch. 12 Cosmo Canyon Odd Job: Victim of Circumstance; 3) Post-Gilgamesh Brutal Challenge #4: Hellions\' Intonement.',
+    acquisition: '1) Equipped on Cait Sith when he joins in Ch. 9; 2) Ch. 12 Cosmo Canyon Odd Job: Victim of Circumstance; 3) One final copy from a late optional combat challenge.',
     effect: 'Expands linked Magic Materia spells to target all allies or all enemies at reduced/near-full potency as it levels.',
-    notes: 'Ignore outdated web tables claiming a Junon vendor copy—persistent total is strictly 3.',
+    notes: 'Only 3 persistent copies exist in the game (none is sold at Junon vendors).',
+    replayNotes: 'Third copy reward: Post-Gilgamesh Brutal Challenge #4: Hellions\' Intonement.',
   },
   {
     id: 'mat-04',
@@ -1704,7 +1709,7 @@ export const MATERIA: MateriaEntry[] = [
     name: 'Level Boost',
     color: 'Support (Blue)',
     copyLimit: 'Multiple limited copies (Ch. 1 orb is temporary)',
-    acquisition: 'Ch. 4 Junon crater (SW of Buffeted Cape Tower); Moogle Emporium Rank 5 (6 Medals); Gold Saucer Battle Square (2,500 GP); Cait Sith starting equipment (Ch. 8/9); Cosmo Canyon VR: Nature\'s Vengeance; Ch. 11 Nibel Chocobo Sage\'s Manor upstairs (Chadley Junon 10 DP / Missing: Mr. Birdie vary by source).',
+    acquisition: 'Ch. 4 Junon crater (southwest of Buffeted Cape Tower); Moogle Emporium Rank 5 (6 Medals); Gold Saucer Battle Square (2,500 GP); Cait Sith starting equipment (Ch. 8/9); Cosmo Canyon Combat Simulator: Nature\'s Vengeance; Ch. 11 Nibel Chocobo Sage\'s Manor upstairs.',
     effect: 'Raises the effective star level of the linked Materia orb by +1 (up to its natural cap).',
   },
   {
@@ -1729,7 +1734,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Support (Blue)',
     copyLimit: '1 persistent copy (Chadley)',
     acquisition: 'Chadley Materia Development — Nibel (40 Data Points).',
-    effect: 'Restores MP based on damage dealt by the linked offensive Magic Materia—the backbone of Hard Mode and VR spellcasting sustain.',
+    effect: 'Restores MP based on damage dealt by the linked offensive Magic Materia—great for keeping spellcasters topped up in long fights.',
+    replayNotes: 'Core MP sustain tool for Hard Mode chapters and Brutal/Legendary VR.',
   },
   {
     id: 'mat-09',
@@ -1821,7 +1827,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Magic (Green)',
     copyLimit: 'Limited (Chadley Meridian Ocean)',
     acquisition: 'Chadley Materia Development — Meridian Ocean (20 Data Points).',
-    effect: 'Automatically revives the target once upon KO—a critical safety net in Brutal and Legendary VR.',
+    effect: 'Automatically revives the target once upon KO.',
+    replayNotes: 'Critical safety net in Hard Mode bosses and Brutal/Legendary VR.',
   },
   {
     id: 'mat-20',
@@ -1829,7 +1836,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Magic (Green)',
     copyLimit: 'Unlimited (Vendor)',
     acquisition: 'Item / Materia Vendors starting in Kalm (600 Gil); ★4 copy awarded by Dorian after 6 Piano A-Ranks.',
-    effect: 'Grants Cure, Cura, Regen, and Curaga—essential alongside Magnify in Hard Mode.',
+    effect: 'Grants Cure, Cura, Regen, and Curaga—pairs well with Magnify for party-wide healing.',
+    replayNotes: 'Essential alongside Magnify on Hard Mode, where items are disabled.',
   },
   {
     id: 'mat-21',
@@ -1845,7 +1853,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Magic (Green)',
     copyLimit: 'Unlimited (Vendor Ch. 9+)',
     acquisition: 'Gongaga and later Materia Vendors (3,000 Gil); Nibel Region Intel Lv. 2 reward.',
-    effect: 'Grants Raise and Arise—mandatory across Hard Mode parties since Phoenix Downs are disabled.',
+    effect: 'Grants Raise and Arise so allies can revive fallen teammates using MP instead of Phoenix Downs.',
+    replayNotes: 'Mandatory across Hard Mode parties because Phoenix Downs cannot be used.',
   },
   {
     id: 'mat-23',
@@ -1893,7 +1902,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Magic (Green)',
     copyLimit: 'Unlimited (Vendor Ch. 7+)',
     acquisition: 'North Corel and later Materia Vendors (1,500 Gil); Cosmo Canyon Region Intel Lv. 1.',
-    effect: 'Grants Barrier, Manaward, and Manawall (halves physical and/or magic damage—vital for Hard Mode bosses).',
+    effect: 'Grants Barrier, Manaward, and Manawall to halve physical or magic damage.',
+    replayNotes: 'Vital defensive tool for Hard Mode bosses and endgame simulator challenges.',
   },
   {
     id: 'mat-29',
@@ -1953,7 +1963,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Command (Yellow)',
     copyLimit: 'Unlimited (Vendor)',
     acquisition: 'Tifa starting equipment + all town Materia Vendors (300 Gil).',
-    effect: 'MP-free self-heal based on missing HP plus Poison cure—core Hard Mode survival tool.',
+    effect: 'MP-free self-heal based on missing HP that also cures Poison.',
+    replayNotes: 'Core MP-free survival tool across Hard Mode chapters.',
   },
   {
     id: 'mat-36',
@@ -2069,7 +2080,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Complete (Purple)',
     copyLimit: '1 persistent copy',
     acquisition: 'Mt. Nibel mako spring pickup (Chapter 11).',
-    effect: 'Swaps Max HP and Max MP values—can be equipped on a backline reserve character in Hard Mode for near-infinite out-of-combat Cure healing.',
+    effect: 'Swaps Max HP and Max MP values—handy on a reserve party member for cheap out-of-combat Cure healing.',
+    replayNotes: 'Especially useful on a reserve healer in Hard Mode when benches only restore HP.',
   },
   {
     id: 'mat-50',
@@ -2101,7 +2113,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Complete (Purple)',
     copyLimit: '1 persistent copy',
     acquisition: 'Chapter 13 ancient ruins (Amberstar area).',
-    effect: 'Doubles EXP earned by the equipped character (stacks with postgame 2× EXP for rapid Lv. 70 leveling).',
+    effect: 'Doubles EXP earned by the equipped character to speed up leveling.',
+    replayNotes: 'Stacks with the postgame 2× EXP bonus for rapid Lv. 70 leveling.',
   },
   {
     id: 'mat-54',
@@ -2141,7 +2154,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Command (Yellow)',
     copyLimit: '1 persistent copy (Chadley)',
     acquisition: 'Chadley Materia Development — Junon (30 Data Points).',
-    effect: 'Allows using a battle item without consuming ATB periodically (3/2/1 item uses to recharge; inactive on Hard Mode).',
+    effect: 'Lets you use a battle item without spending ATB periodically (recharges every 3/2/1 item uses).',
+    replayNotes: 'Inactive on Hard Mode since battle items are disabled.',
   },
   {
     id: 'mat-59',
@@ -2221,7 +2235,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Complete (Purple)',
     copyLimit: 'Unlimited (Vendor)',
     acquisition: 'Ch. 2 Grasslands NE bay island (swim on Chocobo, NE of Field Intel 1); all town Materia Vendors from Kalm onward (300 Gil).',
-    effect: 'Widens the Perfect Block timing window, increases stagger on parry, and allows blocking certain bind attacks—S-tier for Brutal/Legendary VR.',
+    effect: 'Widens the Perfect Block timing window, increases stagger on parry, and lets you block certain bind attacks.',
+    replayNotes: 'Top-tier defensive Materia for Hard Mode bosses and Brutal/Legendary VR.',
   },
   {
     id: 'mat-69',
@@ -4844,11 +4859,11 @@ export const SHOPS: ShopEntry[] = [
     name: 'Thorin\'s Card Shop',
     regionOrHub: 'Grasslands (Ch. 2+, unlocked via Odd Job: A Rare Card Lost)',
     currency: 'Gil',
-    notes: 'Primary vendor for all Summon Legendary Queen\'s Blood cards plus fallback copies of Shinra-8 Tournament cards (#095 Ifrit and #115 Terror of the Deep).',
+    notes: 'Sells Legendary summon cards and any cards you missed in the Shinra-8 tournament (#095 Ifrit and #115 Terror of the Deep).',
     stock: [
       { item: 'Card 098: Titan & Card 108: Fat Chocobo', price: '500 Gil each', condition: 'Ch. 2' },
       { item: 'Card 101: Phoenix', price: '500 Gil', condition: 'Reach Junon Region (Ch. 4)' },
-      { item: 'Card 095: Ifrit & Card 115: Terror of the Deep', price: '500 Gil each', condition: 'Complete Ch. 5 (fallback if tournament skipped)' },
+      { item: 'Card 095: Ifrit & Card 115: Terror of the Deep', price: '500 Gil each', condition: 'After Chapter 5 if you skipped the tournament' },
       { item: 'Card 103: Alexander', price: '500 Gil', condition: 'Reach Corel Region (Ch. 7)' },
       { item: 'Card 099: Kujata', price: '500 Gil', condition: 'Reach Gongaga Region (Ch. 9)' },
       { item: 'Card 105: Bahamut Arisen', price: '500 Gil', condition: 'Reach Cosmo Canyon Region (Ch. 10)' },
@@ -4875,7 +4890,7 @@ export const SHOPS: ShopEntry[] = [
       { item: 'Hunter\'s Bangle & Bone Bracelet (Armor)', price: '1,500 Gil each' },
       { item: 'Power Wristguards / Bulletproof Vest / Earrings / Talisman', price: '800 Gil each' },
       { item: 'Revival Earrings', price: '500 Gil' },
-      { item: 'Sleek Saber (missed purple-chest fallback)', price: '3,000 Gil', condition: 'Limit 1 if chest missed' },
+      { item: 'Sleek Saber', price: '3,000 Gil', condition: 'Limit 1 if you missed the chest' },
     ],
   },
   {
@@ -5037,7 +5052,7 @@ export const SHOPS: ShopEntry[] = [
       { item: 'Potion / Hi-Potion / Phoenix Down / Antidote / Smelling Salts / Cushion', price: '50 / 300 / 300 / 80 / 80 / 250 Gil', condition: 'Cecilia\'s of Junon' },
       { item: 'Junon Materia Tier (Poison 1,500 · Item Master 1,000 · HP/Luck Up 2,000 · Core Magic & Command)', price: '300–2,000 Gil', condition: 'Cecilia\'s of Junon' },
       { item: 'Elphadunk Bangle & Wisefox Bracelet (Armor)', price: '2,500 Gil each', condition: 'The Full Arsenal' },
-      { item: 'Missed Ch. 2–3 Purple-Chest Weapons (Sleek Saber, Hi-Caliber Rifle, Sylph Gloves, Timeless Rod, Renegade\'s Collar)', price: '3,000 Gil each', condition: 'The Full Arsenal — fallback if chest missed' },
+      { item: 'Missed Ch. 2–3 Purple-Chest Weapons (Sleek Saber, Hi-Caliber Rifle, Sylph Gloves, Timeless Rod, Renegade\'s Collar)', price: '3,000 Gil each', condition: 'At The Full Arsenal if you missed the chest' },
       { item: 'Power Wristguards / Bulletproof Vest / Earrings / Talisman', price: '800 Gil each', condition: 'The Glabrescent' },
       { item: 'Revival Earrings', price: '500 Gil', condition: 'The Glabrescent' },
     ],

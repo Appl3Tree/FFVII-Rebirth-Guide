@@ -124,7 +124,7 @@ function buildIntelIndex(spoilerSafe: boolean): IndexedIntel[] {
     )),
     ...PROTORELICS.map((entry) => indexIntel(
       'proto', entry, safeTitle(entry.name, entry.spoilerSafeName, spoilerSafe),
-      `${entry.unlockChapter} ${entry.mechanic} ${entry.reward} ${entry.notes ?? ''}`, spoilerSafe,
+      `${entry.unlockChapter} ${entry.mechanic} ${entry.reward} ${entry.notes ?? ''} ${entry.replayNotes ?? ''}`, spoilerSafe,
     )),
     ...EXCAVATIONS.map((entry) => indexIntel(
       'exc', entry, cleanSpoilerText(entry.name, spoilerSafe),
@@ -154,7 +154,7 @@ const RegionMatrix = memo(function RegionMatrix() {
   return (
     <section className="atlas-card space-y-3 p-4 sm:p-5">
       <h2 id="world-region-matrix" className="font-atlas text-lg font-bold">
-        169 World Intel Regional Matrix
+        169 World Intel Sites by Region
       </h2>
       <div role="region" aria-labelledby="world-region-matrix" tabIndex={0} className="overflow-x-auto">
         <table className="w-full text-left text-xs">
@@ -374,7 +374,7 @@ const DATE_GUIDES = [
     id: 'chapter-12-date', title: 'Chapter 12 Skywheel Date',
     facts: [
       ['When your date is decided', chapter12Date.lockInPoint], ['Eligible partners', chapter12Date.eligiblePartners],
-      ['Fallback below about 44%', chapter12Date.lowAffinityFallback], ['Intimate ending at roughly 75–80% or higher', chapter12Date.intimateThreshold],
+      ['If no one reaches about 44%', chapter12Date.lowAffinityFallback], ['Intimate ending at roughly 75–80% or higher', chapter12Date.intimateThreshold],
       ['Chapter 14 effect', chapter12Date.chapter14Impact],
     ],
   },
@@ -937,7 +937,7 @@ export function WorldIntelAndJobsView({ pendingNav, onConsumeNav }: {
 
         {activeTab === 'unlocks' && (
           <section id="unlocks" tabIndex={-1} className="space-y-3">
-            <h2 className="font-atlas text-lg font-bold">Regional Cartography &amp; Unlocks</h2>
+            <h2 className="font-atlas text-lg font-bold">What Opens in Each Region</h2>
             <div className="grid gap-3 md:grid-cols-2">
               {REGION_INTEL_SUMMARIES.map((row) => (
                 <article key={row.region} className="atlas-card space-y-2 p-4">

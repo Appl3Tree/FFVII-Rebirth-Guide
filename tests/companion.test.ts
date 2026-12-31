@@ -5,6 +5,7 @@ import {
   ITEMS,
   MATERIA,
   SHOPS,
+  WEAPONS,
 } from '../src/data/arsenalTransmuterShops';
 import { CRITICAL_WATCHPOINTS } from '../src/data/chapterMeta';
 import {
@@ -14,6 +15,16 @@ import {
   STORY_MODE_STEP_IDS,
 } from '../src/data/progressIds';
 import { STORY_WALKTHROUGH } from '../src/data/storyWalkthrough';
+import { WEAPON_MANUSCRIPTS } from '../src/data/troveMinigamesSim';
+import { matchesScope } from '../src/components/ui/scopeUtils';
+import { ALL_SCOPES } from '../src/lib/storage';
+import {
+  getEffectiveActiveScopes,
+  getVisibleScopesForChapter,
+  isStoryCleared,
+  shouldShowPostgameDetails,
+  toggleVisibleScope,
+} from '../src/lib/walkthroughVisibility';
 import {
   COMPANION_STORAGE_KEY,
   DEFAULT_COMPANION_STATE,
@@ -227,12 +238,12 @@ describe('Phase 5 Companion Storage & Strict Cloud Sync Isolation', () => {
 describe('Phase 5 Playstyle Progress, Pre-Cutoff Gates, Shops & Recovery Status', () => {
   it('recalculates completion % and counts dynamically across Story, Platinum, and True 100% modes', () => {
     const emptyStoryPs5 = getPlaystyleProgressSummary({}, 'ps5', 'story');
-    expect(emptyStoryPs5.total).toBe(35); // 20 main-story steps, the departure check, and 14 story trophies
+    expect(emptyStoryPs5.total).toBe(36); // 21 main-story steps, the departure check, and 14 story trophies
     expect(emptyStoryPs5.done).toBe(0);
     expect(emptyStoryPs5.percent).toBe(0);
 
     const emptyStorySwitch = getPlaystyleProgressSummary({}, 'switch2', 'story');
-    expect(emptyStorySwitch.total).toBe(21);
+    expect(emptyStorySwitch.total).toBe(22);
 
     const emptyPlatPs5 = getPlaystyleProgressSummary({}, 'ps5', 'platinum');
     expect(emptyPlatPs5.total).toBe(548); // 488 base Platinum + 60 core trophies
@@ -256,8 +267,8 @@ describe('Phase 5 Playstyle Progress, Pre-Cutoff Gates, Shops & Recovery Status'
       storyDone[`ach-${String(i).padStart(2, '0')}`] = true;
     }
     expect(getPlaystyleProgressSummary(storyDone, 'ps5', 'story')).toMatchObject({
-      done: 35,
-      total: 35,
+      done: 36,
+      total: 36,
       percent: 100,
     });
     expect(getPlaystyleProgressSummary(storyDone, 'ps5', 'platinum').percent).toBeLessThan(100);
@@ -335,6 +346,11 @@ describe('Phase 5 Playstyle Progress, Pre-Cutoff Gates, Shops & Recovery Status'
     }
   });
 
+  it('includes the mandatory ranch visit in the story route before the swamp crossing', () => {
+    const ranch = STORY_MODE_STEP_IDS.indexOf('step-03');
+    expect(STORY_MODE_STEP_IDS.slice(ranch - 1, ranch + 2)).toEqual(['step-02', 'step-03', 'step-04']);
+  });
+
   it('allows reporting for the parade after recruiting and photographing the squads, without waiting for parade rewards', () => {
     const beforeParade = STORY_WALKTHROUGH.find((step) => step.id === 'step-07')!.preCutoffGate!;
     const beforeBoarding = STORY_WALKTHROUGH.find((step) => step.id === 'step-08')!.preCutoffGate!;
@@ -364,5 +380,42 @@ describe('Phase 5 Playstyle Progress, Pre-Cutoff Gates, Shops & Recovery Status'
     expect([...(date.linkedTroveIds ?? []), ...(date.linkedAchievementIds ?? [])]).toEqual(
       expect.arrayContaining(['trove-37', 'trove-38', 'trove-39', 'trove-40', 'trove-41', 'trove-42', 'trove-43', 'ach-47']),
     );
+  });
+
+  it('filters hidden hard-mode scopes and Hard-Only manuscripts before story clear while keeping vendor fallbacks', () => {
+    expect(isStoryCleared({})).toBe(false);
+    expect(isStoryCleared({ 'step-29': true })).toBe(true);
+    expect(isStoryCleared({ 'ach-15': true })).toBe(true);
+    expect(shouldShowPostgameDetails(1, false)).toBe(false);
+    expect(shouldShowPostgameDetails(30, false)).toBe(true);
+    expect(shouldShowPostgameDetails(1, true)).toBe(true);
+
+    expect(getVisibleScopesForChapter(1, false)).toEqual(['main-story']);
+    expect(getVisibleScopesForChapter(2, false)).not.toContain('hard-mode');
+    expect(getVisibleScopesForChapter(2, false)).not.toContain('vr-superboss');
+    expect(getVisibleScopesForChapter(13, false)).toContain('vr-superboss');
+    expect(getVisibleScopesForChapter(13, false)).not.toContain('hard-mode');
+    expect(getVisibleScopesForChapter(2, true)).toEqual(ALL_SCOPES);
+
+    // Unchecking main-story on Chapter 2 must NOT keep hard-mode-tagged step-04 matching via hidden 'hard-mode'.
+    const withoutMainStory = ALL_SCOPES.filter((scope) => scope !== 'main-story');
+    const effectiveCh2 = getEffectiveActiveScopes(2, false, withoutMainStory);
+    expect(effectiveCh2).not.toContain('hard-mode');
+    const step04 = STORY_WALKTHROUGH.find((step) => step.id === 'step-04')!;
+    expect(matchesScope(step04.scopes, effectiveCh2)).toBe(false);
+
+    // Toggling a visible chip when only hidden postgame scopes were previously active turns that chip off immediately.
+    const visibleCh2 = getVisibleScopesForChapter(2, false);
+    const toggledFromHidden = toggleVisibleScope(['hard-mode'], visibleCh2, 'main-story');
+    expect(toggledFromHidden).toContain('hard-mode');
+    expect(getEffectiveActiveScopes(2, false, toggledFromHidden)).toEqual(['world-intel', 'odd-jobs', 'minigames-trove']);
+
+    // Hard-Only manuscripts are excluded from first-run steps (e.g. step-04 only has ms-039 which is Hard Only).
+    const hardOnlyIds = new Set(WEAPON_MANUSCRIPTS.filter((m) => m.difficulty === 'Hard Only').map((m) => m.id));
+    expect((step04.linkedManuscriptIds ?? []).filter((id) => !hardOnlyIds.has(id))).toEqual([]);
+
+    // First-run weapon fallback notes preserve regional vendor town availability.
+    const barretRifle = WEAPONS.find((w) => w.id === 'wpn-09')!;
+    expect(barretRifle.vendorFallbackNote).toContain('Under Junon');
   });
 });

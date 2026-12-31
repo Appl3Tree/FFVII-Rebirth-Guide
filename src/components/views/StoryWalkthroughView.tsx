@@ -51,6 +51,14 @@ import { useWakeLock } from '../../hooks/useWakeLock';
 import { evaluatePreCutoffGate } from '../../lib/companionStorage';
 import { safeTitle } from '../../lib/spoiler';
 import { ALL_SCOPES, parseRouteBookmark } from '../../lib/storage';
+import {
+  POSTGAME_START_ORDER,
+  getEffectiveActiveScopes,
+  getVisibleScopesForChapter,
+  isStoryCleared,
+  shouldShowPostgameDetails,
+  toggleVisibleScope,
+} from '../../lib/walkthroughVisibility';
 import type { PlaystyleMode, WalkthroughStep } from '../../types/guide';
 import { AtlasCheckbox } from '../ui/AtlasCheckbox';
 import { BusterCrossedBladesIcon } from '../ui/GameIcons';
@@ -143,6 +151,7 @@ function DossierFact({ label, children }: { label: string; children: ReactNode }
 type DossierProgress = {
   checked: Record<string, true>;
   spoilerSafe: boolean;
+  showPostgame: boolean;
   toggleChecked: (id: string) => void;
 };
 
@@ -171,19 +180,21 @@ function defineDossier<T extends { id: string }>({
   name: (entry: T) => string;
   safeName?: (entry: T) => string | undefined;
   extraCheck?: { getId: (entryId: string) => string; label: string };
-  renderDetails: (entry: T, spoilerSafe: boolean) => ReactNode;
+  renderDetails: (entry: T, spoilerSafe: boolean, showPostgame: boolean) => ReactNode;
 }): DossierDefinition {
   const EntryRow = memo(function EntryRow({
     entry,
     checked,
     extraChecked,
     spoilerSafe,
+    showPostgame,
     toggleChecked,
   }: {
     entry: T;
     checked: boolean;
     extraChecked: boolean;
     spoilerSafe: boolean;
+    showPostgame: boolean;
     toggleChecked: (id: string) => void;
   }) {
     const handleToggle = useCallback(() => toggleChecked(entry.id), [entry.id, toggleChecked]);
@@ -197,7 +208,7 @@ function defineDossier<T extends { id: string }>({
           <h3 className="font-atlas text-sm font-bold">
             <SpoilerRevealTitle safeText={safeText} realText={realText} spoilerSafe={spoilerSafe} />
           </h3>
-          {renderDetails(entry, spoilerSafe)}
+          {renderDetails(entry, spoilerSafe, showPostgame)}
           {extraCheck && (
             <label className="flex w-fit cursor-pointer items-center gap-1 text-xs font-semibold">
               <AtlasCheckbox
@@ -216,7 +227,7 @@ function defineDossier<T extends { id: string }>({
   return {
     label,
     badgeClass,
-    renderEntries: (ids, { checked, spoilerSafe, toggleChecked }) => (
+    renderEntries: (ids, { checked, spoilerSafe, showPostgame, toggleChecked }) => (
       <ul role="list" className="space-y-2">
         {ids.map((id) => {
           const entry = entries.get(id);
@@ -228,6 +239,7 @@ function defineDossier<T extends { id: string }>({
               checked={Boolean(checked[id])}
               extraChecked={Boolean(extraCheck && checked[extraCheck.getId(id)])}
               spoilerSafe={spoilerSafe}
+              showPostgame={showPostgame}
               toggleChecked={toggleChecked}
             />
           );
@@ -251,6 +263,8 @@ function defineSimDossier(label: string) {
 }
 
 const ARENA_BOUTS_BY_ID = indexById(ARENA_BOUTS);
+const MANUSCRIPTS_BY_ID = indexById(WEAPON_MANUSCRIPTS);
+
 function defineArenaDossier(label: string) {
   return defineDossier({
     label,
@@ -271,7 +285,9 @@ const DOSSIERS = {
     entries: indexById(ENEMY_INTEL_BESTIARY),
     name: (entry) => entry.name,
     safeName: (entry) => entry.spoilerSafeName,
-    renderDetails: (entry, spoilerSafe) => <EnemyIntelDossierBody entry={entry} spoilerSafe={spoilerSafe} />,
+    renderDetails: (entry, spoilerSafe, showPostgame) => (
+      <EnemyIntelDossierBody entry={entry} spoilerSafe={spoilerSafe} showReplayNotes={showPostgame} />
+    ),
   }),
   linkedJobIds: defineDossier({
     label: 'Odd Jobs',
@@ -280,7 +296,9 @@ const DOSSIERS = {
     extraCheck: { getId: getPerfectJobId, label: 'Gold Star earned' },
     entries: indexById(ODD_JOBS),
     name: (job) => job.name,
-    renderDetails: (job, spoilerSafe) => <OddJobDossierBody job={job} spoilerSafe={spoilerSafe} />,
+    renderDetails: (job, spoilerSafe, showPostgame) => (
+      <OddJobDossierBody job={job} spoilerSafe={spoilerSafe} showPostgameRewards={showPostgame} />
+    ),
   }),
   linkedRegionalIntelIds: defineDossier({
     label: 'Regional World Intel',
@@ -297,7 +315,9 @@ const DOSSIERS = {
     entries: indexById(PROTORELICS),
     name: (proto) => proto.name,
     safeName: (proto) => proto.spoilerSafeName,
-    renderDetails: (proto, spoilerSafe) => <ProtorelicDossierBody proto={proto} spoilerSafe={spoilerSafe} />,
+    renderDetails: (proto, spoilerSafe, showPostgame) => (
+      <ProtorelicDossierBody proto={proto} spoilerSafe={spoilerSafe} showReplayNotes={showPostgame} />
+    ),
   }),
   linkedExcIds: defineDossier({
     label: 'Excavations & Transmuter Chips',
@@ -337,11 +357,13 @@ const DOSSIERS = {
     action: 'Mark Classified Intel defeated',
     entries: indexById(CLASSIFIED_INTEL),
     name: (intel) => intel.bossName,
-    renderDetails: (intel, spoilerSafe) => (
+    renderDetails: (intel, spoilerSafe, showPostgame) => (
       <dl className="grid gap-2 text-xs sm:grid-cols-2">
         <DossierFact label="Unlock">{intel.unlockRequirement}</DossierFact>
-        <DossierFact label="Normal Drop">{intel.normalDrop}</DossierFact>
-        <DossierFact label="Hard Mode Manuscript">{intel.hardModeManuscript}</DossierFact>
+        <DossierFact label={showPostgame ? 'Normal Drop' : 'Drop'}>{intel.normalDrop}</DossierFact>
+        {showPostgame && (
+          <DossierFact label="Hard Mode Manuscript">{intel.hardModeManuscript}</DossierFact>
+        )}
         <DossierFact label="Tactics"><SpoilerText text={intel.tactics} spoilerSafe={spoilerSafe} allowReveal /></DossierFact>
       </dl>
     ),
@@ -353,7 +375,9 @@ const DOSSIERS = {
     entries: indexById(CH12_DATE_COMPANIONS),
     name: (date) => date.companion,
     safeName: (date) => date.spoilerSafeName,
-    renderDetails: (date, spoilerSafe) => <DateCompanionDossierBody date={date} spoilerSafe={spoilerSafe} />,
+    renderDetails: (date, spoilerSafe, showPostgame) => (
+      <DateCompanionDossierBody date={date} spoilerSafe={spoilerSafe} showReplayNotes={showPostgame} />
+    ),
   }),
   linkedTroveIds: defineDossier({
     label: "Johnny's Treasure Trove",
@@ -386,7 +410,7 @@ const DOSSIERS = {
     label: 'Weapon Manuscripts',
     badgeClass: 'atlas-badge-violet',
     action: 'Mark Manuscript collected',
-    entries: indexById(WEAPON_MANUSCRIPTS),
+    entries: MANUSCRIPTS_BY_ID,
     name: (ms) => ms.title,
     renderDetails: (ms, spoilerSafe) => <ManuscriptDossierBody ms={ms} spoilerSafe={spoilerSafe} />,
   }),
@@ -400,8 +424,13 @@ const DOSSIERS = {
     action: 'Mark weapon acquired',
     entries: indexById(WEAPONS),
     name: (weapon) => weapon.name,
-    renderDetails: (weapon, spoilerSafe) => (
-      <WeaponDossierBody weapon={weapon} details={WEAPON_DETAILS[weapon.id]!} spoilerSafe={spoilerSafe} />
+    renderDetails: (weapon, spoilerSafe, showPostgame) => (
+      <WeaponDossierBody
+        weapon={weapon}
+        details={WEAPON_DETAILS[weapon.id]!}
+        spoilerSafe={spoilerSafe}
+        showReplayNotes={showPostgame}
+      />
     ),
   }),
   linkedAchievementIds: defineDossier({
@@ -422,6 +451,21 @@ const SHOPS_BY_ID = indexById(SHOPS);
 
 const STORY_MODE_STEP_SET = new Set(STORY_MODE_STEP_IDS);
 
+const FIRST_RUN_MANUSCRIPTS_BY_STEP = new Map<string, readonly string[]>();
+for (const { id, linkedManuscriptIds } of STORY_WALKTHROUGH) {
+  if (linkedManuscriptIds) {
+    FIRST_RUN_MANUSCRIPTS_BY_STEP.set(id, linkedManuscriptIds.filter((msId) => (
+      MANUSCRIPTS_BY_ID.get(msId)?.difficulty !== 'Hard Only'
+    )));
+  }
+}
+
+function getVisibleLinkedIds(step: WalkthroughStep, field: LinkedIdList, showPostgame: boolean): readonly string[] | undefined {
+  return field === 'linkedManuscriptIds' && !showPostgame
+    ? FIRST_RUN_MANUSCRIPTS_BY_STEP.get(step.id)
+    : step[field];
+}
+
 function isStepInPlaystyle(step: WalkthroughStep, playstyle: PlaystyleMode): boolean {
   if (playstyle !== 'story') return true;
   return STORY_MODE_STEP_SET.has(step.id);
@@ -432,11 +476,15 @@ const ReferencePickupsList = memo(function ReferencePickupsList({
   armorIds,
   accessoryIds,
   spoilerSafe,
+  flashback,
+  showPostgame,
 }: {
   materiaIds?: readonly string[];
   armorIds?: readonly string[];
   accessoryIds?: readonly string[];
   spoilerSafe: boolean;
+  flashback: boolean;
+  showPostgame: boolean;
 }) {
   return (
     <ul className="space-y-2 text-xs">
@@ -447,10 +495,15 @@ const ReferencePickupsList = memo(function ReferencePickupsList({
           <li key={id} className="atlas-card space-y-1 p-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-atlas text-sm font-bold"><SpoilerText text={entry.name} spoilerSafe={spoilerSafe} /></span>
-              <span className="atlas-badge-emerald rounded px-2 py-0.5 font-mono">{entry.color} · {entry.copyLimit}</span>
+              <span className="atlas-badge-emerald rounded px-2 py-0.5 font-mono">{entry.color} · {flashback ? 'Flashback only' : entry.copyLimit}</span>
             </div>
             <p className="text-[var(--text-secondary)]"><strong className="text-[var(--text-primary)]">Effect: </strong><SpoilerText text={entry.effect} spoilerSafe={spoilerSafe} allowReveal /></p>
-            <p className="text-[var(--text-secondary)]"><strong className="text-[var(--text-primary)]">Sources: </strong><SpoilerText text={entry.acquisition} spoilerSafe={spoilerSafe} allowReveal /></p>
+            {!flashback && (
+              <p className="text-[var(--text-secondary)]"><strong className="text-[var(--text-primary)]">Sources: </strong><SpoilerText text={entry.acquisition} spoilerSafe={spoilerSafe} allowReveal /></p>
+            )}
+            {showPostgame && entry.replayNotes && (
+              <p className="text-[var(--text-secondary)]"><SpoilerText text={entry.replayNotes} spoilerSafe={spoilerSafe} allowReveal /></p>
+            )}
           </li>
         );
       })}
@@ -479,6 +532,9 @@ const ReferencePickupsList = memo(function ReferencePickupsList({
             </div>
             <p className="text-[var(--text-secondary)]"><strong className="text-[var(--text-primary)]">Effect: </strong><SpoilerText text={entry.effect} spoilerSafe={spoilerSafe} allowReveal /></p>
             <p className="text-[var(--text-secondary)]"><strong className="text-[var(--text-primary)]">Location: </strong><SpoilerText text={entry.acquisition} spoilerSafe={spoilerSafe} allowReveal /></p>
+            {showPostgame && entry.replayNotes && (
+              <p className="text-[var(--text-secondary)]"><SpoilerText text={entry.replayNotes} spoilerSafe={spoilerSafe} allowReveal /></p>
+            )}
           </li>
         );
       })}
@@ -492,8 +548,7 @@ for (const site of EXPLORATION_SITES) {
   else SITES_BY_STEP.set(site.stepId, [site]);
 }
 
-const STEP_RELEVANT_IDS = new Map<WalkthroughStep, readonly string[]>();
-for (const step of STORY_WALKTHROUGH) {
+function buildStepRelevantIds(step: WalkthroughStep, showPostgame: boolean): readonly string[] {
   const ids: string[] = [step.id];
   for (const site of SITES_BY_STEP.get(step.id) ?? []) ids.push(site.id);
   for (const jobId of step.linkedJobIds ?? []) ids.push(getPerfectJobId(jobId));
@@ -501,10 +556,19 @@ for (const step of STORY_WALKTHROUGH) {
   for (const gateId of step.preCutoffGate?.trackedCheckIds ?? []) ids.push(gateId);
   for (const bossCard of step.bossQuickCards ?? []) ids.push(bossCard.bestiaryId);
   for (const field of DOSSIER_KEYS) {
-    const linked = step[field];
-    if (linked?.length) ids.push(...linked);
+    const linked = getVisibleLinkedIds(step, field, showPostgame);
+    if (linked) ids.push(...linked);
   }
-  STEP_RELEVANT_IDS.set(step, Array.from(new Set(ids)));
+  return Array.from(new Set(ids));
+}
+
+const STEP_RELEVANT_IDS = new Map<WalkthroughStep, { firstRun: readonly string[]; postgame: readonly string[] }>();
+for (const step of STORY_WALKTHROUGH) {
+  const postgame = buildStepRelevantIds(step, true);
+  const firstRun = step.order >= POSTGAME_START_ORDER || !step.linkedManuscriptIds
+    ? postgame
+    : buildStepRelevantIds(step, false);
+  STEP_RELEVANT_IDS.set(step, { firstRun, postgame });
 }
 
 const AffinityQuickReference = memo(function AffinityQuickReference({
@@ -532,18 +596,20 @@ const AffinityQuickReference = memo(function AffinityQuickReference({
           </DossierFact>
         ))}
       </dl>
-      <div className="atlas-callout-violet space-y-2 p-3">
-        <p><SpoilerText text={overview} spoilerSafe={spoilerSafe} /></p>
-        <dl className="grid gap-x-4 gap-y-2 sm:grid-cols-2">
-          <DossierFact label="Chapter 8 Date">
-            <SpoilerText text={chapter8Date.trigger} spoilerSafe={spoilerSafe} />{' '}
-            <SpoilerText text={chapter8Date.eligiblePartners} spoilerSafe={spoilerSafe} />
+      <dl className="atlas-inset grid gap-x-4 gap-y-2 p-3 text-xs sm:grid-cols-2">
+        {beachwear && (
+          <DossierFact label="Chapter 8 Gold Saucer Date">
+            <SpoilerText text={`${chapter8Date.trigger} ${chapter8Date.eligiblePartners} ${chapter8Date.soloFallback}`} spoilerSafe={spoilerSafe} />
           </DossierFact>
-          <DossierFact label="Chapter 12 Date">
-            <SpoilerText text={chapter12Date.lockInPoint} spoilerSafe={spoilerSafe} />
-          </DossierFact>
-        </dl>
-      </div>
+        )}
+        <DossierFact label="Chapter 12 Date Lock-In">
+          <SpoilerText
+            text={`${chapter12Date.lockInPoint} ${chapter12Date.eligiblePartners} ${chapter12Date.intimateThreshold} ${chapter12Date.lowAffinityFallback}`}
+            spoilerSafe={spoilerSafe}
+          />
+        </DossierFact>
+      </dl>
+      <p className="atlas-callout-violet p-3"><SpoilerText text={overview} spoilerSafe={spoilerSafe} /></p>
     </div>
   );
 });
@@ -554,6 +620,7 @@ interface StepCardProps {
   gatePickups: Record<string, true>;
   bookmarked: boolean;
   spoilerSafe: boolean;
+  storyCleared: boolean;
   hardDrawerOpenNonce: number;
   toggleChecked: (id: string) => void;
   toggleGatePickup: (id: string) => void;
@@ -565,6 +632,7 @@ function areStepCardPropsEqual(prev: StepCardProps, next: StepCardProps): boolea
     prev.step !== next.step ||
     prev.bookmarked !== next.bookmarked ||
     prev.spoilerSafe !== next.spoilerSafe ||
+    prev.storyCleared !== next.storyCleared ||
     prev.hardDrawerOpenNonce !== next.hardDrawerOpenNonce ||
     prev.toggleChecked !== next.toggleChecked ||
     prev.toggleGatePickup !== next.toggleGatePickup ||
@@ -580,7 +648,8 @@ function areStepCardPropsEqual(prev: StepCardProps, next: StepCardProps): boolea
     }
   }
   if (prev.checked === next.checked) return true;
-  const relevantIds = STEP_RELEVANT_IDS.get(next.step)!;
+  const sets = STEP_RELEVANT_IDS.get(next.step)!;
+  const relevantIds = next.storyCleared ? sets.postgame : sets.firstRun;
   for (let i = 0; i < relevantIds.length; i += 1) {
     const id = relevantIds[i]!;
     if (Boolean(prev.checked[id]) !== Boolean(next.checked[id])) return false;
@@ -594,19 +663,24 @@ const StepCard = memo(function StepCard({
   gatePickups,
   bookmarked,
   spoilerSafe,
+  storyCleared,
   hardDrawerOpenNonce,
   toggleChecked,
   toggleGatePickup,
   onToggleBookmark,
 }: StepCardProps) {
+  const showPostgame = shouldShowPostgameDetails(step.order, storyCleared);
+  const visibleScopes = showPostgame
+    ? step.scopes
+    : step.scopes.filter((scope) => scope !== 'hard-mode');
   const handleStepToggle = useCallback(() => toggleChecked(step.id), [step.id, toggleChecked]);
   const handleBookmark = useCallback(
     () => onToggleBookmark(step.chapter, step.id, bookmarked),
     [step.chapter, step.id, bookmarked, onToggleBookmark],
   );
   const progress = useMemo<DossierProgress>(
-    () => ({ checked, spoilerSafe, toggleChecked }),
-    [checked, spoilerSafe, toggleChecked],
+    () => ({ checked, spoilerSafe, showPostgame, toggleChecked }),
+    [checked, spoilerSafe, showPostgame, toggleChecked],
   );
   const title = safeTitle(step.title, step.spoilerSafeTitle, spoilerSafe);
   const showAffinity = step.id === 'step-10' || step.id === 'step-19';
@@ -626,7 +700,7 @@ const StepCard = memo(function StepCard({
               <span className="atlas-badge-emerald rounded px-2 py-0.5 font-mono font-medium">Step {step.order}</span>
               <span className="atlas-region-mark px-2 py-0.5 font-mono text-[11px] font-medium">{step.region}</span>
               {step.recoveryStatus && <RecoveryStatusBadge status={step.recoveryStatus} />}
-              {step.scopes.map((scope) => (
+              {visibleScopes.map((scope) => (
                 <span key={scope} className="atlas-badge-muted rounded px-2 py-0.5">{SCOPE_LABELS.get(scope)}</span>
               ))}
             </div>
@@ -676,14 +750,6 @@ const StepCard = memo(function StepCard({
           resolveLabel={getProgressLabel}
         />
       )}
-      {step.bossQuickCards && step.bossQuickCards.length > 0 && (
-        <BossQuickCardDeck
-          cards={step.bossQuickCards}
-          checked={checked}
-          spoilerSafe={spoilerSafe}
-          toggleChecked={toggleChecked}
-        />
-      )}
       <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
         <SpoilerText text={step.summary} spoilerSafe={spoilerSafe} allowReveal />
       </p>
@@ -703,7 +769,15 @@ const StepCard = memo(function StepCard({
           headingLevel="h3"
         />
       )}
-      {step.hardModeTip && (
+      {step.bossQuickCards && step.bossQuickCards.length > 0 && (
+        <BossQuickCardDeck
+          cards={step.bossQuickCards}
+          checked={checked}
+          spoilerSafe={spoilerSafe}
+          toggleChecked={toggleChecked}
+        />
+      )}
+      {showPostgame && step.hardModeTip && (
         <div className="atlas-callout-gold flex items-start gap-2.5 p-3 text-sm">
           <Flame className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" aria-hidden="true" />
           <p><strong>Hard Mode Tip: </strong><SpoilerText text={step.hardModeTip} spoilerSafe={spoilerSafe} allowReveal /></p>
@@ -748,7 +822,7 @@ const StepCard = memo(function StepCard({
           />
         )}
         {DOSSIER_KEYS.map((field) => {
-          const ids = step[field];
+          const ids = getVisibleLinkedIds(step, field, showPostgame);
           if (!ids?.length) return null;
           const dossier = DOSSIERS[field];
           let done = 0;
@@ -795,6 +869,8 @@ const StepCard = memo(function StepCard({
                 armorIds={step.refArmorIds}
                 accessoryIds={step.refAccessoryIds}
                 spoilerSafe={spoilerSafe}
+                flashback={step.chapter === 1 && !showPostgame}
+                showPostgame={showPostgame}
               />
             )}
           />
@@ -881,17 +957,29 @@ export function StoryWalkthroughView({
     () => rawChapterSteps.filter((step) => step.id === forcedVisibleId || isStepInPlaystyle(step, playstyle)),
     [rawChapterSteps, forcedVisibleId, playstyle],
   );
+  const storyCleared = isStoryCleared(checked);
+  const visibleScopeOptions = useMemo(
+    () => getVisibleScopesForChapter(activeChapter, storyCleared),
+    [activeChapter, storyCleared],
+  );
   const parsedBookmark = parseRouteBookmark(routeBookmark);
   const bookmarkStep = parsedBookmark ? STEP_BY_ID.get(parsedBookmark.stepId) : undefined;
-  const checkedForFilter = hideCompleted || activeScopes.length < ALL_SCOPES.length ? checked : null;
+  const effectiveActiveScopes = useMemo(
+    () => getEffectiveActiveScopes(activeChapter, storyCleared, activeScopes),
+    [activeChapter, storyCleared, activeScopes],
+  );
+  const isScopeNarrowed = effectiveActiveScopes.length < visibleScopeOptions.length;
+  const checkedForFilter = hideCompleted || isScopeNarrowed ? checked : null;
   const visibleSteps = useMemo(() => {
     if (!checkedForFilter) return chapterSteps;
     return chapterSteps.filter((step) => {
       if (step.id === forcedVisibleId || step.preCutoffGate || step.warningBanner) return true;
-      if (!hideCompleted && matchesScope(step.scopes, activeScopes)) return true;
-      return STEP_RELEVANT_IDS.get(step)!.some((id) => !checkedForFilter[id]);
+      if (!hideCompleted && matchesScope(step.scopes, effectiveActiveScopes)) return true;
+      const sets = STEP_RELEVANT_IDS.get(step)!;
+      const relevantIds = storyCleared ? sets.postgame : sets.firstRun;
+      return relevantIds.some((id) => !checkedForFilter[id]);
     });
-  }, [chapterSteps, forcedVisibleId, checkedForFilter, hideCompleted, activeScopes]);
+  }, [chapterSteps, forcedVisibleId, checkedForFilter, hideCompleted, effectiveActiveScopes, storyCleared]);
   const completedByChapter = useMemo(() => STEPS_BY_CHAPTER.map((steps) => {
     let done = 0;
     let total = 0;
@@ -966,6 +1054,9 @@ export function StoryWalkthroughView({
     [setRouteBookmark],
   );
   const noteKey = activeChapter >= 13 ? 'hard-mode-notes' : 'walkthrough-notes';
+  const noteLabel = activeChapter >= 13
+    ? (storyCleared || activeChapter >= 14 ? 'Chapters 13–14 & Postgame Notes' : 'Chapter 13 Notes')
+    : 'Walkthrough Notes';
 
   function jumpTo(chapter: number, anchorId?: string) {
     cancelManualFocus.current?.();
@@ -998,9 +1089,11 @@ export function StoryWalkthroughView({
         <p className="inline-flex flex-wrap items-center gap-2 font-mono text-xs font-medium">
           <span className="rebirth-ribbon font-bold">
             <BusterCrossedBladesIcon className="h-3.5 w-3.5 shrink-0" />
-            <span>A1 · Folio 01</span>
+            <span>A1 · Walkthrough</span>
           </span>
-          <span className="atlas-panel-label">Chapters 1–14 &amp; Postgame Route</span>
+          <span className="atlas-panel-label">
+            {activeChapter >= 14 || storyCleared ? 'Chapters 1–14 & Postgame Route' : 'Chapters 1–14 Story Route'}
+          </span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-atlas text-2xl font-extrabold tracking-tight sm:text-3xl">
           <SpoilerRevealTitle
@@ -1094,7 +1187,7 @@ export function StoryWalkthroughView({
                 title={
                   wakeLock.supported
                     ? 'Keep your phone or tablet screen awake while following the walkthrough'
-                    : 'Screen Wake Lock is not supported in this browser'
+                    : 'This browser cannot keep the screen awake'
                 }
                 className={`atlas-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold disabled:opacity-60 ${
                   wakeLock.enabled ? 'atlas-btn-active' : 'atlas-btn-ghost'
@@ -1103,7 +1196,7 @@ export function StoryWalkthroughView({
                 <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>
                   {!wakeLock.supported
-                    ? 'Wake Lock Unavailable'
+                    ? 'Keep Screen Awake Unavailable'
                     : wakeLock.active
                       ? 'Screen Awake ON'
                       : wakeLock.enabled
@@ -1172,26 +1265,35 @@ export function StoryWalkthroughView({
           ) : (
             <div className="atlas-callout-emerald flex items-center gap-2 p-2.5 text-xs font-semibold text-[var(--accent-emerald-strong)]">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>All upcoming Pre-Cutoff Gates are clear — safe to advance!</span>
+              <span>No unfinished checklist items before the next cutoff.</span>
             </div>
           )}
 
           {!focusMode && (
             <>
-              <div className="border-t border-[var(--border-subtle)] pt-3">
-                <ScopeFilterBar
-                  activeScopes={activeScopes}
-                  onToggleScope={(scope) => {
-                    setForcedVisibleId(null);
-                    toggleScope(scope);
-                  }}
-                  onResetScopes={() => {
-                    setForcedVisibleId(null);
-                    updatePreferences({ activeScopes: [...ALL_SCOPES] });
-                  }}
-                  compact
-                />
-              </div>
+              {visibleScopeOptions.length > 1 && (
+                <div className="border-t border-[var(--border-subtle)] pt-3">
+                  <ScopeFilterBar
+                    activeScopes={effectiveActiveScopes}
+                    visibleScopes={visibleScopeOptions}
+                    onToggleScope={(scope) => {
+                      setForcedVisibleId(null);
+                      if (storyCleared || activeChapter >= 14) {
+                        toggleScope(scope);
+                      } else {
+                        updatePreferences({
+                          activeScopes: toggleVisibleScope(activeScopes, visibleScopeOptions, scope),
+                        });
+                      }
+                    }}
+                    onResetScopes={() => {
+                      setForcedVisibleId(null);
+                      updatePreferences({ activeScopes: [...ALL_SCOPES] });
+                    }}
+                    compact
+                  />
+                </div>
+              )}
               <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3">
                 <button
                   type="button"
@@ -1217,7 +1319,7 @@ export function StoryWalkthroughView({
                 </p>
               </div>
               <p className="text-xs text-[var(--text-secondary)]">
-                Cutoff gates, Points of No Return, and unfinished steps stay visible, even outside your selected scopes.
+                Cutoff gates, Points of No Return, and unfinished steps stay visible even when filtered.
               </p>
             </>
           )}
@@ -1269,6 +1371,7 @@ export function StoryWalkthroughView({
               gatePickups={gatePickups}
               bookmarked={bookmarkStep?.id === activeFocusedStep.id}
               spoilerSafe={spoilerSafe}
+              storyCleared={storyCleared}
               hardDrawerOpenNonce={activeFocusedStep.id === 'step-31' ? hardDrawerOpenNonce : 0}
               toggleChecked={toggleChecked}
               toggleGatePickup={toggleGatePickup}
@@ -1313,8 +1416,8 @@ export function StoryWalkthroughView({
             {visibleSteps.length === 0 && (
               <p className="atlas-callout-ocean p-4 text-sm">
                 {hideCompleted
-                  ? 'All steps and inline checklists in this chapter are complete.'
-                  : 'All steps in this chapter are complete, and none match the selected scopes.'}
+                  ? 'All steps and checklists in this chapter are complete.'
+                  : 'No completed steps match these filters.'}
               </p>
             )}
             {visibleSteps.map((step) => (
@@ -1325,6 +1428,7 @@ export function StoryWalkthroughView({
                 gatePickups={gatePickups}
                 bookmarked={bookmarkStep?.id === step.id}
                 spoilerSafe={spoilerSafe}
+                storyCleared={storyCleared}
                 hardDrawerOpenNonce={step.id === 'step-31' ? hardDrawerOpenNonce : 0}
                 toggleChecked={toggleChecked}
                 toggleGatePickup={toggleGatePickup}
@@ -1339,7 +1443,7 @@ export function StoryWalkthroughView({
         <ScratchpadBox
           key={noteKey}
           noteKey={noteKey}
-          label={activeChapter >= 13 ? 'Hard Mode Scratchpad' : 'Walkthrough Scratchpad'}
+          label={noteLabel}
         />
       </div>
     </div>

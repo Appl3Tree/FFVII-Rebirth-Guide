@@ -12,7 +12,7 @@ interface ScratchpadBoxProps {
 export function ScratchpadBox({
   noteKey,
   label,
-  placeholder = 'Expedition notes: track Ch. 12 date affinity, Protorelic Assess reminders, Hard Mode Chocobo Cushion stops, or Brutal & Legendary VR loadouts…',
+  placeholder = 'Write a reminder for yourself…',
 }: ScratchpadBoxProps) {
   const { state, setNote, authGeneration, getAuthGeneration } = useGuideProgress();
   const savedText = state.notes[noteKey] ?? '';

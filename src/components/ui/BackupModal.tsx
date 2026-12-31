@@ -121,7 +121,7 @@ export function BackupModal({ open, onClose, shouldRestoreFocus }: BackupModalPr
       } finally {
         document.body.removeChild(a);
       }
-      setStatusMessage('Backup file downloaded cleanly.');
+      setStatusMessage('Backup file downloaded.');
     } catch {
       setErrorMessage('Could not create the backup file right now.');
     } finally {
@@ -243,7 +243,7 @@ export function BackupModal({ open, onClose, shouldRestoreFocus }: BackupModalPr
       onClose={onClose}
       shouldRestoreFocus={shouldRestoreFocus}
       title="Backup & Restore Progress"
-      subtitle="Export a portable copy of your FFVII Rebirth Expedition Atlas progress or restore from an earlier backup."
+      subtitle="Save a copy of your guide progress or load one you saved earlier."
       maxWidthClass="max-w-xl"
     >
       <div className="space-y-4">
@@ -269,11 +269,11 @@ export function BackupModal({ open, onClose, shouldRestoreFocus }: BackupModalPr
 
         <section className="atlas-inset space-y-2.5 p-4">
           <h3 className="font-atlas text-sm font-bold tracking-tight text-[var(--text-primary)]">
-            Export Current Progress
+            Save Current Progress
           </h3>
           <p className="text-xs text-[var(--text-secondary)]">
             Saves all completed Chapters, World Intel, Odd Jobs, Johnny&rsquo;s Treasure Trove,
-            Manuscripts, VR bouts, Enemy Intel, Weapons, Trophies, notes, and preferences.
+            Manuscripts, Combat Simulator bouts, Enemy Intel, Weapons, Trophies, notes, and preferences.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             <button
@@ -283,7 +283,7 @@ export function BackupModal({ open, onClose, shouldRestoreFocus }: BackupModalPr
               className="atlas-btn-primary atlas-touch inline-flex items-center gap-2 px-4 py-2 text-xs disabled:opacity-50"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download Backup File</span>
+              <span>Save Backup File</span>
             </button>
             <button
               type="button"
@@ -299,7 +299,7 @@ export function BackupModal({ open, onClose, shouldRestoreFocus }: BackupModalPr
 
         <section className="atlas-inset space-y-3 p-4">
           <h3 className="font-atlas text-sm font-bold tracking-tight text-[var(--text-primary)]">
-            Restore From Backup
+            Load From Backup
           </h3>
           <div>
             <input
@@ -317,7 +317,7 @@ export function BackupModal({ open, onClose, shouldRestoreFocus }: BackupModalPr
               }`}
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
-              <span>Choose Backup File…</span>
+              <span>Load Backup File…</span>
             </label>
           </div>
 
@@ -367,7 +367,7 @@ export function BackupModal({ open, onClose, shouldRestoreFocus }: BackupModalPr
                 Reset All Progress
               </h3>
               <p className="text-xs text-[var(--text-secondary)]">
-                Clears every checked item and note in this guide. Export a backup first if unsure.
+                Clears every checkmark and note in this guide. Save a backup first if you might need them later.
               </p>
             </div>
             {!confirmReset ? (

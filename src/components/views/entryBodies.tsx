@@ -194,11 +194,13 @@ export const WeaponDossierBody = memo(function WeaponDossierBody({
   details,
   spoilerSafe,
   showCharacter = true,
+  showReplayNotes = true,
 }: {
   weapon: WeaponEntry;
   details: WeaponDetails;
   spoilerSafe?: boolean;
   showCharacter?: boolean;
+  showReplayNotes?: boolean;
 }) {
   const atbLabel = details.atb === 'all' ? 'All ATB' : details.atb ? `${details.atb} ATB` : undefined;
   return (
@@ -211,9 +213,11 @@ export const WeaponDossierBody = memo(function WeaponDossierBody({
           {weapon.ability}{atbLabel ? ` (${atbLabel})` : ''}
         </span>
         <span className="atlas-badge-ocean rounded-md px-2 py-0.5 font-mono">{weapon.chapter}</span>
-        <span className="atlas-badge-emerald rounded-md px-2 py-0.5 font-mono font-bold">
-          Lv. 9 base: {details.attack} ATK / {details.magicAttack} MATK · 6 slots (3 linked) · before weapon skills
-        </span>
+        {showReplayNotes && (
+          <span className="atlas-badge-emerald rounded-md px-2 py-0.5 font-mono font-bold">
+            Lv. 9 base: {details.attack} ATK / {details.magicAttack} MATK · 6 slots (3 linked) · before weapon skills
+          </span>
+        )}
       </div>
       <dl className="atlas-inset grid gap-x-4 gap-y-2 p-2.5 sm:grid-cols-2">
         <DossierDetail label="What it does" text={details.abilityEffect} spoilerSafe={spoilerSafe} />
@@ -223,6 +227,11 @@ export const WeaponDossierBody = memo(function WeaponDossierBody({
         <DossierDetail label="Where to Find It" text={weapon.acquisition} spoilerSafe={spoilerSafe} />
         <DossierDetail label="If You Miss It" text={weapon.vendorFallbackNote} spoilerSafe={spoilerSafe} />
       </dl>
+      {showReplayNotes && !weapon.vendorFallbackNote.startsWith('Starting equipment') && (
+        <p className="text-[11px] text-[var(--text-muted)]">
+          Also recoverable for free via Chapter Select after finishing the story.
+        </p>
+      )}
     </div>
   );
 });
@@ -230,9 +239,11 @@ export const WeaponDossierBody = memo(function WeaponDossierBody({
 export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
   entry,
   spoilerSafe,
+  showReplayNotes = true,
 }: {
   entry: EnemyIntelEntry;
   spoilerSafe?: boolean;
+  showReplayNotes?: boolean;
 }) {
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
@@ -280,10 +291,13 @@ export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
       <div className="atlas-callout-emerald p-2.5 text-[var(--text-primary)]">
         <p className="leading-relaxed">
           <AssessReticleIcon className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-emerald-strong)]" />
-          <span className="font-bold text-[var(--accent-emerald-strong)]">Tactical Notes: </span>
+          <span className="font-bold text-[var(--accent-emerald-strong)]">Battle Tips: </span>
           <SpoilerText text={entry.tacticalNotes} spoilerSafe={spoilerSafe} allowReveal />
         </p>
       </div>
+      {showReplayNotes && entry.replayNotes && (
+        <p><SpoilerText text={entry.replayNotes} spoilerSafe={spoilerSafe} allowReveal /></p>
+      )}
     </div>
   );
 });
@@ -291,9 +305,11 @@ export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
 export const OddJobDossierBody = memo(function OddJobDossierBody({
   job,
   spoilerSafe,
+  showPostgameRewards = true,
 }: {
   job: OddJobEntry;
   spoilerSafe?: boolean;
+  showPostgameRewards?: boolean;
 }) {
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
@@ -314,13 +330,13 @@ export const OddJobDossierBody = memo(function OddJobDossierBody({
           <dd>{job.client}</dd>
         </div>
         <div>
-          <dt className="font-semibold text-[var(--text-primary)]">Normal Reward</dt>
+          <dt className="font-semibold text-[var(--text-primary)]">{showPostgameRewards ? 'Normal Reward' : 'Reward'}</dt>
           <dd className="font-semibold text-[var(--accent-emerald-strong)]">
             <SpoilerText text={job.normalReward} spoilerSafe={spoilerSafe} />
           </dd>
         </div>
       </dl>
-      {job.hardModeManuscript && (
+      {showPostgameRewards && job.hardModeManuscript && (
         <p className="font-semibold text-[var(--accent-gold-strong)]">
           Hard Mode Manuscript:{' '}
           <SpoilerText text={job.hardModeManuscript} spoilerSafe={spoilerSafe} />
@@ -341,9 +357,11 @@ export const OddJobDossierBody = memo(function OddJobDossierBody({
 export const ProtorelicDossierBody = memo(function ProtorelicDossierBody({
   proto,
   spoilerSafe,
+  showReplayNotes = true,
 }: {
   proto: ProtorelicEntry;
   spoilerSafe?: boolean;
+  showReplayNotes?: boolean;
 }) {
   return (
     <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
@@ -364,6 +382,9 @@ export const ProtorelicDossierBody = memo(function ProtorelicDossierBody({
         <p className="text-[11px] text-[var(--text-muted)]">
           <SpoilerText text={proto.notes} spoilerSafe={spoilerSafe} />
         </p>
+      )}
+      {showReplayNotes && proto.replayNotes && (
+        <p><SpoilerText text={proto.replayNotes} spoilerSafe={spoilerSafe} /></p>
       )}
     </div>
   );
@@ -600,9 +621,11 @@ export const RegionalIntelDossierBody = memo(function RegionalIntelDossierBody({
 export const DateCompanionDossierBody = memo(function DateCompanionDossierBody({
   date,
   spoilerSafe,
+  showReplayNotes = true,
 }: {
   date: DateCompanionEntry;
   spoilerSafe?: boolean;
+  showReplayNotes?: boolean;
 }) {
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
@@ -613,6 +636,9 @@ export const DateCompanionDossierBody = memo(function DateCompanionDossierBody({
         <DossierDetail label="Date requirements" text={date.requirements} spoilerSafe={spoilerSafe} />
         <DossierDetail label="Loveless role" text={date.lovelessRole} spoilerSafe={spoilerSafe} />
       </dl>
+      {showReplayNotes && date.replayNotes && (
+        <p><SpoilerText text={date.replayNotes} spoilerSafe={spoilerSafe} /></p>
+      )}
     </div>
   );
 });
@@ -712,14 +738,16 @@ export const BossQuickCardDeck = memo(function BossQuickCardDeck({
                   <SpoilerText text={card.weakness} spoilerSafe={spoilerSafe} allowReveal />
                 </dd>
               </div>
-              <div className="atlas-card p-2">
-                <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-ocean-strong)]">
-                  Immune / Resist
-                </dt>
-                <dd className="mt-0.5 text-[var(--text-secondary)]">
-                  <SpoilerText text={card.immuneResist} spoilerSafe={spoilerSafe} allowReveal />
-                </dd>
-              </div>
+              {card.immuneResist !== '—' && (
+                <div className="atlas-card p-2">
+                  <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-ocean-strong)]">
+                    Immune / Resist
+                  </dt>
+                  <dd className="mt-0.5 text-[var(--text-secondary)]">
+                    <SpoilerText text={card.immuneResist} spoilerSafe={spoilerSafe} allowReveal />
+                  </dd>
+                </div>
+              )}
               <div className="atlas-card p-2">
                 <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                   Must-Steal / Key Assess
@@ -836,7 +864,7 @@ export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
       </div>
 
       <p className="text-[var(--text-secondary)]">
-        <strong className="text-[var(--text-primary)]">Trigger: </strong>
+        <strong className="text-[var(--text-primary)]">When you move on: </strong>
         <SpoilerText text={gate.cutoffTrigger} spoilerSafe={spoilerSafe} allowReveal />
         {' · '}
         <SpoilerText text={gate.recoverySummary} spoilerSafe={spoilerSafe} />
@@ -844,14 +872,14 @@ export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
 
       {safeToAdvance ? (
         <p className="font-semibold text-[var(--accent-emerald-strong)]">
-          All {totalCount} tracked milestones and one-time route pickups for this departure gate are checked off — safe to advance!
+          All {totalCount} items are checked off. You’re ready to move on.
         </p>
       ) : (
         <div className="space-y-2.5">
           {remainingTrackedIds.length > 0 && (
             <div className="space-y-1.5">
               <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                Unchecked Milestones, Weapons, Trove &amp; Assess ({remainingTrackedIds.length})
+                Still to do ({remainingTrackedIds.length})
               </p>
               <ul role="list" className="grid gap-1.5 sm:grid-cols-2">
                 {remainingTrackedIds.map((id) => {
@@ -876,7 +904,7 @@ export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
           {remainingPickups.length > 0 && (
             <div className="space-y-1.5">
               <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                Unchecked One-Time Gear, Relics, Chests &amp; Route Checks ({remainingPickups.length})
+                Other things to check before you leave ({remainingPickups.length})
               </p>
               <ul role="list" className="space-y-1.5">
                 {remainingPickups.map((pickup) => {
@@ -893,11 +921,6 @@ export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
                           <span className={`${meta.badgeClass} rounded px-1.5 py-0.5 font-mono text-[10px] font-bold`}>
                             {meta.label}
                           </span>
-                          {pickup.catalogId && (
-                            <span className="atlas-badge-muted rounded px-1.5 py-0.5 font-mono text-[10px]">
-                              {pickup.catalogId}
-                            </span>
-                          )}
                           <RecoveryStatusBadge status={pickup.recoveryStatus} />
                         </div>
                         <p className="font-medium text-[var(--text-primary)]">
@@ -1004,7 +1027,7 @@ export const InlineShopUnlocksList = memo(function InlineShopUnlocksList({
               <details className="atlas-inset group/stock">
                 <summary className="atlas-touch flex cursor-pointer list-none items-center justify-between gap-2 px-2.5 py-1.5 font-mono text-[11px] font-bold text-[var(--text-secondary)] [&::-webkit-details-marker]:hidden">
                   <span>
-                    Full Verified Stock Table · {shop.name} ({shop.stock.length} rows)
+                    Full Stock List · {shop.name} ({shop.stock.length} items)
                   </span>
                   <ChevronDown
                     className="h-3.5 w-3.5 shrink-0 transition-transform group-open/stock:rotate-180"

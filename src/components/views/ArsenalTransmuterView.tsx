@@ -202,8 +202,8 @@ function buildSearchIndex(spoilerSafe: boolean): SearchIndex {
   return {
     weapons: index('weapons', WEAPONS, (w) => w.character, (w) => `${w.ability} ${w.chapter} ${w.acquisition} ${w.vendorFallbackNote}`),
     armor: index('armor', ARMOR, (a) => a.tier, (a) => `${a.statsSummary} ${a.acquisition}`),
-    accessories: index('accessories', ACCESSORIES, (a) => a.category, (a) => `${a.effect} ${a.acquisition}`, ENEMIES_BY_ITEM_ID),
-    materia: index('materia', MATERIA, (m) => m.color, (m) => `${m.copyLimit} ${m.effect} ${m.acquisition} ${m.notes ?? ''}`),
+    accessories: index('accessories', ACCESSORIES, (a) => a.category, (a) => `${a.effect} ${a.acquisition} ${a.replayNotes ?? ''}`, ENEMIES_BY_ITEM_ID),
+    materia: index('materia', MATERIA, (m) => m.color, (m) => `${m.copyLimit} ${m.effect} ${m.acquisition} ${m.notes ?? ''} ${m.replayNotes ?? ''}`),
     transmuter: index(
       'transmuter', TRANSMUTER_RECIPES, (r) => r.category,
       (r) => `Lv. ${r.craftLevel} Level ${r.craftLevel} ${r.materials} ${r.chipSource}`,
@@ -340,6 +340,9 @@ const ArsenalCard = memo(function ArsenalCard({ row, spoilerSafe, mastered, togg
           {tab === 'materia' && <CatalogField label="Copy limit" text={entry.copyLimit} spoilerSafe={spoilerSafe} />}
           <CatalogField label="How to get it" text={entry.acquisition} spoilerSafe={spoilerSafe} allowReveal />
           {tab === 'materia' && entry.notes && <CatalogField label="Note" text={entry.notes} spoilerSafe={spoilerSafe} allowReveal />}
+          {(tab === 'materia' || tab === 'accessories') && entry.replayNotes && (
+            <CatalogField label="Endgame / Replay Note" text={entry.replayNotes} spoilerSafe={spoilerSafe} allowReveal />
+          )}
           {enemies && <EnemySources enemies={enemies} spoilerSafe={spoilerSafe} onNavigateToTarget={onNavigateToTarget} />}
           {shops && (
             <div className="space-y-2 border-t border-[var(--border-subtle)] pt-2">

@@ -298,7 +298,7 @@ export const FF7RB_ACHIEVEMENTS: AchievementEntry[] = [
     hidden: false,
     description: 'Use a synergy skill.',
     tag: 'Combat',
-    guideTip: 'Hold Guard (R1) and press a Synergy Skill button after unlocking a green Synergy Skill node in any character\'s Folio.',
+    guideTip: 'Hold Guard (R1) and press the button shown for a Synergy Skill. Try this when the Zu fight teaches it in Chapter 1.',
     targetView: 'arsenal',
   },
   {
@@ -380,7 +380,7 @@ export const FF7RB_ACHIEVEMENTS: AchievementEntry[] = [
     hidden: false,
     description: 'Repair three chocobo stops.',
     tag: 'Exploration',
-    guideTip: 'Follow Chocobo chicks to fallen signs and raise 3 Chocobo Stops (48 exist across the 6 regions; Cushions restore full HP+MP in Hard Mode).',
+    guideTip: 'Follow Chocobo chicks to fallen signs and stand the signs back up. Repair 3 Chocobo Stops out of the 48 across six regions.',
     targetView: 'world',
   },
   {
@@ -558,7 +558,7 @@ export const FF7RB_ACHIEVEMENTS: AchievementEntry[] = [
     hidden: true,
     description: 'Recruit all Midgar 7th Infantry units for the parade in Junon.',
     tag: 'Minigames & Trove',
-    guideTip: 'Locate all 10 trooper squads scattered across Upper Junon in Chapter 4 before reporting to the Commander (replayable via Chapter Select).',
+    guideTip: 'Find all 10 squads in Upper Junon before talking to the parade commander at the end of the street. If you miss a squad, reload an earlier save or replay Chapter 4 after finishing the story.',
     targetView: 'walkthrough',
     targetChapter: 4,
   },
@@ -570,7 +570,7 @@ export const FF7RB_ACHIEVEMENTS: AchievementEntry[] = [
     hidden: true,
     description: 'Win the prize for outstanding performance in the Junon parade.',
     tag: 'Minigames & Trove',
-    guideTip: 'Score 100,000+ upvotes during the Chapter 4 Junon Parade using three 3-star formations (2 Riot + 2 Grenadier + 1 Flametrooper).',
+    guideTip: 'Aim for at least 101,000 Likes in the Chapter 4 Junon Parade. Use two Grenadiers, one Flametrooper, and two Riot Troopers for three 3-star routines.',
     targetView: 'trove',
     targetAnchorId: 'trove-07',
   },
@@ -796,7 +796,6 @@ export const PLATFORM_EDITION_MATRIX: PlatformEditionRow[] = [
     keyFeatures: [
       'Exclusive Versatility Mode combining 60 FPS smoothness with Graphics-Mode detail via PSSR upscaling and High CPU Frequency Mode.',
       'Includes 1.5x / 2.0x cutscene fast-forward (Patch 1.060/1.070) and the June 3, 2026 Patch 1.090.000 lighting + Streamlined Progression update.',
-      'Widely regarded as the cleanest plug-and-play console showcase for 100% and Hard Mode runs.',
     ],
     saveBonusNote: 'Full cross-save compatibility with base PS5; inherits all PS5 Remake, INTERmission, and Demo save bonuses.',
   },

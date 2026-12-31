@@ -91,6 +91,7 @@ export const CORE_ACHIEVEMENT_IDS: readonly string[] = ALL_ACHIEVEMENT_IDS.slice
 export const STORY_MODE_STEP_IDS: readonly string[] = [
   'step-01',
   'step-02',
+  'step-03',
   'step-04',
   'step-05',
   'step-06',
@@ -399,8 +400,8 @@ export function getPlaystyleProgressSummary(
       mode,
       label: 'Story / Casual · Zero Missables',
       scopeDescription: hasSystemAchievements
-        ? '20 main-story & cutoff steps + 14 chapter clear trophies — every cutoff & Point of No Return stays visible.'
-        : '20 main-story & cutoff steps — every cutoff & Point of No Return stays visible.',
+        ? `${STORY_MODE_STEP_IDS.length} story steps and ${STORY_ACHIEVEMENT_IDS.length} chapter trophies. Includes reminders for what to do before moving on.`
+        : `${STORY_MODE_STEP_IDS.length} story steps, with reminders for what to do before moving on.`,
       done,
       total,
       percent: calcProgressPercent(done, total),

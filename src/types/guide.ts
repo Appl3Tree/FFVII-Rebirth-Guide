@@ -243,6 +243,7 @@ export interface ProtorelicEntry {
   mechanic: string;
   reward: string;
   notes?: string;
+  replayNotes?: string;
 }
 
 export interface ExcavationEntry {
@@ -394,6 +395,7 @@ export interface EnemyIntelEntry {
   pressureAndStagger: string;
   dropsStealMorph: string;
   tacticalNotes: string;
+  replayNotes?: string;
 }
 
 export interface QueensBloodCardEntry {
@@ -435,6 +437,7 @@ export interface DateCompanionEntry {
   chapter: string;
   requirements: string;
   lovelessRole: string;
+  replayNotes?: string;
 }
 
 export interface EnemySkillEntry {
@@ -444,7 +447,6 @@ export interface EnemySkillEntry {
   simName: string;
   unlockGate: string;
   effect: string;
-  discrepancyNote?: string;
 }
 
 export interface WeaponDetails {
@@ -479,6 +481,7 @@ export interface AccessoryEntry {
   category: 'Genji / Endgame' | 'Crafted' | 'Minigame / Quest' | 'Shop / DLC';
   effect: string;
   acquisition: string;
+  replayNotes?: string;
   bestiarySources?: string[];
 }
 
@@ -497,6 +500,7 @@ export interface MateriaEntry {
   acquisition: string;
   effect: string;
   notes?: string;
+  replayNotes?: string;
 }
 
 export interface TransmuterRecipeEntry {

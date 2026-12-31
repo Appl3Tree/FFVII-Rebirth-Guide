@@ -82,11 +82,6 @@ const EnemySkillQuickReference = memo(function EnemySkillQuickReference({
               <strong>How to unlock: </strong>
               <SpoilerText text={skill.unlockGate} spoilerSafe={spoilerSafe} />
             </p>
-            {skill.discrepancyNote && (
-              <p className="atlas-callout-ocean p-2 text-xs">
-                <SpoilerText text={skill.discrepancyNote} spoilerSafe={spoilerSafe} />
-              </p>
-            )}
           </article>
         ))}
       </div>
@@ -153,7 +148,7 @@ export function EnemyIntelBestiaryView({
     const title = safeTitle(entry.name, entry.spoilerSafeName, spoilerSafe);
     const number = String(entry.intelNumber).padStart(3, '0');
     const details = redactSpoilers(
-      `${entry.encounterNotes} ${entry.damageAffinities} ${entry.statusImmunities} ${entry.pressureAndStagger} ${entry.dropsStealMorph} ${entry.tacticalNotes} ${entry.assessTrapWarning ?? ''}`,
+      `${entry.encounterNotes} ${entry.damageAffinities} ${entry.statusImmunities} ${entry.pressureAndStagger} ${entry.dropsStealMorph} ${entry.tacticalNotes} ${entry.assessTrapWarning ?? ''} ${entry.replayNotes ?? ''}`,
       spoilerSafe,
     );
     const tags = `${entry.isBoss ? 'boss ' : ''}${entry.vrOnly ? 'vr arena simulator ' : ''}${entry.assessTrapWarning ? 'assess trap' : ''}`;

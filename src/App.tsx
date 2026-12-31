@@ -624,8 +624,8 @@ export function App() {
               onClick={() => setTheme(isDark ? 'light' : 'dark')}
               aria-label={
                 isDark
-                  ? 'Switch to Grasslands Cartographic Parchment light theme'
-                  : 'Switch to Cosmo Starlit Planetology Atlas dark theme'
+                  ? 'Switch to light theme'
+                  : 'Switch to dark theme'
               }
               className="atlas-btn-ghost atlas-touch inline-flex h-11 w-11 items-center justify-center"
             >
@@ -889,13 +889,13 @@ export function App() {
                 onClick={() => setTheme(isDark ? 'light' : 'dark')}
                 aria-label={
                   isDark
-                    ? 'Switch to Grasslands Cartographic Parchment light theme'
-                    : 'Switch to Cosmo Starlit Planetology Atlas dark theme'
+                    ? 'Switch to light theme'
+                    : 'Switch to dark theme'
                 }
                 title={
                   isDark
-                    ? 'Grasslands Sunlit Parchment (Light)'
-                    : 'Cosmo Starlit Planetology Atlas (Dark)'
+                    ? 'Light theme'
+                    : 'Dark theme'
                 }
                 className="atlas-btn-ghost atlas-touch inline-flex flex-col items-center justify-center gap-0.5 px-1.5 py-1.5 text-[11px] font-bold"
               >
@@ -904,7 +904,7 @@ export function App() {
                 ) : (
                   <Moon className="h-4 w-4 text-[var(--accent-emerald-strong)]" aria-hidden="true" />
                 )}
-                <span>{isDark ? 'Grasslands' : 'Midnight'}</span>
+                <span>{isDark ? 'Light' : 'Dark'}</span>
               </button>
             </div>
           </div>
@@ -940,8 +940,12 @@ export function App() {
               <span>Trove {summary.troveDone}/{summary.troveTotal}</span>
               <span aria-hidden="true" className="text-[var(--border-subtle)]">·</span>
               <span>Jobs {summary.jobsDone}/{summary.jobsTotal}</span>
-              <span aria-hidden="true" className="text-[var(--border-subtle)]">·</span>
-              <span>Folios {summary.manuscriptsDone}/{summary.manuscriptsTotal}</span>
+              {(activeView !== 'walkthrough' || state.preferences.activeChapter >= 2) && (
+                <>
+                  <span aria-hidden="true" className="text-[var(--border-subtle)]">·</span>
+                  <span>Manuscripts {summary.manuscriptsDone}/{summary.manuscriptsTotal}</span>
+                </>
+              )}
             </p>
           </div>
 

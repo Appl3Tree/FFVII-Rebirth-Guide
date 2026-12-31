@@ -1268,7 +1268,7 @@ export function TroveAndSimView({
         <div id="trove-panel-manuscripts" role="tabpanel" aria-labelledby="trove-tab-manuscripts" className="space-y-4">
           <section className="atlas-card atlas-crest-rule space-y-3 p-4 sm:p-5">
             <h2 className="font-atlas text-lg font-bold">
-              Progression Caps · Lv. {PROGRESSION_CAPS.maxCharacterLevel} ·{' '}
+              Maximum Levels · Lv. {PROGRESSION_CAPS.maxCharacterLevel} ·{' '}
               {PROGRESSION_CAPS.maxSpPerCharacter} SP · Weapon Lv. {PROGRESSION_CAPS.maxWeaponLevel} ·
               Party Lv. {PROGRESSION_CAPS.maxPartyLevel} ({PROGRESSION_CAPS.maxPartyExp.toLocaleString()}{' '}
               EXP)
@@ -1633,7 +1633,7 @@ export function TroveAndSimView({
             <div>
               <h2 className="inline-flex items-center gap-2 font-atlas text-lg font-bold">
                 <PlayLogTrophyIcon className="h-5 w-5 text-[var(--accent-emerald-strong)]" />
-                <span>19-Row In-Game Play Log Master Matrix</span>
+                  <span>All 19 Play Log Goals</span>
               </h2>
               <p className="mt-1 text-xs text-[var(--text-secondary)]">
                 Unlocks after clearing Chapter 14 (Pause → System → Play Log). Compare exact 100%

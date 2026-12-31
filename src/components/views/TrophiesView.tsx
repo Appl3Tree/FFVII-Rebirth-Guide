@@ -53,7 +53,7 @@ function formatGuideTarget(ach: AchievementEntry): string {
     case 'bestiary':
       return 'Open Enemy Intel Bestiary';
     case 'arsenal':
-      if (anchor === 'arsenal-panel-materia' || anchor?.startsWith('mat-')) return 'Go to Materia Encyclopedia';
+      if (anchor === 'arsenal-panel-materia' || anchor?.startsWith('mat-')) return 'Open Materia List';
       if (anchor === 'arsenal-panel-shops' || anchor?.startsWith('shop-')) return 'Go to Chadley & Shops';
       if (anchor === 'arsenal-panel-weapons' || anchor?.startsWith('wpn-')) return 'Open Weapons Checklist';
       return 'Open Arsenal, Transmuter & Shops';
@@ -122,7 +122,7 @@ const PatchHistory = memo(function PatchHistory({ spoilerSafe }: { spoilerSafe: 
 const PlatformEditionMatrix = memo(function PlatformEditionMatrix({ platform }: { platform: GuidePlatform }) {
   return (
     <section className="atlas-card space-y-3 p-4 sm:p-5" aria-labelledby="edition-matrix-heading">
-      <h2 id="edition-matrix-heading" className="font-atlas text-xl font-bold">5-Platform Edition Matrix</h2>
+      <h2 id="edition-matrix-heading" className="font-atlas text-xl font-bold">Compare All Five Editions</h2>
       <div role="region" aria-labelledby="edition-matrix-heading" tabIndex={0} className="overflow-x-auto rounded-lg border border-[var(--border-subtle)]">
         <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
           <caption className="sr-only">Platform release dates, achievement systems, features, and save bonuses</caption>

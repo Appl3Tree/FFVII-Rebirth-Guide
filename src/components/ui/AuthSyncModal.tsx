@@ -172,7 +172,7 @@ export function AuthSyncModal({ open, onClose, shouldRestoreFocus }: AuthSyncMod
       if (ok) {
         setEmail('');
         setPassword('');
-        setNotice('Signed out cleanly. Your local device progress remains safe.');
+        setNotice('Signed out. Your progress stays saved on this device.');
       } else {
         setLocalError(
           'Your account changed while signing out. Please review your current sign-in status.',
@@ -191,7 +191,7 @@ export function AuthSyncModal({ open, onClose, shouldRestoreFocus }: AuthSyncMod
       onClose={onClose}
       shouldRestoreFocus={shouldRestoreFocus}
       title="Save & Cloud Sync"
-      subtitle="Your checklist, expedition notes, chapter bookmark, and preferences save automatically on this device. Sign in to sync across devices."
+      subtitle="Your checklist, notes, chapter bookmark, and settings save on this device. Sign in to your cloud account to continue on other devices."
       maxWidthClass="max-w-lg"
     >
       <div className="space-y-4">
@@ -236,13 +236,11 @@ export function AuthSyncModal({ open, onClose, shouldRestoreFocus }: AuthSyncMod
         {!firebaseEnabled ? (
           <div className="atlas-callout-gold space-y-1.5 p-4 text-xs leading-relaxed text-[var(--text-primary)]">
             <p className="font-bold text-[var(--accent-gold-strong)]">
-              Automatic Device Saving Is Active
+              Saved on This Device
             </p>
             <p className="text-[var(--text-secondary)]">
-              Cloud sync is not configured for this copy of the guide. All World Intel, Odd Jobs,
-              Johnny&rsquo;s Treasure Trove, Manuscripts, VR bouts, Enemy Intel, notes, and
-              bookmarks save automatically in this browser, and you can transfer progress anytime
-              via Backup &amp; Restore.
+              Cloud sync is not available here. Use Backup &amp; Restore to take your checklist,
+              notes, and bookmarks to another device.
             </p>
           </div>
         ) : user ? (
@@ -252,7 +250,7 @@ export function AuthSyncModal({ open, onClose, shouldRestoreFocus }: AuthSyncMod
                 Signed In Account
               </p>
               <p className="text-sm font-bold text-[var(--text-primary)]">
-                {user.email ?? user.displayName ?? 'Authenticated Explorer'}
+                {user.email ?? user.displayName ?? 'Your cloud account'}
               </p>
               <p className="text-xs text-[var(--text-secondary)]">
                 Checklist progress, notes, and chapter bookmarks sync automatically in the

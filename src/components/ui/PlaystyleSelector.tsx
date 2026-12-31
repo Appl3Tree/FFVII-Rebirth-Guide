@@ -99,17 +99,17 @@ const RECOVERY_META: Record<
   { label: string; badgeClass: string; Icon: typeof ShieldCheck }
 > = {
   'chapter-select': {
-    label: 'Chapter Select Recoverable',
+    label: 'Can Replay Later',
     badgeClass: 'atlas-badge-ocean',
     Icon: ShieldCheck,
   },
   'playthrough-lock-in': {
-    label: 'Playthrough Lock-In',
+    label: 'Set for This Run',
     badgeClass: 'atlas-badge-gold',
     Icon: ShieldAlert,
   },
   permanent: {
-    label: 'Permanent — Gone Forever',
+    label: 'Permanent — Cannot Undo on This Save',
     badgeClass: 'atlas-badge-crimson',
     Icon: ShieldAlert,
   },

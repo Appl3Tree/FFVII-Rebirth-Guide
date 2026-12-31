@@ -8,13 +8,13 @@ export const CHAPTER_META: ChapterMeta[] = [
     spoilerSafeTitle: 'Chapter 1: Nibelheim Flashback',
     region: 'Story / Dungeon',
     summary:
-      'Linear Mt. Nibel flashback five years before the main journey. Equipment, Gil, and Materia obtained in this chapter do not carry into Chapter 2, though Hard Mode still awards one boss Manuscript.',
+      'Linear Mt. Nibel flashback set five years before the main journey. Gear, Gil, and Materia picked up here do not carry into Chapter 2, so focus on learning combat and scanning the boss with Assess.',
     keyBossesSafe: 'Mt. Nibel Reactor Guardian',
     keyBossesReal: 'Materia Guardian',
     oddJobsCount: 0,
     hardManuscriptsCount: 1,
     warningNote:
-      'PS5, Xbox, and Switch 2 demo saves let you skip or carry past the flashback; in Hard Mode you must clear the full chapter boss.',
+      'If you skip the flashback with a demo save, you will miss scanning the chapter boss until you replay Chapter 1 after finishing the story.',
   },
   {
     chapter: 2,
@@ -23,13 +23,13 @@ export const CHAPTER_META: ChapterMeta[] = [
     spoilerSafeTitle: 'Chapter 2: Grasslands',
     region: 'Grasslands',
     summary:
-      'Opens the Grasslands continent, Chadley World Intel, the Item Transmuter, Queen\'s Blood, Chocobo capture at Bill\'s Ranch, five Odd Jobs, and the first Moogle Emporium.',
+      'Starts in Kalm with Queen\'s Blood, Folios, Party Level, and the Item Transmuter, then opens the Grasslands with Chocobo riding at Bill\'s Ranch, Chadley\'s World Intel, Protorelics, five Odd Jobs, and the first Moogle Emporium.',
     keyBossesSafe: 'Marshland Serpent',
     keyBossesReal: 'Midgardsormr',
     oddJobsCount: 5,
     hardManuscriptsCount: 1,
     warningNote:
-      'Equip Assess before starting Grasslands Protorelic steps so you record Beck, Butch, Burke, and Burt (#026–#029) immediately.',
+      'Finish all four companion talks in Kalm before meeting Aerith at the clock tower, and equip Assess before chasing Beck\'s bandits (#026–#029) in the Grasslands.',
   },
   {
     chapter: 3,
@@ -128,7 +128,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     spoilerSafeTitle: 'Chapter 9: Southern Corel & Jungle',
     region: 'Gongaga',
     summary:
-      'Unlocks Buggy traversal across Southern Corel (Wasteland Moogle, Tonberry King, Cactuar Crush 1–2) and opens the lush Gongaga jungle, Turks VR Protorelics, and five Odd Jobs.',
+      'Unlocks the Buggy to drive across Southern Corel (Wasteland Moogle, Tonberry King, Cactuar Crush 1–2) and opens the lush Gongaga jungle, Turks VR Protorelics, and five Odd Jobs.',
     keyBossesSafe: 'Reactor Experiment & Crimson Mech',
     keyBossesReal: 'Specimen H1024, Crimson Mare Mk. II',
     oddJobsCount: 5,
@@ -194,7 +194,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     oddJobsCount: 0,
     hardManuscriptsCount: 4,
     warningNote:
-      'Docking at Northwood is the true Point of No Return until credits roll. Note that one party member is temporarily unavailable during early Chapter 13 cleanup — use Chapter 12 via Chapter Select when you need the full roster.',
+      'Docking at Northwood is the true Point of No Return until the credits roll. One party member is also temporarily unavailable during early Chapter 13, so wrap up full-party activities in Chapter 12 first.',
   },
   {
     chapter: 14,
@@ -203,7 +203,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     spoilerSafeTitle: 'Chapter 14: The Finale',
     region: 'Story / Dungeon',
     summary:
-      'Purely linear finale boss gauntlet through the final sanctuary. Clearing Chapter 14 unlocks Chapter Select, Hard Mode, Play Log, Extra Settings, 2x EXP / 3x AP, and Brutal/Legendary VR.',
+      'Linear finale boss gauntlet through the final sanctuary. Clearing Chapter 14 unlocks Chapter Select, Hard Mode, the Play Log, Extra Settings, 2x EXP / 3x AP, and Chadley\'s Brutal and Legendary VR bouts.',
     keyBossesSafe: 'Final Boss Phases (Multi-Party Climax)',
     keyBossesReal: 'Jenova Lifeclinger, Bahamut Arisen Whisper, Sephiroth Reborn, Sephiroth',
     oddJobsCount: 0,
