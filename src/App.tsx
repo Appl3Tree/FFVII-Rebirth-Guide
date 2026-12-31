@@ -10,6 +10,7 @@ import {
 } from 'react';
 import {
   Archive,
+  ChevronDown,
   Cloud,
   Eye,
   EyeOff,
@@ -715,18 +716,18 @@ export function App() {
       <div inert={effectiveOverlay !== 'none'} className="mx-auto flex max-w-[1440px] items-start">
         <aside
           aria-label="Gaia Expedition Atlas Sidebar"
-          className="atlas-spine sticky top-0 hidden h-screen w-[288px] shrink-0 flex-col lg:flex"
+          className="atlas-spine sticky top-0 hidden h-screen w-[288px] shrink-0 flex-col overflow-hidden lg:flex"
         >
           {/* Persistent Hub Back-Link + Rebirth Main Menu Crest */}
-          <div className="rebirth-wing-head border-b border-[var(--border-subtle)] px-3.5 pb-3.5 pt-3">
+          <div className="rebirth-wing-head shrink-0 border-b border-[var(--border-subtle)] px-3.5 py-2.5">
             <a
               href="https://appl3tree.github.io/FF-Guides/"
-              className="atlas-hub-link mb-2.5 flex min-h-11 w-full px-3 font-mono text-xs font-bold tracking-wide"
+              className="atlas-hub-link mb-2 flex min-h-11 w-full px-3 font-mono text-xs font-bold tracking-wide"
             >
               ← All Guides
             </a>
 
-            <p className="rebirth-menu-eyebrow mb-2">Main Menu</p>
+            <p className="rebirth-menu-eyebrow mb-1.5">Main Menu</p>
 
             <button
               type="button"
@@ -745,7 +746,7 @@ export function App() {
             </button>
 
             {/* Live Guide Checklist & Trove Survey Scale */}
-            <div className="mt-3 space-y-1.5 border-t border-[var(--border-subtle)] pt-2.5">
+            <div className="mt-2 space-y-1 border-t border-[var(--border-subtle)] pt-2">
               <div className="flex items-center justify-between font-mono text-[11px] font-medium">
                 <span className="text-[var(--text-secondary)]">
                   {playstyle === 'story'
@@ -773,8 +774,8 @@ export function App() {
           </div>
 
           {/* Scrollable Skewed Command Blade Stack + Quick Chapter Index */}
-          <div className="flex-1 space-y-5 overflow-y-auto px-2.5 py-3.5">
-            <nav aria-label="Gaia Expedition Atlas sections" className="space-y-1.5">
+          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-2.5 py-2">
+            <nav aria-label="Gaia Expedition Atlas sections" className="space-y-1">
               {ATLAS_TABS.map((tab) => {
                 const Icon = tab.icon;
                 const current = activeView === tab.id;
@@ -805,9 +806,18 @@ export function App() {
               })}
             </nav>
 
-            <div className="border-t border-[var(--border-subtle)] px-1 pt-3.5">
-              <p className="rebirth-menu-eyebrow mb-2.5">Chapters 1–14</p>
-              <div className="grid grid-cols-2 gap-1.5">
+            <details className="atlas-chapter-details border-t border-[var(--border-subtle)] px-1 pt-2.5">
+              <summary className="atlas-chapter-summary atlas-touch flex w-full cursor-pointer items-center justify-between gap-2 rounded-[3px] px-2 py-2">
+                <span className="rebirth-menu-eyebrow min-w-0 flex-1">Chapters 1–14</span>
+                <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-medium text-[var(--text-muted)]">
+                  <span>Ch. {state.preferences.activeChapter}</span>
+                  <ChevronDown
+                    className="atlas-chapter-chevron h-3.5 w-3.5 text-[var(--menu-blade-cyan)]"
+                    aria-hidden="true"
+                  />
+                </span>
+              </summary>
+              <div className="mt-2 grid grid-cols-2 gap-1.5 pb-1">
                 {CHAPTER_META.map((ch) => {
                   const isCurrent =
                     activeView === 'walkthrough' && state.preferences.activeChapter === ch.chapter;
@@ -832,11 +842,11 @@ export function App() {
                   );
                 })}
               </div>
-            </div>
+            </details>
           </div>
 
           {/* Rail Utility Dock */}
-          <div className="space-y-2 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3">
+          <div className="shrink-0 space-y-1.5 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5">
             <button
               type="button"
               aria-label="Spoiler-Safe mode"
@@ -1064,7 +1074,7 @@ export function App() {
             tabIndex={-1}
             className="atlas-spine flex h-full w-full max-w-xs flex-col border-l border-[var(--accent-gold)] shadow-2xl"
           >
-            <div className="rebirth-wing-head flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
+            <div className="rebirth-wing-head flex shrink-0 items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
               <div className="flex items-center gap-2.5">
                 <GameEmblemMark size={30} />
                 <div>
@@ -1086,7 +1096,7 @@ export function App() {
               </button>
             </div>
 
-            <div className="flex-1 space-y-5 overflow-y-auto p-3.5">
+            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-3.5">
               <a
                 href="https://appl3tree.github.io/FF-Guides/"
                 className="atlas-hub-link flex min-h-11 w-full px-3 font-mono text-xs font-bold tracking-wide"

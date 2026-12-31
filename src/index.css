@@ -561,6 +561,38 @@
   opacity: 0.55;
 }
 
+.atlas-chapter-summary {
+  list-style: none;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.atlas-chapter-summary::-webkit-details-marker {
+  display: none;
+}
+
+.atlas-chapter-summary:hover {
+  background-color: var(--menu-blade-hover);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.atlas-chapter-chevron {
+  transition: transform 160ms ease;
+}
+
+.atlas-chapter-details[open] .atlas-chapter-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-chapter-summary,
+  .atlas-chapter-chevron {
+    transition: none;
+  }
+}
+
 /* Left-Hand Skewed / Chamfered Obsidian-Slate Command Blade Stack
    Pseudo-element blade preserves clean focus-visible outlines on the button itself. */
 .atlas-index-tab {
