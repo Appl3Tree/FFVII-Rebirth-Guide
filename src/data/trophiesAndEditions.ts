@@ -582,7 +582,7 @@ export const FF7RB_ACHIEVEMENTS: AchievementEntry[] = [
     hidden: true,
     description: 'Win the Queen\'s Blood tournament held on board the Shinra-8.',
     tag: 'Minigames & Trove',
-    guideTip: 'Win all rounds of the Chapter 5 Shinra-8 Queen\'s Blood Tournament (plus the exhibition match against Red XIII).',
+    guideTip: 'Beat all five tournament rounds (ending with Regina in Round 5), then defeat Red XIII in the exhibition match afterward so you reliably clear Card Royalty and collect both the tournament prizes (Shinra-8 Tournament Trophy, Card #095 Ifrit) and Red XIII\'s prize (Card #115 Terror of the Deep).',
     targetView: 'trove',
     targetAnchorId: 'trove-09',
   },

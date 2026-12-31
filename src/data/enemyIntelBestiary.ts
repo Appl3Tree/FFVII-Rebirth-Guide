@@ -2997,7 +2997,7 @@ export const ENEMY_SKILL_LIST: EnemySkillEntry[] = [
     skillName: 'Mind Blast',
     atbCost: 2,
     simName: 'Biological Intel: Head Case',
-    unlockGate: 'Clear Junon Classified Intel (Mindflayer), Assess 14 Gongaga enemies, and raise Enemy Skill Materia to ★4 (500 AP); then clear Biological Intel: Head Case.',
+    unlockGate: 'Clear Junon Classified Intel (Mindflayer), Assess 14 Gongaga enemies, and raise Enemy Skill Materia to ★3 (250 AP); then clear Biological Intel: Head Case.',
     effect: 'Unleashes a shockwave of non-elemental psychic magic damage that inflicts stun/paralysis on vulnerable foes.',
   },
   {
@@ -3005,7 +3005,7 @@ export const ENEMY_SKILL_LIST: EnemySkillEntry[] = [
     skillName: 'Rancid Breath',
     atbCost: 2,
     simName: 'Biological Intel: That\'s the Smell',
-    unlockGate: 'Defeat Great Malboro, raise Enemy Skill Materia to ★4 (500 AP), and use Assess on 15 Cosmo Canyon enemy types. If Biological Intel: That\'s the Smell does not open, scan one more type. Win the fight to learn the skill.',
+    unlockGate: 'Defeat Gongaga Classified Intel (Great Malboro), Assess 15 Cosmo Canyon enemies, and raise Enemy Skill Materia to ★4 (500 AP); then clear Biological Intel: That\'s the Smell.',
     effect: 'Exhales a cloud that can inflict Poison, Silence, Sleep, Petrify, and Stop. Pair it with the Malboro Orb.',
   },
   {

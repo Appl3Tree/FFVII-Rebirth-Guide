@@ -37,7 +37,7 @@ export const WEAPON_DETAILS: Readonly<Record<string, WeaponDetails>> = {
   'wpn-23': weapon(91, 166, 'Set a barrier that damages enemies and briefly stops melee attackers.', 'Hit an enemy and inflict Stop.', 1),
   'wpn-24': weapon(121, 106, 'Create a ward that powers up Aerith’s basic attacks and protects her while she casts spells.', 'Finish off an enemy with a basic attack from inside the ward.', 1),
   'wpn-25': weapon(86, 129, 'Set a shield to intercept projectiles and hold back approaching enemies.', 'Block an enemy attack with the shield.', 1),
-  'wpn-26': weapon(111, 181, 'Stand inside the ward to share ATB with allies as the occupant fills charges.', 'Trigger the ward’s ATB-sharing effect.', 1),
+  'wpn-26': weapon(111, 181, 'Stand inside the ward to share ATB with allies as the occupant fills charges.', 'Trigger the ward’s ATB-sharing effect.', 2),
   'wpn-27': weapon(71, 204, 'Fire a sustained beam. Use it on a staggered target to raise the damage multiplier.', 'Hit a staggered enemy.', 1),
   'wpn-28': weapon(81, 121, 'Sacrifice Aerith to heal allies, cure detrimental statuses, and revive fallen party members.', 'Use it with an ally in critical condition or knocked out.', 2),
   'wpn-29': weapon(139, 113, 'Strike many enemies at once with a large area attack.', 'Hit at least two enemies with one use.', 2),

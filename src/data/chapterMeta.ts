@@ -59,7 +59,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     oddJobsCount: 5,
     hardManuscriptsCount: 2,
     warningNote:
-      'Recruit all 10 7th Infantry squads, snap a green-outline squad photo (#88), score 100,000+ Likes (#7), and keep all 5 troopers alive through the dock fight (#67).',
+      'Recruit all 10 7th Infantry squads, snap a green-outline squad photo (#88), aim for 101,000+ Likes (#7), and keep all 5 troopers alive through the dock fight (#67).',
   },
   {
     chapter: 5,
@@ -74,7 +74,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     oddJobsCount: 0,
     hardManuscriptsCount: 1,
     warningNote:
-      'Win the full Queen\'s Blood tournament including the finals against Red XIII for Card Royalty and Treasure Trove #9 before advancing the night sequence.',
+      'Win all five Queen\'s Blood tournament rounds (Regina last) and the exhibition match against Red XIII afterward to reliably secure Card Royalty, Treasure Trove #9, Card #095 Ifrit, and Card #115 Terror of the Deep before advancing the night sequence.',
   },
   {
     chapter: 6,

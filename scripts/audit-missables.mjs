@@ -293,7 +293,7 @@ check(
   'Missing Ch. 2 warningBanner covering Beck\'s Badasses Assess trap',
 );
 check(
-  hasBannerMatching(4, [/junon parade/i, /10\/10|100,000/i]),
+  hasBannerMatching(4, [/junon parade/i, /10\/10/i]),
   'Missing Ch. 4 warningBanner covering Junon Parade checklist',
 );
 check(

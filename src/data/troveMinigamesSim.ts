@@ -1221,8 +1221,8 @@ export const MINIGAME_THRESHOLDS: MinigameThresholdEntry[] = [
     id: 'mg-junon-parade',
     name: 'Junon Parade',
     location: 'Upper Junon (Ch. 4, No I in Team)',
-    tiers: '10 recruitable 7th Infantry squads (choose 5 to assemble three 3★ formations); 100,000+ upvotes for top prize',
-    requiredFor100: 'Recruit all 10 units (7th, Assemble!) + 100,000+ upvotes (Stealing the Show) + green photo (#88) + all 5 survive (#67)',
+    tiers: '10 recruitable 7th Infantry squads (choose 5 to assemble three 3★ formations); aim for 101,000+ Likes for top prize',
+    requiredFor100: 'Recruit all 10 units (7th, Assemble!) + aim for 101,000+ Likes (Stealing the Show) + green photo (#88) + all 5 survive (#67)',
     troveItems: '#7 Award for Outstanding Performance, #8 Presidential Commendation, #67 Stuffed Stamp, #88 Rufus Shinra Cutout',
     tip: 'Set formation to 2 Riot Troopers + 2 Grenadiers + 1 Flametrooper (all three routines at 3★ difficulty) for the highest upvote ceiling.',
   },
@@ -3131,7 +3131,7 @@ export const COMBAT_SIM_BOUTS: CombatSimEntry[] = [
         {
           heading: 'Exact Opening Rotation & 5-Round Boss Tactics',
           steps: [
-            'Every Round Opening (1–5): (1) Yuffie casts Haste on herself → (2) Aerith drops ATB Ward directly on Yuffie → (3) Yuffie stands in ATB Ward and spams Brumal Form non-stop to flood Aerith & Barret with infinite ATB → (4) Barret casts Magnify+Manawall, Magnify+Faith, and Lifesaver on himself → (5) Aerith drops Arcane Ward and double-casts Genji Gloves -aga spells (or Quaga) with infinite MP sustain.',
+            'At the start of each round, have Yuffie cast Haste on herself. Switch to Aerith and use basic attacks until she has two full ATB bars. Then cast ATB Ward on Yuffie. Keep Yuffie inside the ward and repeat Brumal Form to build ATB for Aerith and Barret. Have Barret use Manawall and Faith with Magnify and activate Lifesaver. Have Aerith place Arcane Ward and cast her strongest spells from inside it.',
             'R1 (Phoenix + Kujata): Fire+Elemental armor absorbs Phoenix’s flames & Rebirth Flame. Kill Kujata first to force Phoenix’s revive, then burn Phoenix down with Blizzaga/Quaga before finishing Kujata.',
             'R2 (Titan + Bahamut Arisen): Break Titan’s Earthen Aegis immediately with Aeroga (pressures both), eliminate Titan first, and clip Bahamut’s wings during Particle Charge.',
             'R3 (Odin + Alexander): Burst Odin aggressively at the start with double-cast Firaga/-aga so he uses Vanish instead of Zantetsuken, demolish Alexander (Thundaga on arms → body) before Divine Judgment, then finish Odin.',
@@ -4424,7 +4424,7 @@ export const QUEENS_BLOOD_CARDS: QueensBloodCardEntry[] = [
     rarity: 'Legendary',
     chapter: 'Ch. 5',
     sourceType: 'Shop / Quest',
-    acquisition: 'Win the Chapter 5 Queen\'s Blood tournament aboard the Shinra-8, including Red XIII\'s exhibition match. If you skip the tournament, buy this card at Thorin\'s Card Shop in the Grasslands.',
+    acquisition: 'Tournament prize from winning the five-round Chapter 5 Queen\'s Blood tournament aboard the Shinra-8 (complete Red XIII\'s exhibition match afterward for the full reward set). If missed, buy this card at Thorin\'s Card Shop in the Grasslands.',
   },
   {
     id: 'qb-096',
@@ -4605,7 +4605,7 @@ export const QUEENS_BLOOD_CARDS: QueensBloodCardEntry[] = [
     rarity: 'Legendary',
     chapter: 'Ch. 5',
     sourceType: 'Shop / Quest',
-    acquisition: 'Win the Chapter 5 Queen\'s Blood tournament aboard the Shinra-8, including Red XIII\'s exhibition match. If you skip the tournament, buy this card at Thorin\'s Card Shop in the Grasslands.',
+    acquisition: 'Exhibition match prize from defeating Red XIII after winning all five rounds of the Chapter 5 Shinra-8 Queen\'s Blood tournament. If missed, buy this card at Thorin\'s Card Shop in the Grasslands.',
   },
   {
     id: 'qb-116',
