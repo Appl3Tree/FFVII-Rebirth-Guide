@@ -28,7 +28,6 @@ import { GameEmblemMark } from './components/ui/GameEmblem';
 import {
   AssessReticleIcon,
   BusterCrossedBladesIcon,
-  FolioConstellationIcon,
   GaiaHorizonCompassIcon,
   GoldSaucerTroveIcon,
   MateriaArsenalIcon,
@@ -765,7 +764,7 @@ export function App() {
                 tone="ocean"
                 ariaLabel={`${playstyleSummary.label} progress`}
               />
-              <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
+              <div className="flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
                 <span>Trove {summary.troveDone}/88</span>
                 <span>Intel {summary.bestiaryDone}/230</span>
                 <span>VR {summary.vrDone}/56</span>
@@ -798,7 +797,7 @@ export function App() {
                       <Icon className="h-4 w-4" />
                     </span>
                     <span className="min-w-0 flex-1 truncate tracking-[0.02em]">{tab.label}</span>
-                    <span className="rebirth-blade-code shrink-0 font-mono text-[10px] font-medium">
+                    <span className="rebirth-blade-code shrink-0 font-mono text-[11px] font-medium">
                       {tab.code}
                     </span>
                   </button>
@@ -826,7 +825,7 @@ export function App() {
                       <span className="font-mono font-medium text-[var(--text-primary)]">
                         {ch.displayNumber}
                       </span>
-                      <span className="w-full truncate font-mono text-[10px] text-[var(--text-muted)]">
+                      <span className="w-full truncate font-mono text-[11px] text-[var(--text-muted)]">
                         {ch.region}
                       </span>
                     </button>
@@ -863,7 +862,7 @@ export function App() {
                 onClick={() => openOverlay('auth')}
                 aria-label={getSyncAriaLabel(syncStatus, Boolean(user))}
                 title={getSyncAriaLabel(syncStatus, Boolean(user))}
-                className="atlas-btn-ghost atlas-touch inline-flex flex-col items-center justify-center gap-0.5 px-1.5 py-1.5 text-[10px] font-bold"
+                className="atlas-btn-ghost atlas-touch inline-flex flex-col items-center justify-center gap-0.5 px-1.5 py-1.5 text-[11px] font-bold"
               >
                 <Cloud
                   className={`h-4 w-4 ${getSyncIconClass(syncStatus, Boolean(user))}`}
@@ -879,7 +878,7 @@ export function App() {
                 onClick={() => openOverlay('backup')}
                 aria-label="Backup & Restore Progress"
                 title="Backup & Restore Progress"
-                className="atlas-btn-ghost atlas-touch inline-flex flex-col items-center justify-center gap-0.5 px-1.5 py-1.5 text-[10px] font-bold"
+                className="atlas-btn-ghost atlas-touch inline-flex flex-col items-center justify-center gap-0.5 px-1.5 py-1.5 text-[11px] font-bold"
               >
                 <Archive className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
                 <span>Backup</span>
@@ -898,7 +897,7 @@ export function App() {
                     ? 'Grasslands Sunlit Parchment (Light)'
                     : 'Cosmo Starlit Planetology Atlas (Dark)'
                 }
-                className="atlas-btn-ghost atlas-touch inline-flex flex-col items-center justify-center gap-0.5 px-1.5 py-1.5 text-[10px] font-bold"
+                className="atlas-btn-ghost atlas-touch inline-flex flex-col items-center justify-center gap-0.5 px-1.5 py-1.5 text-[11px] font-bold"
               >
                 {isDark ? (
                   <Sun className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
@@ -913,7 +912,7 @@ export function App() {
 
         {/* Right Expedition Canvas */}
         <div className="min-w-0 flex-1">
-          {/* Desktop lg+ Slim Floating Search & Telemetry Masthead */}
+          {/* Desktop lg+ Slim Floating Search & Summary Masthead */}
           <div className="atlas-masthead sticky top-0 z-30 hidden h-[58px] items-center justify-between gap-3 px-6 lg:flex">
             <button
               type="button"
@@ -931,26 +930,19 @@ export function App() {
               </span>
               <kbd
                 aria-hidden="true"
-                className="shrink-0 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]"
+                className="shrink-0 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]"
               >
                 Ctrl+K
               </kbd>
             </button>
 
-            <div className="flex shrink-0 items-center gap-2 font-mono text-xs">
-              <span className="atlas-stamp atlas-badge-gold px-2.5 py-1 font-medium">
-                <GoldSaucerTroveIcon className="h-3.5 w-3.5 shrink-0" />
-                <span>Trove {summary.troveDone}/{summary.troveTotal}</span>
-              </span>
-              <span className="atlas-stamp atlas-badge-ocean px-2.5 py-1 font-medium">
-                <RemnawaveTowerIcon className="h-3.5 w-3.5 shrink-0" />
-                <span>Jobs {summary.jobsDone}/{summary.jobsTotal}</span>
-              </span>
-              <span className="atlas-stamp atlas-badge-violet px-2.5 py-1 font-medium">
-                <FolioConstellationIcon className="h-3.5 w-3.5 shrink-0" />
-                <span>Folios {summary.manuscriptsDone}/{summary.manuscriptsTotal}</span>
-              </span>
-            </div>
+            <p className="flex shrink-0 items-center gap-2.5 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+              <span>Trove {summary.troveDone}/{summary.troveTotal}</span>
+              <span aria-hidden="true" className="text-[var(--border-subtle)]">·</span>
+              <span>Jobs {summary.jobsDone}/{summary.jobsTotal}</span>
+              <span aria-hidden="true" className="text-[var(--border-subtle)]">·</span>
+              <span>Folios {summary.manuscriptsDone}/{summary.manuscriptsTotal}</span>
+            </p>
           </div>
 
           <main
@@ -1075,7 +1067,7 @@ export function App() {
                   <span className="block font-atlas text-sm font-extrabold tracking-tight text-[var(--text-primary)]">
                     FFVII Rebirth
                   </span>
-                  <span className="block font-mono text-[10px] uppercase tracking-widest text-[var(--accent-ocean-strong)]">
+                  <span className="block font-mono text-[11px] uppercase tracking-widest text-[var(--accent-ocean-strong)]">
                     Main Menu
                   </span>
                 </div>
@@ -1125,7 +1117,7 @@ export function App() {
                         <Icon className="h-4 w-4" />
                       </span>
                       <span className="min-w-0 flex-1 truncate">{tab.label}</span>
-                      <span className="rebirth-blade-code shrink-0 font-mono text-[10px]">
+                      <span className="rebirth-blade-code shrink-0 font-mono text-[11px]">
                         {tab.code}
                       </span>
                     </button>
@@ -1157,7 +1149,7 @@ export function App() {
                         <span className="font-mono font-bold text-[var(--text-primary)]">
                           {ch.displayNumber}
                         </span>
-                        <span className="w-full truncate font-mono text-[10px] text-[var(--text-muted)]">
+                        <span className="w-full truncate font-mono text-[11px] text-[var(--text-muted)]">
                           {ch.region}
                         </span>
                       </button>

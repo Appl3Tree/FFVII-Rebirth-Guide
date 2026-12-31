@@ -61,25 +61,24 @@
   --region-meridian-wash: #e5eaf9;
 
   /* Gaia sunlit horizon atmosphere & organic mountain contours (no grid) */
-  --horizon-top: rgb(219 235 232 / 62%);
-  --horizon-warm: rgb(244 214 158 / 45%);
-  --map-contours: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'%3E%3Cg fill='none' stroke='%238c8469' stroke-opacity='.24' stroke-width='1.05'%3E%3Cpath d='M16 176c-4-46 42-84 78-116 46-41 102-56 154-44 60 14 70 60 120 78 56 20 96-6 160 6 62 11 106 44 108 94 2 46-28 84-84 104-76 28-128-16-194 6-54 18-88 56-152 56-62 0-84-42-122-64-40-22-64-56-68-120Z'/%3E%3Cpath d='M44 184c-2-36 38-68 68-94 38-34 80-48 122-38 48 12 64 52 110 70 50 20 94-2 152 8 54 10 92 36 94 74 2 34-30 64-72 74-64 16-116-18-176 2-46 15-86 52-140 50-50-1-74-36-108-56-34-20-48-48-50-90Z'/%3E%3Cpath d='M84 190c0-24 30-50 56-68 28-20 60-36 94-28 36 10 56 42 96 60 48 22 92 4 142 12 34 6 68 22 70 42 2 22-28 40-60 40-48-2-86-24-142-2-48 18-80 42-122 42-34 0-60-30-88-44-24-12-46-26-46-54Z'/%3E%3C/g%3E%3C/svg%3E");
+  --horizon-top: rgb(15 82 104 / 6%);
+  --map-contours: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'%3E%3Cg fill='none' stroke='%238c8469' stroke-opacity='.11' stroke-width='1.05'%3E%3Cpath d='M16 176c-4-46 42-84 78-116 46-41 102-56 154-44 60 14 70 60 120 78 56 20 96-6 160 6 62 11 106 44 108 94 2 46-28 84-84 104-76 28-128-16-194 6-54 18-88 56-152 56-62 0-84-42-122-64-40-22-64-56-68-120Z'/%3E%3Cpath d='M44 184c-2-36 38-68 68-94 38-34 80-48 122-38 48 12 64 52 110 70 50 20 94-2 152 8 54 10 92 36 94 74 2 34-30 64-72 74-64 16-116-18-176 2-46 15-86 52-140 50-50-1-74-36-108-56-34-20-48-48-50-90Z'/%3E%3Cpath d='M84 190c0-24 30-50 56-68 28-20 60-36 94-28 36 10 56 42 96 60 48 22 92 4 142 12 34 6 68 22 70 42 2 22-28 40-60 40-48-2-86-24-142-2-48 18-80 42-122 42-34 0-60-30-88-44-24-12-46-26-46-54Z'/%3E%3C/g%3E%3C/svg%3E");
 
   /* PS5 Rebirth Pause Menu Wing & Skewed Command Blades (Light: Cosmo Warm Stone & Cerulean-Gold) */
-  --menu-wing-bg: linear-gradient(172deg, #ebe2cf 0%, #e4d8c0 54%, #dfd1b5 100%);
-  --menu-wing-head: linear-gradient(180deg, rgb(251 248 241 / 72%) 0%, rgb(235 226 207 / 32%) 100%);
+  --menu-wing-bg: #ebe2cf;
+  --menu-wing-head: rgb(251 248 241 / 52%);
   --menu-wing-edge: #9b896a;
-  --menu-astrolabe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%238c6e3d' stroke-opacity='.24'%3E%3Ccircle cx='44' cy='46' r='54' stroke-width='1.2'/%3E%3Ccircle cx='44' cy='46' r='82' stroke-width='1' stroke-dasharray='4 5'/%3E%3Ccircle cx='44' cy='46' r='118' stroke-width='0.9'/%3E%3Ccircle cx='44' cy='46' r='154' stroke-width='0.8' stroke-dasharray='2 6'/%3E%3Ccircle cx='122' cy='72' r='10' stroke-width='1'/%3E%3Ccircle cx='78' cy='144' r='7' stroke-width='1'/%3E%3Cpath d='M0 46h220M44 0v220' stroke-width='0.75' stroke-opacity='.18'/%3E%3C/g%3E%3C/svg%3E");
+  --menu-astrolabe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%238c6e3d' stroke-opacity='.12'%3E%3Ccircle cx='44' cy='46' r='54' stroke-width='1.2'/%3E%3Ccircle cx='44' cy='46' r='82' stroke-width='1' stroke-dasharray='4 5'/%3E%3Ccircle cx='44' cy='46' r='118' stroke-width='0.9'/%3E%3Ccircle cx='44' cy='46' r='154' stroke-width='0.8' stroke-dasharray='2 6'/%3E%3Ccircle cx='122' cy='72' r='10' stroke-width='1'/%3E%3Ccircle cx='78' cy='144' r='7' stroke-width='1'/%3E%3Cpath d='M0 46h220M44 0v220' stroke-width='0.75' stroke-opacity='.09'/%3E%3C/g%3E%3C/svg%3E");
 
-  --menu-blade-bg: linear-gradient(96deg, rgb(251 248 241 / 92%) 0%, rgb(243 236 220 / 82%) 78%, rgb(235 225 203 / 55%) 100%);
-  --menu-blade-hover: linear-gradient(96deg, rgb(222 241 247 / 96%) 0%, rgb(238 246 248 / 86%) 64%, rgb(250 233 198 / 72%) 100%);
+  --menu-blade-bg: rgb(251 248 241 / 72%);
+  --menu-blade-hover: rgb(243 236 220 / 92%);
   --menu-blade-active-bg: linear-gradient(96deg, #0b4a66 0%, #106480 56%, #94560b 100%);
   --menu-blade-text: #223540;
   --menu-blade-active-text: #ffffff;
   --menu-blade-active-code: #fde68a;
   --menu-blade-lead: #96856a;
   --menu-blade-cyan: #087ca6;
-  --menu-blade-halo-bg: rgb(11 74 102 / 14%);
+  --menu-blade-halo-bg: transparent;
   --menu-blade-halo-active: radial-gradient(circle, rgb(125 211 252 / 42%) 0%, rgb(11 74 102 / 86%) 66%, rgb(245 158 11 / 75%) 100%);
   --menu-blade-beam: rgb(125 211 252 / 78%);
   --menu-blade-beam-gold: rgb(251 191 36 / 72%);
@@ -165,26 +164,25 @@
   --region-meridian-ink: #b8c6ff;
   --region-meridian-wash: #1b2647;
 
-  /* Gaia midnight-teal & distant ember horizon (no grid) */
-  --horizon-top: rgb(16 58 84 / 42%);
-  --horizon-warm: rgb(168 48 48 / 16%);
-  --map-contours: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'%3E%3Cg fill='none' stroke='%23568aa0' stroke-opacity='.16' stroke-width='1.05'%3E%3Cpath d='M16 176c-4-46 42-84 78-116 46-41 102-56 154-44 60 14 70 60 120 78 56 20 96-6 160 6 62 11 106 44 108 94 2 46-28 84-84 104-76 28-128-16-194 6-54 18-88 56-152 56-62 0-84-42-122-64-40-22-64-56-68-120Z'/%3E%3Cpath d='M44 184c-2-36 38-68 68-94 38-34 80-48 122-38 48 12 64 52 110 70 50 20 94-2 152 8 54 10 92 36 94 74 2 34-30 64-72 74-64 16-116-18-176 2-46 15-86 52-140 50-50-1-74-36-108-56-34-20-48-48-50-90Z'/%3E%3Cpath d='M84 190c0-24 30-50 56-68 28-20 60-36 94-28 36 10 56 42 96 60 48 22 92 4 142 12 34 6 68 22 70 42 2 22-28 40-60 40-48-2-86-24-142-2-48 18-80 42-122 42-34 0-60-30-88-44-24-12-46-26-46-54Z'/%3E%3C/g%3E%3C/svg%3E");
+  /* Gaia midnight-teal horizon (no grid) */
+  --horizon-top: rgb(56 189 248 / 7%);
+  --map-contours: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'%3E%3Cg fill='none' stroke='%23568aa0' stroke-opacity='.08' stroke-width='1.05'%3E%3Cpath d='M16 176c-4-46 42-84 78-116 46-41 102-56 154-44 60 14 70 60 120 78 56 20 96-6 160 6 62 11 106 44 108 94 2 46-28 84-84 104-76 28-128-16-194 6-54 18-88 56-152 56-62 0-84-42-122-64-40-22-64-56-68-120Z'/%3E%3Cpath d='M44 184c-2-36 38-68 68-94 38-34 80-48 122-38 48 12 64 52 110 70 50 20 94-2 152 8 54 10 92 36 94 74 2 34-30 64-72 74-64 16-116-18-176 2-46 15-86 52-140 50-50-1-74-36-108-56-34-20-48-48-50-90Z'/%3E%3Cpath d='M84 190c0-24 30-50 56-68 28-20 60-36 94-28 36 10 56 42 96 60 48 22 92 4 142 12 34 6 68 22 70 42 2 22-28 40-60 40-48-2-86-24-142-2-48 18-80 42-122 42-34 0-60-30-88-44-24-12-46-26-46-54Z'/%3E%3C/g%3E%3C/svg%3E");
 
   /* PS5 Rebirth Pause Menu Wing & Skewed Command Blades (Dark: Obsidian-Slate & Luminous Cyan-Gold) */
-  --menu-wing-bg: linear-gradient(172deg, #0d1c2c 0%, #0b1521 52%, #080f18 100%);
-  --menu-wing-head: linear-gradient(180deg, rgb(22 52 78 / 46%) 0%, rgb(11 21 33 / 22%) 100%);
+  --menu-wing-bg: #0b1521;
+  --menu-wing-head: rgb(18 33 48 / 42%);
   --menu-wing-edge: #2b4c63;
-  --menu-astrolabe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%235ec4f2' stroke-opacity='.22'%3E%3Ccircle cx='44' cy='46' r='54' stroke-width='1.2'/%3E%3Ccircle cx='44' cy='46' r='82' stroke-width='1' stroke-dasharray='4 5'/%3E%3Ccircle cx='44' cy='46' r='118' stroke-width='0.9'/%3E%3Ccircle cx='44' cy='46' r='154' stroke-width='0.8' stroke-dasharray='2 6'/%3E%3Ccircle cx='122' cy='72' r='10' stroke-width='1'/%3E%3Ccircle cx='78' cy='144' r='7' stroke-width='1'/%3E%3Cpath d='M0 46h220M44 0v220' stroke-width='0.75' stroke-opacity='.16'/%3E%3C/g%3E%3C/svg%3E");
+  --menu-astrolabe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%235ec4f2' stroke-opacity='.11'%3E%3Ccircle cx='44' cy='46' r='54' stroke-width='1.2'/%3E%3Ccircle cx='44' cy='46' r='82' stroke-width='1' stroke-dasharray='4 5'/%3E%3Ccircle cx='44' cy='46' r='118' stroke-width='0.9'/%3E%3Ccircle cx='44' cy='46' r='154' stroke-width='0.8' stroke-dasharray='2 6'/%3E%3Ccircle cx='122' cy='72' r='10' stroke-width='1'/%3E%3Ccircle cx='78' cy='144' r='7' stroke-width='1'/%3E%3Cpath d='M0 46h220M44 0v220' stroke-width='0.75' stroke-opacity='.08'/%3E%3C/g%3E%3C/svg%3E");
 
-  --menu-blade-bg: linear-gradient(96deg, rgb(18 33 48 / 86%) 0%, rgb(13 24 36 / 68%) 78%, rgb(10 18 28 / 32%) 100%);
-  --menu-blade-hover: linear-gradient(96deg, rgb(22 62 92 / 90%) 0%, rgb(16 44 68 / 76%) 70%, rgb(146 92 18 / 28%) 100%);
+  --menu-blade-bg: #111e2b;
+  --menu-blade-hover: #17293a;
   --menu-blade-active-bg: linear-gradient(96deg, rgb(14 102 148 / 95%) 0%, rgb(15 74 114 / 86%) 54%, rgb(168 106 16 / 46%) 100%);
   --menu-blade-text: #cde0ea;
   --menu-blade-active-text: #f7fcff;
   --menu-blade-active-code: #ffd27d;
   --menu-blade-lead: #3b5e75;
   --menu-blade-cyan: #38bdf8;
-  --menu-blade-halo-bg: rgb(56 189 248 / 12%);
+  --menu-blade-halo-bg: transparent;
   --menu-blade-halo-active: radial-gradient(circle, rgb(141 218 255 / 45%) 0%, rgb(14 102 148 / 88%) 64%, rgb(245 158 11 / 78%) 100%);
   --menu-blade-beam: rgb(141 218 255 / 88%);
   --menu-blade-beam-gold: rgb(245 158 11 / 76%);
@@ -272,16 +270,15 @@
 
 .atlas-scroll-locked { overflow: hidden; }
 
-/* Clean Gaia Horizon Canvas — layered atmospheric sky & organic topographic contours (NO cyber grid) */
+/* Clean Gaia Horizon Canvas — single subtle horizon tint & organic topographic contours */
 .atlas-canvas {
   background-color: var(--bg-ground);
   background-image:
-    radial-gradient(ellipse 84% 46% at 62% 0%, var(--horizon-top), transparent 72%),
-    radial-gradient(ellipse 68% 40% at 24% 18%, var(--horizon-warm), transparent 68%),
+    radial-gradient(ellipse 84% 42% at 50% 0%, var(--horizon-top), transparent 72%),
     var(--map-contours);
-  background-position: center top, center top, center top;
-  background-size: 100% 38rem, 100% 34rem, 52rem auto;
-  background-repeat: no-repeat, no-repeat, repeat;
+  background-position: center top, center top;
+  background-size: 100% 32rem, 52rem auto;
+  background-repeat: no-repeat, repeat;
 }
 
 /* Open, borderless wide horizon title stage on the Hub — NO boxed card frame */
@@ -346,25 +343,17 @@
   --survey-wash: var(--region-meridian-wash);
 }
 
-/* Rebirth Chamfered Obsidian / Warm-Stone Field Dossier Cards */
+/* Rebirth Obsidian / Warm-Stone Field Atlas Cards */
 .atlas-card {
-  --register-line: linear-gradient(var(--survey-ribbon, var(--accent-ocean)), var(--survey-ribbon, var(--accent-ocean)));
   background-color: var(--bg-atlas);
-  background-image:
-    var(--register-line),
-    var(--register-line),
-    linear-gradient(135deg, var(--survey-ribbon, var(--accent-gold)) 0 7px, transparent 7px);
-  background-position: left 5px top 5px, right 5px bottom 5px, left top;
-  background-repeat: no-repeat;
-  background-size: 12px 1px, 12px 1px, 10px 10px;
   border: 1px solid var(--border-subtle);
-  border-block-start: 3px solid var(--survey-ribbon, var(--accent-ocean));
+  border-block-start: 2px solid var(--survey-ribbon, var(--border-control));
   border-radius: 3px;
 }
 
 .atlas-titleplate,
 .atlas-crest-rule {
-  border-block-start-width: 4px;
+  border-block-start-width: 3px;
 }
 
 .atlas-scratchpad {
@@ -444,9 +433,8 @@
   place-items: center;
   color: var(--survey-ink);
   background: var(--survey-wash);
-  border: 1px solid var(--survey-ribbon);
+  border: 1px solid var(--border-subtle);
   border-radius: 9999px;
-  box-shadow: inset 0 0 0 2px var(--bg-atlas);
 }
 
 .atlas-inset {
@@ -522,24 +510,24 @@
 }
 
 .atlas-ribbon-btn {
-  border-block-start: 3px solid var(--survey-ribbon, var(--border-control));
+  border-block-start: 2px solid var(--survey-ribbon, var(--border-control));
 }
 
-/* Slim floating search & telemetry masthead + mobile top bar */
+/* Slim floating search & summary masthead + mobile top bar */
 .atlas-masthead {
   background-color: var(--bg-atlas);
   border-block-start: 2px solid var(--accent-gold);
   border-block-end: 1px solid var(--menu-wing-edge);
 }
 
-/* Authentic FFVII Rebirth PS5 Left-Hand Obsidian-Slate Menu Wing with etched astrolabe rings */
+/* Authentic FFVII Rebirth PS5 Left-Hand Obsidian-Slate Menu Wing with subtle astrolabe rings */
 .atlas-spine {
-  background-image: var(--menu-astrolabe), var(--menu-wing-bg);
-  background-repeat: no-repeat, no-repeat;
-  background-position: -14px -10px, center;
-  background-size: 250px 250px, cover;
-  border-inline-end: 2px solid var(--menu-wing-edge);
-  box-shadow: inset -1px 0 0 var(--accent-gold-soft);
+  background-color: var(--menu-wing-bg);
+  background-image: var(--menu-astrolabe);
+  background-repeat: no-repeat;
+  background-position: -14px -10px;
+  background-size: 250px 250px;
+  border-inline-end: 1px solid var(--menu-wing-edge);
 }
 
 .rebirth-wing-head {
@@ -590,10 +578,10 @@
   inset: 1px 0;
   z-index: -1;
   background: var(--menu-blade-bg);
-  border-inline-start: 3px solid var(--menu-blade-lead);
+  border-inline-start: 2px solid var(--menu-blade-lead);
   border-block: 1px solid transparent;
-  clip-path: polygon(7px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
-  transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .atlas-index-tab:hover {
@@ -602,7 +590,7 @@
 
 .atlas-index-tab:hover::before {
   background: var(--menu-blade-hover);
-  border-inline-start-color: var(--menu-blade-cyan);
+  border-inline-start-color: var(--border-control);
 }
 
 /* Luminous cyan-blue / burnished-gold active blade wipe + glowing energy beam */
@@ -678,19 +666,19 @@
 .atlas-badge-emerald {
   background-color: var(--accent-emerald-soft);
   color: var(--accent-emerald-strong);
-  border: 1px solid var(--border-emerald);
+  border: 1px solid var(--border-subtle);
 }
 
 .atlas-badge-ocean {
   background-color: var(--accent-ocean-soft);
   color: var(--accent-ocean-strong);
-  border: 1px solid var(--accent-ocean);
+  border: 1px solid var(--border-subtle);
 }
 
 .atlas-badge-gold {
   background-color: var(--accent-gold-soft);
   color: var(--accent-gold-strong);
-  border: 1px solid var(--accent-gold);
+  border: 1px solid var(--border-subtle);
 }
 
 .atlas-badge-crimson {
@@ -702,7 +690,7 @@
 .atlas-badge-violet {
   background-color: var(--accent-violet-soft);
   color: var(--accent-violet-strong);
-  border: 1px solid var(--accent-violet);
+  border: 1px solid var(--border-subtle);
 }
 
 .atlas-badge-muted {
@@ -716,14 +704,14 @@
   align-items: center;
   gap: .35rem;
   border-style: solid;
-  border-inline-start-width: 3px;
+  border-inline-start-width: 2px;
   border-radius: 2px;
 }
 
 .atlas-region-mark {
   background-color: var(--survey-wash, var(--bg-inset));
   color: var(--survey-ink, var(--text-secondary));
-  border: 1px solid var(--survey-ribbon, var(--border-subtle));
+  border: 1px solid var(--border-subtle);
   border-radius: 2px;
 }
 

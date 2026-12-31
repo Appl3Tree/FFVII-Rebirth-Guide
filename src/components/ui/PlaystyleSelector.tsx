@@ -78,7 +78,7 @@ export const PlaystyleSelector = memo(function PlaystyleSelector({
               <span className="flex flex-col leading-tight">
                 <span>{option.label}</span>
                 {!compact && (
-                  <span className="font-mono text-[10px] font-medium opacity-80">
+                  <span className="font-mono text-[11px] font-medium opacity-80">
                     {option.tagline}
                   </span>
                 )}

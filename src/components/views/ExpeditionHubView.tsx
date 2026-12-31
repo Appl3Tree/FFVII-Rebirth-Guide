@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
-import { ArrowRight, Bookmark } from 'lucide-react';
+import { ArrowRight, Bookmark, ChevronDown } from 'lucide-react';
 import { CHAPTER_META, CRITICAL_WATCHPOINTS } from '../../data/chapterMeta';
 import {
   ALL_CACHE_IDS, ALL_CHOCOBO_STOP_IDS, ALL_HARD_CHAPTER_IDS, ALL_JOB_IDS,
@@ -16,12 +16,10 @@ import { AtlasCheckbox } from '../ui/AtlasCheckbox';
 import { GameEmblem } from '../ui/GameEmblem';
 import {
   AssessReticleIcon,
-  FolioConstellationIcon,
   GaiaHorizonCompassIcon,
   GoldSaucerTroveIcon,
   MateriaArsenalIcon,
   PlayLogTrophyIcon,
-  QueensBloodCardIcon,
   RemnawaveTowerIcon,
   WatchpointSparkIcon,
 } from '../ui/GameIcons';
@@ -139,9 +137,6 @@ export function ExpeditionHubView({
               <GaiaHorizonCompassIcon className="h-3.5 w-3.5 shrink-0" />
               <span>Folio 00 · Gaia Expedition Atlas</span>
             </span>
-            <span className="rebirth-leader-tag font-mono text-[11px] font-bold">
-              {playstyleSummary.label} · {playstyleSummary.percent}% Charted
-            </span>
           </div>
 
           <h1 className="font-atlas text-2xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)] sm:text-3xl">
@@ -155,24 +150,21 @@ export function ExpeditionHubView({
             trophy and Play Log milestone.
           </p>
 
-          {/* Open Horizon Telemetry Stamps */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-1 font-mono text-[11px] font-medium">
-            <span className="atlas-stamp atlas-badge-ocean px-2.5 py-1">
-              <RemnawaveTowerIcon className="h-3.5 w-3.5 shrink-0" />
-              <span>World Intel {summary.worldIntelDone}/{summary.worldIntelTotal}</span>
-            </span>
-            <span className="atlas-stamp atlas-badge-crimson px-2.5 py-1">
-              <QueensBloodCardIcon className="h-3.5 w-3.5 shrink-0" />
-              <span>Queen&apos;s Blood #{String(summary.qbCardsDone).padStart(3, '0')}/145</span>
-            </span>
-            <span className="atlas-stamp atlas-badge-gold px-2.5 py-1">
-              <GoldSaucerTroveIcon className="h-3.5 w-3.5 shrink-0" />
-              <span>Johnny&apos;s Trove {summary.troveDone}/{summary.troveTotal}</span>
-            </span>
-            <span className="atlas-stamp atlas-badge-violet px-2.5 py-1">
-              <FolioConstellationIcon className="h-3.5 w-3.5 shrink-0" />
-              <span>Folios {summary.manuscriptsDone}/{summary.manuscriptsTotal}</span>
-            </span>
+          <div className="space-y-1.5 pt-1">
+            <p className="font-mono text-xs font-bold tabular-nums">
+              <span className="rebirth-leader-tag font-mono text-[11px] font-bold">
+                {playstyleSummary.label} · {playstyleSummary.percent}% Charted ({playstyleSummary.done}/{playstyleSummary.total})
+              </span>
+            </p>
+            <p className="font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+              World Intel {summary.worldIntelDone}/{summary.worldIntelTotal}
+              <span aria-hidden="true" className="mx-2 text-[var(--border-subtle)]">·</span>
+              Trove {summary.troveDone}/{summary.troveTotal}
+              <span aria-hidden="true" className="mx-2 text-[var(--border-subtle)]">·</span>
+              Folios {summary.manuscriptsDone}/{summary.manuscriptsTotal}
+              <span aria-hidden="true" className="mx-2 text-[var(--border-subtle)]">·</span>
+              Queen&apos;s Blood {summary.qbCardsDone}/{summary.qbCardsTotal}
+            </p>
           </div>
         </div>
 
@@ -254,7 +246,7 @@ export function ExpeditionHubView({
                 <Icon className="h-4 w-4" />
               </span>
               <span className="min-w-0">
-                <span className="block font-mono text-[10px] font-medium text-[var(--text-muted)]">
+                <span className="block font-mono text-[11px] font-medium text-[var(--text-muted)]">
                   {code}
                 </span>
                 <span className="block truncate text-[var(--text-primary)]">{label}</span>
@@ -279,45 +271,19 @@ export function ExpeditionHubView({
               : `Recalculated for ${playstyleSummary.label}. Full True 100% Guide Checklist: ${summary.overallDone} / ${summary.overallTotal} (${summary.overallPercent}%).`}
           </p>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          <ProgressCard title="Story, Jobs & Dates" survey="emerald">
+        <div className="grid gap-3 md:grid-cols-3">
+          <ProgressCard title="Story & World" survey="emerald">
             <ProgressMeter label="Story Steps" done={summary.stepsDone} total={summary.stepsTotal} />
             <ProgressMeter label="Odd Jobs" done={summary.jobsDone} total={summary.jobsTotal} tone="ocean" />
-            <ProgressMeter label="Ch. 12 Dates" done={summary.datesDone} total={summary.datesTotal} tone="violet" />
-          </ProgressCard>
-          <ProgressCard title="World Intel" survey="ocean">
             <ProgressMeter label="World Intel" done={summary.worldIntelDone} total={summary.worldIntelTotal} tone="ocean" />
-            <ProgressMeter label="Regional Sites" done={summary.regionalIntelDone} total={summary.regionalIntelTotal} tone="ocean" />
-            <ProgressMeter label="Protorelics" done={summary.protoDone} total={summary.protoTotal} tone="ocean" />
-            <ProgressMeter label="Excavations" done={summary.excDone} total={summary.excTotal} tone="ocean" />
-            <ProgressMeter label="Moogle Emporiums" done={summary.moogleDone} total={summary.moogleTotal} tone="ocean" />
-            <ProgressMeter label="Classified Intel" done={summary.classifiedDone} total={summary.classifiedTotal} tone="ocean" />
           </ProgressCard>
-          <ProgressCard title="Trove, Piano & Cards" survey="gold">
+          <ProgressCard title="Collectibles & Mastery" survey="gold">
             <ProgressMeter label="Johnny's Treasure Trove" done={summary.troveDone} total={summary.troveTotal} tone="gold" />
-            <ProgressMeter label="Piano Sheets" done={summary.pianoDone} total={summary.pianoTotal} tone="gold" />
             <ProgressMeter label="Queen's Blood Cards" done={summary.qbCardsDone} total={summary.qbCardsTotal} tone="crimson" />
-          </ProgressCard>
-          <ProgressCard title="Weapon Mastery" survey="violet">
             <ProgressMeter label="Weapon Manuscripts" done={summary.manuscriptsDone} total={summary.manuscriptsTotal} tone="violet" />
-            <p className="text-xs text-[var(--text-secondary)]">
-              At Lv. 70, all 16 Manuscripts per character bring them to 440 SP and Weapon Lv. 9.
-            </p>
-            <ProgressMeter label="Weapons" done={summary.weaponsDone} total={summary.weaponsTotal} tone="violet" />
           </ProgressCard>
-          <ProgressCard title="Combat Simulators & Arenas" survey="crimson">
+          <ProgressCard title="Combat & Awards" survey="ocean">
             <ProgressMeter label="Chadley VR" done={summary.vrDone} total={summary.vrTotal} tone="crimson" />
-            <ProgressMeter label="Shinra Manor VR" done={summary.shinraSimDone} total={summary.shinraSimTotal} tone="crimson" />
-            <ProgressMeter label="Musclehead Colosseum" done={summary.colosseumDone} total={summary.colosseumTotal} tone="crimson" />
-            <ProgressMeter label="Beast Battleground" done={summary.beastBgDone} total={summary.beastBgTotal} tone="crimson" />
-          </ProgressCard>
-          <ProgressCard title="Play Log Checklists" survey="gold">
-            <ProgressMeter label="Chocobo Stops" done={summary.chocoboStopsDone} total={ALL_CHOCOBO_STOP_IDS.length} />
-            <ProgressMeter label="Treasure Caches" done={summary.cachesDone} total={ALL_CACHE_IDS.length} tone="gold" />
-            <ProgressMeter label="Gold-Star Odd Jobs" done={summary.perfectJobsDone} total={ALL_JOB_IDS.length} tone="gold" />
-            <ProgressMeter label="Hard Mode Chapter Clears" done={summary.hardChaptersDone} total={ALL_HARD_CHAPTER_IDS.length} tone="crimson" />
-          </ProgressCard>
-          <ProgressCard title="Enemy Intel & Platform Awards" survey="crimson">
             <ProgressMeter label="Enemy Intel Assessed" done={summary.bestiaryDone} total={summary.bestiaryTotal} tone="crimson" />
             {summary.hasSystemAchievements ? (
               <ProgressMeter
@@ -333,6 +299,58 @@ export function ExpeditionHubView({
             )}
           </ProgressCard>
         </div>
+
+        <details className="atlas-card group">
+          <summary className="atlas-touch flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left">
+            <span className="min-w-0">
+              <span className="block font-atlas text-sm font-bold text-[var(--text-primary)]">
+                Detailed Progress Breakdown
+              </span>
+              <span className="block font-mono text-xs text-[var(--text-muted)]">
+                Regional intel, arenas, weapons &amp; Play Log checklists
+              </span>
+            </span>
+            <ChevronDown
+              className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="grid gap-3 border-t border-[var(--border-subtle)] p-4 md:grid-cols-3">
+            <div className="space-y-3">
+              <h3 className="font-atlas text-sm font-bold text-[var(--text-primary)]">
+                World Intel &amp; Dates
+              </h3>
+              <ProgressMeter label="Regional Sites" done={summary.regionalIntelDone} total={summary.regionalIntelTotal} tone="ocean" />
+              <ProgressMeter label="Protorelics" done={summary.protoDone} total={summary.protoTotal} tone="ocean" />
+              <ProgressMeter label="Excavations" done={summary.excDone} total={summary.excTotal} tone="ocean" />
+              <ProgressMeter label="Moogle Emporiums" done={summary.moogleDone} total={summary.moogleTotal} tone="ocean" />
+              <ProgressMeter label="Classified Intel" done={summary.classifiedDone} total={summary.classifiedTotal} tone="ocean" />
+              <ProgressMeter label="Ch. 12 Dates" done={summary.datesDone} total={summary.datesTotal} tone="violet" />
+            </div>
+            <div className="space-y-3">
+              <h3 className="font-atlas text-sm font-bold text-[var(--text-primary)]">
+                Arenas, Piano &amp; Weapons
+              </h3>
+              <ProgressMeter label="Shinra Manor VR" done={summary.shinraSimDone} total={summary.shinraSimTotal} tone="crimson" />
+              <ProgressMeter label="Musclehead Colosseum" done={summary.colosseumDone} total={summary.colosseumTotal} tone="crimson" />
+              <ProgressMeter label="Beast Battleground" done={summary.beastBgDone} total={summary.beastBgTotal} tone="crimson" />
+              <ProgressMeter label="Piano Sheets" done={summary.pianoDone} total={summary.pianoTotal} tone="gold" />
+              <ProgressMeter label="Weapons" done={summary.weaponsDone} total={summary.weaponsTotal} tone="violet" />
+              <p className="text-xs text-[var(--text-secondary)]">
+                At Lv. 70, all 16 Manuscripts per character bring them to 440 SP and Weapon Lv. 9.
+              </p>
+            </div>
+            <div className="space-y-3">
+              <h3 className="font-atlas text-sm font-bold text-[var(--text-primary)]">
+                Play Log Checklists
+              </h3>
+              <ProgressMeter label="Chocobo Stops" done={summary.chocoboStopsDone} total={ALL_CHOCOBO_STOP_IDS.length} />
+              <ProgressMeter label="Treasure Caches" done={summary.cachesDone} total={ALL_CACHE_IDS.length} tone="gold" />
+              <ProgressMeter label="Gold-Star Odd Jobs" done={summary.perfectJobsDone} total={ALL_JOB_IDS.length} tone="gold" />
+              <ProgressMeter label="Hard Mode Chapter Clears" done={summary.hardChaptersDone} total={ALL_HARD_CHAPTER_IDS.length} tone="crimson" />
+            </div>
+          </div>
+        </details>
       </section>
 
       <section aria-labelledby="hub-watchpoints-heading" data-survey="crimson" className="atlas-card space-y-3 p-4 sm:p-5">
@@ -404,7 +422,7 @@ export function ExpeditionHubView({
                 <span className="atlas-badge-emerald rounded px-2 py-0.5 font-mono font-medium">{chapter.displayNumber}</span>
                 <span className="atlas-region-mark px-2 py-0.5 font-mono text-[11px] font-medium">{chapter.region}</span>
                 {chapter.chapter === activeChapter && (
-                  <span className="rebirth-leader-tag font-mono text-[10px] font-bold">Current Chapter</span>
+                  <span className="rebirth-leader-tag font-mono text-[11px] font-bold">Current Chapter</span>
                 )}
               </div>
               <h3 className="font-atlas font-bold">
